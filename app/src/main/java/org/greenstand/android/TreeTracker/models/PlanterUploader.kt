@@ -174,6 +174,7 @@ class PlanterUploader(
                         lon = user.longitude,
                         imageUrl = user.photoUrl!!,
                         createdAt = user.createdAt.toString(),
+                        organizationId = user.organizationId,
                     )
                 }
 

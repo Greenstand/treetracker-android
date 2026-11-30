@@ -156,12 +156,25 @@ class UploadRequestsSerializationTest {
                 lat = 1.0,
                 lon = 2.0,
                 createdAt = "2023-01-01T00:00:00Z",
+                organizationId = 42,
             )
 
         val encoded = json.encodeToString(request)
 
         assertEquals(
-            setOf("id", "wallet", "user_photo_url", "first_name", "last_name", "phone", "email", "lat", "lon", "registered_at"),
+            setOf(
+                "id",
+                "wallet",
+                "user_photo_url",
+                "first_name",
+                "last_name",
+                "phone",
+                "email",
+                "lat",
+                "lon",
+                "registered_at",
+                "organization_id",
+            ),
             parse(encoded).keys,
         )
         assertEquals(request, json.decodeFromString<WalletRegistrationRequest>(encoded))
