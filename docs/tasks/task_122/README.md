@@ -217,6 +217,34 @@ The 4 are again the files this branch changes on purpose. `ktlintCheck`, `detekt
 comments is in `removed-in-merge-of-1471.tsv`; several say why a debug-only switch exists, which
 #1471's own notes (`docs/tasks/task_118`) are the place for.
 
+## Compiled code: master against this branch (3 Dec)
+
+The end-to-end job failed on its first attempt three times on this PR (E10 once, an H2 camera
+permission flow once, then both), each time passing or awaiting a re-run. To check that the
+branch really does not change the app, `tools/compare_bytecode.py` disassembles the debug classes
+of two clean checkouts with `javap -c -p -constants` and compares them line by line:
+
+```
+$ python3 docs/tasks/task_122/tools/compare_bytecode.py <master a98eb0c> <branch 3832d24>
+1173 classes, 302103 disassembly lines
+483	string that differs only in line numbers or offsets
+46	source-position key passed to sourceInformationMarkerStart
+10	source-position key passed to startReplaceGroup
+0	other differences
+```
+
+Every instruction is the same. The 539 constants that differ are what the Compose compiler
+derives from where code sits in its file: source-information strings, trace names such as
+`Selfie (SelfieScreen.kt:85)`, and group keys. Removing lines above a composable moves them.
+The two expression bodies compile to the same instructions as the block bodies they replaced.
+
+Both sides must be clean builds (a fresh `git worktree` each). An incremental build made the
+first comparison show 2,318 differing lines, all from the Compose compiler reading `$stable`
+fields where a clean build inlines the value.
+
+What this does not cover: annotations and class attributes (javap `-c` does not print them),
+release builds, and resources.
+
 ## Open question: licence headers
 
 Not decided here. Two options for the maintainer:
