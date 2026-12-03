@@ -1,0 +1,89 @@
+▶ E10 Edit profile name on sdk gphone64 x86 64
+  ✓ Launch app "org.greenstand.android.TreeTracker.debug"  3.4s
+  ✓ Take screenshot step-01-launchApp  340ms
+    ✓ Wait until id: LanguageOption_ENGLISH is visible  2.1s
+    ✓ Tap on id: LanguageOption_ENGLISH  273ms
+    ✓ Tap on id: ArrowForwardButton  385ms
+    ✓ Tap on id: PrivacyPolicyCloseButton  741ms
+    ○ Run flow when "${CREDENTIAL == 'Email'}" is true  222ms
+      ✓ Tap on id: PhoneCredentialButton  1.2s
+      ✓ Tap on id: PhoneField  197ms
+    ✓ Run flow when "${CREDENTIAL != 'Email'}" is true  1.4s
+    ✓ Input text 5551230001  1.0s
+    ✓ Hide keyboard  109ms
+    ✓ Tap on id: ArrowForwardButton  218ms
+    ✓ Tap on id: FirstNameField  482ms
+    ✓ Input text Ada  765ms
+    ✓ Tap on id: LastNameField  236ms
+    ✓ Input text Admin  446ms
+    ✓ Hide keyboard  57ms
+    ✓ Tap on id: ArrowForwardButton  264ms
+    ✓ Tap on id: TutorialDoneButton  1.8s
+    ✓ Tap on id: CaptureButton  747ms
+    ✓ Wait until id: ApproveButton is visible  71ms
+    ✓ Tap on id: ApproveButton  322ms
+    ✓ Wait until id: TrackButton is visible  172ms
+  ✓ Run Sign up  11.8s
+  ✓ Take screenshot step-02-runFlow-signup  144ms
+  ✓ Tap on id: SettingsButton  207ms
+  ✓ Take screenshot step-03-tapOn-SettingsButton  272ms
+  ✓ Tap on id: SettingsProfile  122ms
+  ✓ Take screenshot step-04-tapOn-SettingsProfile  310ms
+  ✓ Tap on id: UserButton_5551230001  277ms
+  ✓ Take screenshot step-05-tapOn-UserButton_5551230001  304ms
+  ✓ Tap on id: ArrowForwardButton  287ms
+  ✓ Take screenshot step-06-tapOn-ArrowForwardButton  270ms
+  ✓ Assert that "Ada", id: ProfileFirstName is visible  15ms
+  ✓ Tap on id: EditProfileButton  160ms
+  ✓ Take screenshot step-08-tapOn-EditProfileButton  105ms
+  ✓ Scroll DOWN until id: ProfileFirstName is visible  212ms
+  ✓ Take screenshot step-09-scrollUntilVisible-ProfileFirstName  12ms
+  ✓ Tap on id: ProfileFirstName  140ms
+  ✓ Take screenshot step-10-tapOn-ProfileFirstName  131ms
+  ✓ Erase 50 characters  210ms
+  ✓ Take screenshot step-11-eraseText  11ms
+  ✓ Input text Grace  263ms
+  ✓ Take screenshot step-12-inputText-Grace  43ms
+  ✓ Scroll DOWN until id: ProfileLastName is visible  52ms
+  ✓ Take screenshot step-13-scrollUntilVisible-ProfileLastName  12ms
+  ✓ Tap on id: ProfileLastName  207ms
+  ✓ Take screenshot step-14-tapOn-ProfileLastName  223ms
+  ✓ Erase 50 characters  259ms
+  ✓ Take screenshot step-15-eraseText  14ms
+  ✓ Input text Hopper  248ms
+  ✓ Take screenshot step-16-inputText-Hopper  15ms
+  ✓ Hide keyboard  95ms
+  ✓ Take screenshot step-17-hideKeyboard  10ms
+  ✓ Scroll DOWN until id: SaveProfileButton is visible  159ms
+  ✓ Take screenshot step-18-scrollUntilVisible-SaveProfileButton  51ms
+  ✓ Tap on id: SaveProfileButton  112ms
+  ✓ Take screenshot step-19-tapOn-SaveProfileButton  149ms
+  ✓ Assert that id: SaveProfileButton is not visible  14ms
+  ✓ Scroll UP until "Grace", id: ProfileFirstName is visible  5ms
+  ✓ Take screenshot step-21-scrollUntilVisible-ProfileFirstName  16ms
+  ✓ Stop app "org.greenstand.android.TreeTracker.debug"  297ms
+  ✓ Take screenshot step-22-stopApp  100ms
+  ✓ Launch app "org.greenstand.android.TreeTracker.debug"  1.4s
+  ✓ Take screenshot step-23-launchApp  72ms
+  ✓ Wait until id: TrackButton is visible  1.7s
+  ✓ Take screenshot step-24-extendedWaitUntil-TrackButton  12ms
+  ✓ Tap on id: SettingsButton  141ms
+  ✓ Take screenshot step-25-tapOn-SettingsButton  382ms
+  ✓ Tap on id: SettingsProfile  172ms
+  ✓ Take screenshot step-26-tapOn-SettingsProfile  137ms
+  ✓ Tap on id: UserButton_5551230001  607ms
+  ✓ Take screenshot step-27-tapOn-UserButton_5551230001  167ms
+  ✓ Tap on id: ArrowForwardButton  180ms
+  ✓ Take screenshot step-28-tapOn-ArrowForwardButton  222ms
+  ✓ Scroll DOWN until "Grace", id: ProfileFirstName is visible  213ms
+  ✓ Take screenshot step-29-scrollUntilVisible-ProfileFirstName  13ms
+  ✓ Scroll DOWN until id: ProfileLastName is visible  58ms
+  ✓ Take screenshot step-30-scrollUntilVisible-ProfileLastName  16ms
+  ✓ Assert that "Hopper", id: ProfileLastName is visible  34ms
+  ✓ Scroll DOWN until id: ProfileWallet is visible  6ms
+  ✓ Take screenshot step-32-scrollUntilVisible-ProfileWallet  11ms
+  ✓ Assert that "5551230001", id: ProfileWallet is visible  6ms
+  ✓ Take screenshot step-33-end-assertVisible-ProfileWallet  10ms
+✓ E10 Edit profile name passed in 26.7s
+
+1 passed in 29.0s
