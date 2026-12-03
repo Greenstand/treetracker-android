@@ -41,7 +41,7 @@ import org.greenstand.android.TreeTracker.database.legacy.entity.TreeAttributeEn
 import org.greenstand.android.TreeTracker.database.legacy.entity.TreeCaptureEntity
 
 @Database(
-    version = 9,
+    version = 10,
     exportSchema = true,
     entities = [
         PlanterCheckInEntity::class,
@@ -62,6 +62,8 @@ import org.greenstand.android.TreeTracker.database.legacy.entity.TreeCaptureEnti
         AutoMigration(from = 7, to = 8),
         // 8 -> 9: organization table and session.note (first shipped in 2.2.0)
         AutoMigration(from = 8, to = 9),
+        // 9 -> 10: user.organization_id, the org id the install link carried
+        AutoMigration(from = 9, to = 10),
     ],
 )
 @TypeConverters(Converters::class)

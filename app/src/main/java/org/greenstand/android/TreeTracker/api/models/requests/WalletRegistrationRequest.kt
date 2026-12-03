@@ -40,4 +40,6 @@ data class WalletRegistrationRequest(
     val lon: Double,
     @SerialName("registered_at")
     val createdAt: String,
+    @SerialName("organization_id")
+    val organizationId: Int? = null,
 )
