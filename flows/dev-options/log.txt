@@ -1,0 +1,17 @@
+   0.000s tb 0.6.3: "I1 Dev options" (/home/runner/work/treetracker-android/treetracker-android/e2e/flows/.ci-dev-options.yaml)
+   0.000s device: android sdk gphone64 x86 64 (emulator-5554)
+   0.665s recording the screen to recording.mp4
+   0.665s ▶ Stop app "org.greenstand.android.TreeTracker.debug"  (.ci-dev-options.yaml:6)
+   1.186s ✓ Stop app "org.greenstand.android.TreeTracker.debug"  521 ms
+   1.186s   --annotate: holding the screen 480ms for the recording
+   1.665s ▶ Open treetracker-e2e://dashboard  (.ci-dev-options.yaml:7)
+   3.673s ✓ Open treetracker-e2e://dashboard  2007 ms
+   3.673s ▶ Assert that "2", id: TreesToSyncCount is visible  (.ci-dev-options.yaml:8)
+   5.501s   snapshot history: screen context changed; discarding 1 snapshots
+   5.502s   found "2", id: TreesToSyncCount: TextView "2" #TreesToSyncCount [82,233][91,300], after 1828 ms and 2 reads
+   5.502s ✓ Assert that "2", id: TreesToSyncCount is visible  1828 ms
+   5.502s ▶ Take screenshot step-03-end-assertVisible-TreesToSyncCount  (.ci-dev-options.yaml:9)
+   5.698s ✓ Take screenshot step-03-end-assertVisible-TreesToSyncCount  196 ms
+   6.420s --annotate: recording.mp4 is in sync (its frame times say so, within -86 ms)
+   6.927s --annotate: drew 4 captions and 0 touches on recording.mp4 in 507 ms
+   6.928s PASSED in 6.927s
