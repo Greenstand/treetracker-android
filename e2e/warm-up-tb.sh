@@ -7,7 +7,7 @@
 # changes. Seconds after boot the system is often still registering the new package when the
 # setting is written, and it then drops the setting. tb does not check, so that whole tb process
 # runs without the service: every tap waits its full second, typed text is not verified, and
-# keys get lost or doubled (E10 "Edit profile name", B4 "Add a note on review"; task 118).
+# keys get lost or doubled (E10 "Edit profile name", B4 "Add a note on review"; task 120).
 # With the helper already installed, tb's next session only writes the setting, and it stays.
 set -euo pipefail
 if [[ $# != 2 || $1 != -s ]]; then
