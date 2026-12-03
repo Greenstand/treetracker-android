@@ -242,6 +242,11 @@ Both sides must be clean builds (a fresh `git worktree` each). An incremental bu
 first comparison show 2,318 differing lines, all from the Compose compiler reading `$stable`
 fields where a clean build inlines the value.
 
+The three flows that failed (`settings-profile-edit`, `sad-camera-denied`,
+`sad-camera-rationale-next`) were also run on their own through `flow-runner.yml`, once on this
+branch and once on master: all three passed on both. They have failed only inside the full
+35-flow job, on a first attempt, at the same moment as several other PRs' jobs started.
+
 What this does not cover: annotations and class attributes (javap `-c` does not print them),
 release builds, and resources.
 
