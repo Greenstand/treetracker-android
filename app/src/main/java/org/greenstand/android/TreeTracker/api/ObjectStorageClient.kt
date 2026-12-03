@@ -39,7 +39,7 @@ import java.util.UUID
 class ObjectStorageClient private constructor(
     applicationContext: Context,
 ) {
-    private var s3Client: AmazonS3? = null
+    internal var s3Client: AmazonS3? = null
 
     init {
 

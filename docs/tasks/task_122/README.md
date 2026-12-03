@@ -200,6 +200,23 @@ The 4 are the files this branch changes on purpose: the two expression bodies an
 with `@Suppress("ForbiddenComment")`. The other 509, including the new ones, are identical to
 master outside comments. `ktlintCheck`, `detekt` and the three new test classes pass.
 
+## Merge of master on 3 Dec
+
+Master gained #1471 (sync and upload e2e flows), which touched 9 Kotlin files and brought 9
+comments in 4 of them (`E2eActivity.kt`, `FakeObjectStorage.kt`, `ObjectStorageClient.kt`,
+`FeatureFlags.kt`): 8 line comments and 1 KDoc. No conflict. Same procedure: `strip
+--keep-headers`, `ktlintFormat`, then
+
+```
+$ docs/tasks/task_122/tools/kotlin-comments.sh verify origin/master
+verified 515 files, 405937 significant tokens, 4 failures
+```
+
+The 4 are again the files this branch changes on purpose. `ktlintCheck`, `detekt`,
+`FakeObjectStorageTest` and `DashboardViewModelSyncTest` pass. The text of the 9 removed
+comments is in `removed-in-merge-of-1471.tsv`; several say why a debug-only switch exists, which
+#1471's own notes (`docs/tasks/task_118`) are the place for.
+
 ## Open question: licence headers
 
 Not decided here. Two options for the maintainer:

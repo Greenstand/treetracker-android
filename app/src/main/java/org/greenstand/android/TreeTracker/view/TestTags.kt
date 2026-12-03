@@ -28,6 +28,7 @@ object TestTags {
     const val TOP_BAR_LOGO = "TopBarLogo"
     const val TOP_BAR_LANGUAGE_BUTTON = "TopBarLanguageButton"
     const val SNACKBAR = "Snackbar"
+    const val SNACKBAR_MESSAGE = "SnackbarMessage"
 
     const val DIALOG_TITLE = "DialogTitle"
     const val DIALOG_MESSAGE = "DialogMessage"
