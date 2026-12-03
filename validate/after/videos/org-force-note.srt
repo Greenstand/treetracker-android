@@ -1,0 +1,96 @@
+1
+00:00:00,000 --> 00:00:01,331
+Launch app "org.greenstand.android.TreeTracker.debug"
+
+2
+00:00:01,331 --> 00:00:03,178
+Wait until id: TrackButton is visible
+
+3
+00:00:03,178 --> 00:00:04,327
+Tap on id: TrackButton
+
+4
+00:00:04,327 --> 00:00:04,337
+Wait until id: UserButton_5551230001 is visible
+
+5
+00:00:04,337 --> 00:00:05,434
+Tap on id: UserButton_5551230001
+
+6
+00:00:05,434 --> 00:00:06,546
+Tap on id: ArrowForwardButton
+
+7
+00:00:13,558 --> 00:00:13,580
+Wait until id: CaptureButton is visible
+
+8
+00:00:13,580 --> 00:00:14,648
+Tap on id: CaptureButton
+
+9
+00:00:14,648 --> 00:00:20,816
+Wait until id: ApproveButton is visible
+
+10
+00:00:20,816 --> 00:00:22,074
+Tap on id: ApproveButton
+
+11
+00:00:22,074 --> 00:00:22,081
+Wait until id: DialogTextField is visible
+
+12
+00:00:22,081 --> 00:00:23,170
+Tap on id: DialogTextField
+
+13
+00:00:23,170 --> 00:00:24,171
+Input text Planted beside the river
+
+14
+00:00:24,171 --> 00:00:24,195
+Assert that "Planted beside the river", id: DialogTextField is visible
+
+15
+00:00:24,195 --> 00:00:25,195
+Hide keyboard
+
+16
+00:00:25,195 --> 00:00:26,242
+Tap on id: DialogPositiveButton
+
+17
+00:00:26,242 --> 00:00:26,248
+Assert that id: DialogTextField is not visible
+
+18
+00:00:26,248 --> 00:00:26,253
+Assert that id: ApproveButton is visible
+
+19
+00:00:26,253 --> 00:00:27,346
+Tap on id: ApproveButton
+
+20
+00:00:27,346 --> 00:00:27,357
+Wait until id: CaptureButton is visible
+
+21
+00:00:27,357 --> 00:00:28,466
+Tap on id: ArrowBackButton
+
+22
+00:00:28,466 --> 00:00:28,474
+Wait until id: TrackButton is visible
+
+23
+00:00:28,474 --> 00:00:28,482
+Assert that "3", id: TreesToSyncCount is visible
+
+24
+00:00:28,482 --> 00:00:28,583
+Take screenshot step-20-end-assertVisible-TreesToSyncCount
+
