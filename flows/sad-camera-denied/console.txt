@@ -1,0 +1,44 @@
+▶ H2 Camera denied on capture on sdk gphone64 x86 64
+  ✓ Launch app "org.greenstand.android.TreeTracker.debug"  5.1s
+    log: the screen changed without the device reporting it (found by a re-read after 1.5s of silence); waits on this app may be slower
+    ✓ Wait until id: LanguageOption_ENGLISH is visible  3.0s
+    ✓ Tap on id: LanguageOption_ENGLISH  580ms
+    ✓ Tap on id: ArrowForwardButton  676ms
+    ✓ Tap on id: PrivacyPolicyCloseButton  871ms
+    ○ Run flow when "${CREDENTIAL == 'Email'}" is true  4ms
+      ✓ Tap on id: PhoneCredentialButton  1.2s
+      ✓ Tap on id: PhoneField  487ms
+    ✓ Run flow when "${CREDENTIAL != 'Email'}" is true  2.4s
+    ✓ Input text 5551230001  1.6s
+    ✓ Hide keyboard  183ms
+    ✓ Tap on id: ArrowForwardButton  239ms
+    ✓ Tap on id: FirstNameField  179ms
+    ✓ Input text Ada  311ms
+    ✓ Tap on id: LastNameField  277ms
+    ✓ Input text Admin  336ms
+    ✓ Hide keyboard  94ms
+    ✓ Tap on id: ArrowForwardButton  218ms
+    ✓ Tap on id: TutorialDoneButton  1.9s
+    ✓ Tap on id: CaptureButton  639ms
+    ✓ Wait until id: ApproveButton is visible  9ms
+    ✓ Tap on id: ApproveButton  137ms
+    ✓ Wait until id: TrackButton is visible  35ms
+  ✓ Run Sign up  24.8s
+  ✓ Set permissions  3.4s
+  ✓ Launch app "org.greenstand.android.TreeTracker.debug"  2.7s
+  ✓ Wait until id: permission_deny_button is visible  1.0s
+  ✓ Tap on id: permission_deny_button  350ms
+  ✓ Wait until id: TrackButton is visible  1.0s
+  ✓ Tap on id: TrackButton  477ms
+  ✓ Tap on id: UserButton_5551230001  429ms
+  ✓ Tap on id: ArrowForwardButton  282ms
+  ✓ Tap on id: ArrowForwardButton  227ms
+  ✓ Wait until id: permission_deny_and_dont_ask_again_button is visible  243ms
+  ✓ Press back  57ms
+  ✓ Tap on id: TutorialDoneButton  156ms
+  ✓ Assert that id: CameraRationaleDialog is visible  6ms
+  ✓ Take screenshot step-15-end-assertVisible-CameraRationaleDialog  146ms
+✓ H2 Camera denied on capture passed in 50.3s
+  video: build/flow-results/flows/sad-camera-denied/tb/H2_Camera_denied_on_capture/recording.mp4
+
+1 passed in 54.5s
