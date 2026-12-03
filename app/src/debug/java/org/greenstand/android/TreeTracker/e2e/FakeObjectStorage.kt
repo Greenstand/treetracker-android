@@ -21,12 +21,6 @@ import org.greenstand.android.TreeTracker.api.ObjectStorageClient
 import java.lang.reflect.InvocationHandler
 import java.lang.reflect.Proxy
 
-/**
- * Debug-only stand-in for S3, so e2e flows can sync successfully without a network or real keys.
- * Every upload succeeds, after an optional delay that keeps a sync running long enough to stop it.
- * Installed by the `storage` parameter of a `treetracker-e2e://` link; it lasts until the app
- * process dies.
- */
 object FakeObjectStorage {
     private const val DEFAULT_SLOW_DELAY_MS = 1000L
 
@@ -48,7 +42,6 @@ object FakeObjectStorage {
             else -> throw IllegalArgumentException("Unknown storage mode '$mode', use ok or slow")
         }
 
-    // Uploads only ever call putObject, so that is all the fake answers; anything else fails loudly.
     internal fun create(delayMs: Long): AmazonS3 =
         Proxy.newProxyInstance(
             AmazonS3::class.java.classLoader,

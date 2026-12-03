@@ -53,7 +53,6 @@ import org.koin.android.ext.android.get
 import timber.log.Timber
 import java.io.File
 
-/** Debug-only fixture and screen links for E2E tests. Renders the real app's Host and screens. */
 class E2eActivity : AppCompatActivity() {
     @OptIn(ExperimentalComposeApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -68,7 +67,6 @@ class E2eActivity : AppCompatActivity() {
         lifecycleScope.launch {
             try {
                 if (uri.host == "setup") {
-                    // API 35 has no app_function shell command. Reuse its underlying helpers.
                     withContext(Dispatchers.IO) {
                         AgentAccountCreator(get(), get())
                             .createAccount("Ada", "Admin", "5551230001", null)
@@ -83,14 +81,11 @@ class E2eActivity : AppCompatActivity() {
                     get<OrgRepo>().ensureInitialized()
                     get<DeviceConfigUpdater>().saveLatestConfig()
                     checkNotNull(get<UserRepo>().getPowerUser()) { "Run e2e/setup-device.sh first" }
-                    // ?trees=N adds N trees. Done before the screen renders, so a flow waits for the screen.
                     testParameter(uri, "trees")?.let { seedTrees(it.toInt()) }
                 }
-                // ?storage=ok|slow replaces S3 with FakeObjectStorage (?delayMs= sets the slow delay).
                 testParameter(uri, "storage")?.let {
                     FakeObjectStorage.install(ObjectStorageClient.instance(), it, uri.getQueryParameter("delayMs")?.toLong())
                 }
-                // ?syncChecks=release runs the release-only checks, such as "Nothing to Sync".
                 testParameter(uri, "syncChecks")?.let {
                     require(it == "release") { "Unknown syncChecks '$it', use release" }
                     FeatureFlags.releaseSyncChecks = true
@@ -120,8 +115,6 @@ class E2eActivity : AppCompatActivity() {
         }
     }
 
-    // dev builds compile this activity too and are shipped to testers, where a link that turns
-    // uploads into no-ops would lose their trees. Only debug builds accept these parameters.
     private fun testParameter(
         uri: Uri,
         name: String,
@@ -161,7 +154,6 @@ class E2eActivity : AppCompatActivity() {
         } finally {
             CaptureSetupScopeManager.close()
         }
-        // TreeCaptureViewModelFactory opens the capture scope, as in normal navigation.
         return listOf(DashboardRoute, TreeCaptureRoute(user.photoPath))
     }
 
