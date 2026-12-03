@@ -1,4 +1,4 @@
-# Task 120 - Capture, upload and admin panel check, ported to Test Buddy
+# Task 124 - Capture, upload and admin panel check, ported to Test Buddy
 
 ## Problem
 
