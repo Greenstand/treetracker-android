@@ -254,7 +254,7 @@ val appModule =
 
         factory { TreesToSyncHelper(get(), get()) }
 
-        factory { PlanterUploader(get(), get(), get(), get()) }
+        factory { PlanterUploader(get(), get(), get(), get(), get()) }
 
         factory { SessionUploader(get(), get(), get()) }
 

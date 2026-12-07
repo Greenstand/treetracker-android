@@ -83,7 +83,6 @@ class UserRepo(
         withContext(Dispatchers.IO) {
             val location = locationUpdateManager.currentLocation
             val time = timeProvider.currentTime()
-            // Pinned at signup so a later org switch does not rebind this planter.
             val orgId = orgRepo.bindableOrgId()
 
             val entity =

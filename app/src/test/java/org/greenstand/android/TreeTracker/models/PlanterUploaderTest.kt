@@ -23,6 +23,7 @@ import io.mockk.coVerifyOrder
 import io.mockk.every
 import io.mockk.impl.annotations.MockK
 import io.mockk.mockkObject
+import io.mockk.slot
 import io.mockk.unmockkObject
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
@@ -35,10 +36,12 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.greenstand.android.TreeTracker.MainCoroutineRule
 import org.greenstand.android.TreeTracker.api.ObjectStorageClient
+import org.greenstand.android.TreeTracker.api.models.requests.UploadBundle
 import org.greenstand.android.TreeTracker.database.TreeTrackerDAO
 import org.greenstand.android.TreeTracker.database.entity.UserEntity
 import org.greenstand.android.TreeTracker.database.legacy.entity.PlanterCheckInEntity
 import org.greenstand.android.TreeTracker.database.legacy.entity.PlanterInfoEntity
+import org.greenstand.android.TreeTracker.models.organization.OrgRepo
 import org.greenstand.android.TreeTracker.usecases.UploadImageParams
 import org.greenstand.android.TreeTracker.usecases.UploadImageUseCase
 import org.greenstand.android.TreeTracker.utilities.DeviceUtils
@@ -54,6 +57,7 @@ import org.robolectric.annotation.Config
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 @RunWith(RobolectricTestRunner::class)
@@ -78,6 +82,9 @@ class PlanterUploaderTest {
     @MockK(relaxed = true)
     private lateinit var objectStorageClient: ObjectStorageClient
 
+    @MockK(relaxed = true)
+    private lateinit var orgRepo: OrgRepo
+
     private val json =
         Json {
             explicitNulls = true
@@ -98,6 +105,7 @@ class PlanterUploaderTest {
                 uploadImageUseCase = uploadImageUseCase,
                 json = json,
                 objectStorageClient = objectStorageClient,
+                orgRepo = orgRepo,
             )
     }
 
@@ -455,6 +463,30 @@ class PlanterUploaderTest {
             coVerify(exactly = 0) { dao.updateUserBundleIds(any(), any()) }
         }
 
+    @Test
+    fun `WHEN the planter's org is still bindable THEN the registration carries its id`() =
+        runTest {
+            coEvery { dao.getAllUsersToUpload() } returns
+                listOf(user(id = 1L, photoUrl = "https://uploaded.url/user.jpg", organizationId = 42))
+            coEvery { dao.getAllPlanterInfoToUpload() } returns emptyList()
+            coEvery { dao.getPlanterCheckInsToUpload() } returns emptyList()
+            every { orgRepo.bindableOrgId() } returns 42
+
+            assertEquals(42, uploadedOrganizationId())
+        }
+
+    @Test
+    fun `WHEN the planter switched org after signup THEN the registration carries no id`() =
+        runTest {
+            coEvery { dao.getAllUsersToUpload() } returns
+                listOf(user(id = 1L, photoUrl = "https://uploaded.url/user.jpg", organizationId = 42))
+            coEvery { dao.getAllPlanterInfoToUpload() } returns emptyList()
+            coEvery { dao.getPlanterCheckInsToUpload() } returns emptyList()
+            every { orgRepo.bindableOrgId() } returns null
+
+            assertNull(uploadedOrganizationId())
+        }
+
     private fun stubNothingToUpload() {
         coEvery { dao.getPlanterCheckInsToUpload() } returns emptyList()
         coEvery { dao.getAllUsersToUpload() } returns emptyList()
@@ -496,6 +528,7 @@ class PlanterUploaderTest {
     private fun user(
         id: Long,
         photoUrl: String?,
+        organizationId: Int? = null,
     ): UserEntity =
         UserEntity(
             uuid = "user-uuid-$id",
@@ -510,5 +543,19 @@ class PlanterUploaderTest {
             photoPath = "/test/user-$id.jpg",
             photoUrl = photoUrl,
             powerUser = false,
+            organizationId = organizationId,
         ).apply { this.id = id }
+
+    private suspend fun uploadedOrganizationId(): Int? {
+        val bundle = slot<String>()
+        coEvery { objectStorageClient.uploadBundle(capture(bundle), any()) } returns Unit
+
+        planterUploader.upload("instance-123")
+
+        return json
+            .decodeFromString<UploadBundle>(bundle.captured)
+            .walletRegistrations!!
+            .single()
+            .organizationId
+    }
 }
