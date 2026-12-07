@@ -1,6 +1,6 @@
 # G5 (#1468): tapping an https org link (app.treetracker.org/app.html, the link the admin panel
 # hands out) opens Tree Tracker directly, with no browser or website in between, and the linked
-# org reaches Add org.
+# org becomes the current org.
 #
 # Needs `bash e2e/seed-org.sh -s <serial> app-link`: Ada Admin is seeded and app.treetracker.org is
 # approved for the debug app, standing in for App Links verification, which a debug build cannot
@@ -19,10 +19,8 @@ tags: [org-config]
 - extendedWaitUntil:
     visible: {id: TrackButton}
     timeout: 30000
-- tapOn: {id: TrackButton}
-- extendedWaitUntil:
-    visible: {id: "UserButton_5551230001"}
-    timeout: 15000
-- tapOn: {id: "UserButton_5551230001"}
-- tapOn: {id: ArrowForwardButton}
-- assertVisible: {id: OrgNameField, text: "App Link Trees"}
+# A linked org reaches no Add org screen offline (the minimal org's setup is user select only), so
+# Dev options' org line shows that the link's name and id became the current org.
+- longPressOn: {id: TopBarLogo}
+- scrollUntilVisible:
+    element: 'Current org: App Link Trees \(424242\)'

@@ -23,7 +23,8 @@ package and the Play app-signing SHA-256, and the admin panel's org links start 
   `app://mobile.treetracker.org/org` link is kept for the browser hop older installs still take.
 - `OrgDeepLinkTest`: the new link, its params, and wrong scheme, host, path and params.
 - `e2e/flows/org-app-link.yaml` (G5): opens the link with no target app and checks the app, not a
-  browser, takes it and prefills the org on Add org. `seed-org.sh app-link` seeds Ada and approves
+  browser, takes it and that the link's org is current (Dev options shows its name and id).
+  `seed-org.sh app-link` seeds Ada and approves
   the domain for the debug app, since a debug build cannot pass verification.
 - Docs: `org-link-features.md`, the e2e test plan.
 

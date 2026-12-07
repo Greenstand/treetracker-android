@@ -125,7 +125,7 @@ Run against a test backend or fake; assertions on dashboard counters and snackba
 | G2 | Cold start link, offline | Same in airplane mode → minimal org with defaults, capture still works | Offline requirement | No |
 | G3 | Malformed link | Missing id, wrong host → app starts normally | Defensive parsing | Unit only |
 | G4 | Link while app running | App in background → open link | See finding 4 | No |
-| G5 | Verified App Link, cold start | Tap `https://app.treetracker.org/app.html?org_name=…&org_id=…` → app opens with no browser → org name prefilled on Add org | App Links (#1468) skip the browser hop | Yes (`org-app-link.yaml`; the domain is approved by `seed-org.sh app-link`, as a debug build can't verify) |
+| G5 | Verified App Link, cold start | Tap `https://app.treetracker.org/app.html?org_name=…&org_id=…` → app opens with no browser → the link's org is current (Dev options org line) | App Links (#1468) skip the browser hop | Yes (`org-app-link.yaml`; the domain is approved by `seed-org.sh app-link`, as a debug build can't verify) |
 
 ### H. Sad paths and resilience (P0 for H1–H3, rest P1)
 
