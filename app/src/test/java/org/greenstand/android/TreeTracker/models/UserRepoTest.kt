@@ -38,7 +38,6 @@ import org.greenstand.android.TreeTracker.database.entity.SessionEntity
 import org.greenstand.android.TreeTracker.database.entity.UserEntity
 import org.greenstand.android.TreeTracker.models.location.LocationUpdateManager
 import org.greenstand.android.TreeTracker.models.messages.database.MessagesDAO
-import org.greenstand.android.TreeTracker.models.organization.Org
 import org.greenstand.android.TreeTracker.models.organization.OrgRepo
 import org.greenstand.android.TreeTracker.models.user.User
 import org.greenstand.android.TreeTracker.utilities.TimeProvider
@@ -501,17 +500,9 @@ class UserRepoTest {
         }
 
     @Test
-    fun `WHEN createUser called THEN records the current org id on the user`() =
+    fun `WHEN an org binds THEN records its id on the user`() =
         runTest {
-            every { orgRepo.currentOrg() } returns
-                Org(
-                    id = "42",
-                    name = "Acme Trees",
-                    walletId = "",
-                    logoPath = "",
-                    captureSetupFlow = emptyList(),
-                    captureFlow = emptyList(),
-                )
+            every { orgRepo.bindableOrgId() } returns 42
             val entity = slot<UserEntity>()
             coEvery { dao.insertUser(capture(entity)) } returns 1L
 
@@ -528,17 +519,9 @@ class UserRepoTest {
         }
 
     @Test
-    fun `WHEN createUser called on the default org THEN records no org id`() =
+    fun `WHEN no org binds THEN records no org id on the user`() =
         runTest {
-            every { orgRepo.currentOrg() } returns
-                Org(
-                    id = OrgRepo.DEFAULT_ORG_ID,
-                    name = "Greenstand",
-                    walletId = "",
-                    logoPath = "",
-                    captureSetupFlow = emptyList(),
-                    captureFlow = emptyList(),
-                )
+            every { orgRepo.bindableOrgId() } returns null
             val entity = slot<UserEntity>()
             coEvery { dao.insertUser(capture(entity)) } returns 1L
 
