@@ -1,0 +1,28 @@
+# G5 (#1468): tapping an https org link (app.treetracker.org/app.html, the link the admin panel
+# hands out) opens Tree Tracker directly, with no browser or website in between, and the linked
+# org reaches Add org.
+#
+# Needs `bash e2e/seed-org.sh -s <serial> app-link`: Ada Admin is seeded and app.treetracker.org is
+# approved for the debug app, standing in for App Links verification, which a debug build cannot
+# pass (see seed-org.sh). The link goes out with no target app (browser: true), so Android picks the
+# handler as it does for a tap in a mail or chat app. Org links are read at cold start, so the app
+# is stopped first.
+appId: org.greenstand.android.TreeTracker.debug
+name: G5 Org App Link opens the app
+tags: [org-config]
+---
+- stopApp
+- setPermissions: {permissions: {all: allow}}
+- openLink:
+    link: "https://app.treetracker.org/app.html?org_name=App%20Link%20Trees&org_id=424242"
+    browser: true
+- extendedWaitUntil:
+    visible: {id: TrackButton}
+    timeout: 30000
+- tapOn: {id: TrackButton}
+- extendedWaitUntil:
+    visible: {id: "UserButton_5551230001"}
+    timeout: 15000
+- tapOn: {id: "UserButton_5551230001"}
+- tapOn: {id: ArrowForwardButton}
+- assertVisible: {id: OrgNameField, text: "App Link Trees"}

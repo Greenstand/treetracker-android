@@ -2,16 +2,39 @@
 
 Org links configure the app for a specific organization. The deeplink passes an org ID and name, and the app fetches the full configuration from Firebase Remote Config.
 
-## Deeplink Format
+## Link Formats
+
+The admin panel hands out a verified Android App Link (#1468):
+
+```
+https://app.treetracker.org/app.html?org_name={orgName}&org_id={orgId}
+```
+
+With the app installed, Android opens this link in the app directly: no browser, no `app.html` page
+and no "open with" chooser, offline too. Android verifies the domain when the app is installed,
+against `https://app.treetracker.org/.well-known/assetlinks.json`, which names the package
+`org.greenstand.android.TreeTracker` and the Play app-signing key's SHA-256. So only Play builds
+verify: debug, dev and other builds (another package suffix or signing key) open the link in the
+browser, unless the domain is approved by hand (Settings → Apps → Tree Tracker → Open by default,
+or `adb shell pm set-app-links-user-selection --user 0 --package <package> true app.treetracker.org`).
+Without the app, the link opens `app.html`, which sends the user to the Play Store; the install
+referrer then carries the org (`InstallReferrerOrg.kt`).
+
+`app.html` redirects an installed app that did not verify the link to the custom-scheme link,
+which the app still handles:
 
 ```
 app://mobile.treetracker.org/org?id={orgId}&name={orgName}
 ```
 
-- `id` -- Organization identifier. Used to look up config in Firebase Remote Config under the key `org_config_{id}`.
-- `name` -- Organization display name. Used as fallback label if Remote Config is unavailable.
+- `org_id` / `id` -- Organization identifier. Used to look up config in Firebase Remote Config under the key `org_config_{id}`.
+- `org_name` / `name` -- Organization display name. Used as fallback label if Remote Config is unavailable.
 
-When the app opens this link it checks Firebase Remote Config for a matching key. If found, the full org config is applied. If not (offline, unknown ID, timeout), a minimal org is created using the provided name with default flows.
+Both are parsed in `navigation/OrgDeepLink.kt`, at cold start only. The App Link's host and path
+are in `OrgAppLink` there and in the `autoVerify` intent filter in `AndroidManifest.xml`; change
+them together.
+
+When the app opens either link it checks Firebase Remote Config for a matching key. If found, the full org config is applied. If not (offline, unknown ID, timeout), a minimal org is created using the provided name with default flows.
 
 ## Remote Config JSON Format
 

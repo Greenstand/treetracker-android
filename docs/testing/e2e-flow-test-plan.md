@@ -11,7 +11,7 @@ Single activity (`TreeTrackerActivity`, `singleTask`, portrait) hosting a Naviga
 
 | Area | Routes | Entry points |
 |---|---|---|
-| Start | `SplashRoute(orgId, orgName)` | Launcher, org deep link `app://mobile.treetracker.org/org?id=&name=` (cold start only) |
+| Start | `SplashRoute(orgId, orgName)` | Launcher, org App Link `https://app.treetracker.org/app.html?org_name=&org_id=` or org deep link `app://mobile.treetracker.org/org?id=&name=` (cold start only) |
 | First run | `LanguageRoute(isFromTopBar=false)` → `SignupFlowRoute` | Splash when no admin ("power user") exists |
 | Signup (one route, internal steps) | privacy dialog → credential (phone/email) → name → selfie (`ImageCaptureActivity`: `SelfieRoute` → `ImageReviewRoute`) | Language, UserSelect "add user", Settings logout, Delete profile (admin) |
 | Home | `DashboardRoute` | Splash (admin exists), Signup (first user) |
@@ -125,6 +125,7 @@ Run against a test backend or fake; assertions on dashboard counters and snackba
 | G2 | Cold start link, offline | Same in airplane mode → minimal org with defaults, capture still works | Offline requirement | No |
 | G3 | Malformed link | Missing id, wrong host → app starts normally | Defensive parsing | Unit only |
 | G4 | Link while app running | App in background → open link | See finding 4 | No |
+| G5 | Verified App Link, cold start | Tap `https://app.treetracker.org/app.html?org_name=…&org_id=…` → app opens with no browser → org name prefilled on Add org | App Links (#1468) skip the browser hop | Yes (`org-app-link.yaml`; the domain is approved by `seed-org.sh app-link`, as a debug build can't verify) |
 
 ### H. Sad paths and resilience (P0 for H1–H3, rest P1)
 

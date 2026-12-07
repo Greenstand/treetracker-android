@@ -6,12 +6,18 @@
 # The org config normally arrives from Firebase Remote Config (OrgConfigProvider), which is not
 # reachable from an offline emulator, and the org link only carries id and name. Offline, a link
 # builds a minimal org, so org-configured variants are written straight to the database.
+#
+# The app-link variant seeds no org: its flow brings the org in through an https org link. It
+# approves app.treetracker.org for the debug app instead, as the user would under "Open supported
+# links". A debug build can never pass App Links verification (its package and signing key are not
+# the ones in app.treetracker.org/.well-known/assetlinks.json, and the emulator is offline), so this
+# approval stands in for it. An app without the link's intent filter has nothing to approve.
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 ADB=${ADB:-adb}
 APP=org.greenstand.android.TreeTracker.debug
 if [[ $# -ne 3 || $1 != -s || $2 != emulator-* ]]; then
-  echo "Usage: bash e2e/seed-org.sh -s <emulator-serial> <session-note|tree-height|force-note|wallet-select>" >&2
+  echo "Usage: bash e2e/seed-org.sh -s <emulator-serial> <session-note|tree-height|force-note|wallet-select|app-link>" >&2
   exit 2
 fi
 SERIAL=$2
@@ -24,12 +30,20 @@ case "$VARIANT" in
   tree-height) SETUP="$USER_SELECT"; FLOW="$CAPTURE,$REVIEW,{\"route\":\"tree-height-selection\"}" ;;
   force-note) SETUP="$USER_SELECT"; FLOW="$CAPTURE,{\"route\":\"tree-image-review/{photoPath}\",\"features\":[\"forceNote\"]}" ;;
   wallet-select) SETUP="$USER_SELECT,{\"route\":\"wallet-select\"}"; FLOW="$CAPTURE,$REVIEW" ;;
+  app-link) ;;
   *) echo "Unknown variant: $VARIANT" >&2; exit 2 ;;
 esac
 ID="e2e-$VARIANT"
 
 bash "$ROOT/e2e/setup-device.sh" -s "$SERIAL" dashboard
 "$ADB" -s "$SERIAL" shell am force-stop "$APP"
+if [[ $VARIANT == app-link ]]; then
+  "$ADB" -s "$SERIAL" shell pm set-app-links-user-selection --user 0 --package "$APP" true app.treetracker.org \
+    || echo "This app declares no app.treetracker.org link; it stays unapproved."
+  "$ADB" -s "$SERIAL" shell pm get-app-links --user 0 "$APP" || true
+  echo "Seeded no org on $SERIAL; the flow opens an org link."
+  exit 0
+fi
 SQL=$(mktemp)
 cat > "$SQL" <<SQLEOF
 INSERT OR REPLACE INTO organization (_id, version, name, wallet_id, capture_setup_flow_json, capture_flow_json)
