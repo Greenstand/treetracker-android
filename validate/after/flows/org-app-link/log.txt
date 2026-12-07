@@ -1,0 +1,33 @@
+   0.000s tb 0.6.3: "G5 Org App Link opens the app" (/home/runner/work/treetracker-android/treetracker-android/e2e/flows/.ci-org-app-link.yaml)
+   0.000s device: android sdk gphone64 x86 64 (emulator-5554)
+   0.168s recording the screen to recording.mp4
+   0.168s ▶ Stop app "org.greenstand.android.TreeTracker.debug"  (.ci-org-app-link.yaml:14)
+   0.261s ✓ Stop app "org.greenstand.android.TreeTracker.debug"  93 ms
+   0.262s   --annotate: holding the screen 910ms for the recording
+   1.169s ▶ Set permissions  (.ci-org-app-link.yaml:15)
+   1.206s ✓ Set permissions  37 ms
+   1.206s ▶ Open https://app.treetracker.org/app.html?org_name=App%20Link%20Trees&org_id=424242  (.ci-org-app-link.yaml:16)
+   3.483s ✓ Open https://app.treetracker.org/app.html?org_name=App%20Link%20Trees&org_id=424242  2277 ms
+   3.483s ▶ Wait until id: TrackButton is visible  (.ci-org-app-link.yaml:19)
+   5.941s   snapshot history: screen context changed; discarding 1 snapshots
+   5.941s   found id: TrackButton: View #TrackButton [20,473][300,606], after 2458 ms and 3 reads
+   5.941s ✓ Wait until id: TrackButton is visible  2458 ms
+   5.941s ▶ Long press on id: TopBarLogo  (.ci-org-app-link.yaml:24)
+   5.995s   found id: TopBarLogo: ImageView "Treetracker icon" #TopBarLogo [125,43][195,93]
+   6.068s   waited 73 ms for a still screen
+   6.091s   found id: TopBarLogo: ImageView "Treetracker icon" #TopBarLogo [125,43][195,93]
+   9.129s   long press at (160, 68): the screen changed (sent in 3035 ms, waited 0 ms)
+   9.130s ✓ Long press on id: TopBarLogo  3188 ms
+   9.130s ▶ Scroll DOWN until "Current org: App Link Trees \\(424242\\)" is visible  (.ci-org-app-link.yaml:25)
+   9.146s   snapshot history: screen context changed; discarding 1 snapshots
+   9.328s   drag 1: (160, 478) -> (160, 74); target not on screen yet, 8 texts seen
+   9.397s   it sits flush with the edge of its list: it may be cut off there; bringing it in
+   9.519s   drag 2: (160, 320) -> (160, 115); target listed but 100% visible
+   9.638s   in view after 2 swipes, 507 ms: TextView "Current org: App Link Trees (424242)" [16,325][241,349]
+   9.638s ✓ Scroll DOWN until "Current org: App Link Trees \\(424242\\)" is visible  507 ms
+   9.638s   --annotate: holding the screen 790ms for the recording
+  10.425s ▶ Take screenshot step-06-end-scrollUntilVisible  (.ci-org-app-link.yaml:27)
+  10.594s ✓ Take screenshot step-06-end-scrollUntilVisible  169 ms
+  11.042s --annotate: recording.mp4 is in sync (its frame times say so, within -32 ms)
+  11.473s --annotate: drew 7 captions and 3 touches on recording.mp4 in 431 ms
+  11.473s PASSED in 11.473s
