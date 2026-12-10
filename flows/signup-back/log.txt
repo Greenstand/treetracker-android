@@ -1,0 +1,25 @@
+   0.000s tb 0.6.3: "A6 Back from signup" (/home/runner/work/treetracker-android/treetracker-android/e2e/flows/.ci-signup-back.yaml)
+   0.000s device: android sdk gphone64 x86 64 (emulator-5554)
+   0.659s recording the screen to recording.mp4
+   0.659s ▶ Launch app "org.greenstand.android.TreeTracker.debug"  (.ci-signup-back.yaml:8)
+   5.439s ✓ Launch app "org.greenstand.android.TreeTracker.debug"  4779 ms
+   5.439s ▶ Wait until id: LanguageOption_ENGLISH is visible  (.ci-signup-back.yaml:10)
+   6.201s   snapshot history: screen context changed; discarding 1 snapshots
+   7.772s   no change reported by the device for 1.5s while looking for id: LanguageOption_ENGLISH: reading the screen again
+   8.201s   snapshot history: screen context changed; discarding 1 snapshots
+   8.201s   log: the screen changed without the device reporting it (found by a re-read after 1.5s of silence); waits on this app may be slower
+   8.241s   found id: LanguageOption_ENGLISH: View #LanguageOption_ENGLISH [82,224][238,304], after 2802 ms and 3 reads
+   8.241s   the device's window list had no readable app window (0 windows without a root); a read past the accessibility cache found app window 9
+   8.241s ✓ Wait until id: LanguageOption_ENGLISH is visible  2802 ms
+   8.241s ▶ Tap on id: LanguageOption_ENGLISH  (.ci-signup-back.yaml:13)
+   8.241s   found id: LanguageOption_ENGLISH: View #LanguageOption_ENGLISH [82,224][238,304]
+   8.379s   waited 137 ms for a still screen
+   8.447s   found id: LanguageOption_ENGLISH: View #LanguageOption_ENGLISH [82,224][238,304]
+   8.582s   tap at (160, 264): the screen changed (sent in 44 ms, waited 62 ms)
+   8.582s ✓ Tap on id: LanguageOption_ENGLISH  340 ms
+   8.582s   --annotate: holding the screen 870ms for the recording
+   9.448s ▶ Take screenshot step-03-end-tapOn-LanguageOption_ENGLISH  (.ci-signup-back.yaml:14)
+   9.696s ✓ Take screenshot step-03-end-tapOn-LanguageOption_ENGLISH  247 ms
+  10.896s --annotate: recording.mp4 is in sync (its frame times say so, within -121 ms)
+  11.507s --annotate: drew 4 captions and 1 touches on recording.mp4 in 610 ms
+  11.507s PASSED in 11.506s
