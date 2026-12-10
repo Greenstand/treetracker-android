@@ -10,7 +10,8 @@ The admin panel hands out a verified Android App Link (#1468):
 https://app.treetracker.org/?org_name={orgName}&org_id={orgId}
 ```
 
-Only the root path opens the app. Older `/app.html` links open in the browser.
+Only the root path opens the app, and the trailing `/` is required. Older `/app.html` links open
+in the browser.
 
 With the app installed, Android opens this link in the app directly: no browser, no landing page
 and no "open with" chooser, offline too. Android verifies the domain when the app is installed,

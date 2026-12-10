@@ -91,8 +91,10 @@ class OrgDeepLinkTest {
         assertNull(route.orgName)
     }
 
+    // Intent filters match case-sensitively, so only an explicit intent can deliver this; the
+    // parser still accepts it rather than dropping the org.
     @Test
-    fun `app link host is matched case-insensitively`() {
+    fun `parser matches scheme and host case-insensitively`() {
         val route = parseStartRoute(viewIntent("HTTPS://App.TreeTracker.org/?org_id=42"))
 
         assertEquals("42", route.orgId)
@@ -101,6 +103,13 @@ class OrgDeepLinkTest {
     @Test
     fun `app link ignores the custom-scheme id and name params`() {
         val route = parseStartRoute(viewIntent("https://app.treetracker.org/?id=42&name=Acme"))
+
+        assertEquals(SplashRoute(), route)
+    }
+
+    @Test
+    fun `app link without the trailing slash is ignored`() {
+        val route = parseStartRoute(viewIntent("https://app.treetracker.org?org_id=42&org_name=Acme"))
 
         assertEquals(SplashRoute(), route)
     }
