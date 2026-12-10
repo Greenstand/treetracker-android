@@ -18,15 +18,6 @@ package org.greenstand.android.TreeTracker.navigation
 import android.content.Intent
 import android.net.Uri
 
-/**
- * The verified App Link the admin panel hands out
- * (`https://app.treetracker.org/?org_name={orgName}&org_id={orgId}`), #1468. Only the root path
- * is accepted: the older `/app.html` links are not.
- *
- * Host and path must match the `autoVerify` intent filter in `AndroidManifest.xml`; change both
- * together. The host is bound to `/.well-known/assetlinks.json` on it, which names this app's
- * package and the Play app-signing key.
- */
 internal object OrgAppLink {
     const val SCHEME = "https"
     const val HOST = "app.treetracker.org"

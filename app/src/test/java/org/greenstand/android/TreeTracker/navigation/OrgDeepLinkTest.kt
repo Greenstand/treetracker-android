@@ -91,8 +91,6 @@ class OrgDeepLinkTest {
         assertNull(route.orgName)
     }
 
-    // Intent filters match case-sensitively, so only an explicit intent can deliver this; the
-    // parser still accepts it rather than dropping the org.
     @Test
     fun `parser matches scheme and host case-insensitively`() {
         val route = parseStartRoute(viewIntent("HTTPS://App.TreeTracker.org/?org_id=42"))

@@ -28,8 +28,6 @@ import org.greenstand.android.TreeTracker.preferences.PrefKeys
 import org.greenstand.android.TreeTracker.preferences.Preferences
 import timber.log.Timber
 
-// TEST LINK: https://app.treetracker.org/?org_id=109288091&org_name=Kasiki%20Hai
-
 class OrgRepo(
     private val dao: TreeTrackerDAO,
     private val prefs: Preferences,
