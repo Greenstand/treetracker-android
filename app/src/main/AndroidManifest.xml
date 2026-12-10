@@ -78,9 +78,11 @@
                     android:scheme="app"/>
             </intent-filter>
 
-            <!-- Org App Links: https://app.treetracker.org/?org_id=..&org_name=.. opens the app
-                 directly once Android verifies assetlinks.json on that host (release package
-                 only). /app.html is the older landing page path. -->
+            <!-- Verified App Link for org links (#1468). Android checks
+                 https://app.treetracker.org/.well-known/assetlinks.json at install, so a tap opens
+                 the app with no browser or chooser. Keep host and path in step with OrgAppLink in
+                 navigation/OrgDeepLink.kt. A separate filter, so the app:// scheme above stays out
+                 of verification. -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>

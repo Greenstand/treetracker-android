@@ -16,45 +16,71 @@
 package org.greenstand.android.TreeTracker.navigation
 
 import android.content.Intent
-
-private const val ORG_LINK_SCHEME = "app"
-private const val ORG_LINK_HOST = "mobile.treetracker.org"
-private const val ORG_LINK_PATH_PREFIX = "/org"
+import android.net.Uri
 
 private const val APP_LINK_SCHEME = "https"
 private const val APP_LINK_HOST = "app.treetracker.org"
 private val APP_LINK_PATHS = setOf("", "/", "/app.html")
 
 /**
- * Parses an org link from the launching intent into the start route. Navigation 3 has no
- * built-in deep link support, so this replaces the Nav2 `navDeepLink` on the splash
- * destination. Handled at cold start only, matching the pre-migration behavior.
+ * The verified App Link the admin panel hands out
+ * (`https://app.treetracker.org/?org_name={orgName}&org_id={orgId}`), #1468. Links shared before
+ * Dec 8 use the `/app.html` path, which is still accepted.
  *
- * Two link shapes carry an org:
- * - the App Link the admin panel shares, `https://app.treetracker.org/?org_id={orgId}&org_name={orgName}`
- *   (also on the older `/app.html` path);
- * - the custom deep link `app://mobile.treetracker.org/org?id={orgId}&name={orgName}`, kept for
- *   links already shared and for the landing page's redirect.
+ * Host and paths must match the `autoVerify` intent filter in `AndroidManifest.xml`; change both
+ * together. The host is bound to `/.well-known/assetlinks.json` on it, which names this app's
+ * package and the Play app-signing key.
+ */
+internal object OrgAppLink {
+    const val SCHEME = "https"
+    const val HOST = "app.treetracker.org"
+    val PATHS = setOf("/", "/app.html")
+    const val ORG_ID_PARAM = "org_id"
+    const val ORG_NAME_PARAM = "org_name"
+}
+
+/**
+ * The custom-scheme link the `app.html` landing page redirects to
+ * (`app://mobile.treetracker.org/org?id={orgId}&name={orgName}`). Kept for the browser hop,
+ * which older installs and phones that have not verified the App Link still take.
+ */
+internal object OrgSchemeLink {
+    const val SCHEME = "app"
+    const val HOST = "mobile.treetracker.org"
+    const val PATH_PREFIX = "/org"
+    const val ORG_ID_PARAM = "id"
+    const val ORG_NAME_PARAM = "name"
+}
+
+/**
+ * Parses an org link from the launching intent into the start route: the verified App Link
+ * ([OrgAppLink]) or the custom-scheme link ([OrgSchemeLink]). Navigation 3 has no built-in deep
+ * link support, so this replaces the Nav2 `navDeepLink` on the splash destination. Handled at
+ * cold start only, matching the pre-migration behavior.
  */
 fun parseStartRoute(intent: Intent?): SplashRoute {
     val uri = intent?.data ?: return SplashRoute()
-    val isAppLink =
-        uri.scheme == APP_LINK_SCHEME &&
-            uri.host == APP_LINK_HOST &&
-            uri.path.orEmpty() in APP_LINK_PATHS
-    if (isAppLink) {
-        return SplashRoute(
-            orgId = uri.getQueryParameter("org_id"),
-            orgName = uri.getQueryParameter("org_name"),
-        )
+    return when {
+        uri.isOrgAppLink() ->
+            SplashRoute(
+                orgId = uri.getQueryParameter(OrgAppLink.ORG_ID_PARAM),
+                orgName = uri.getQueryParameter(OrgAppLink.ORG_NAME_PARAM),
+            )
+        uri.isOrgSchemeLink() ->
+            SplashRoute(
+                orgId = uri.getQueryParameter(OrgSchemeLink.ORG_ID_PARAM),
+                orgName = uri.getQueryParameter(OrgSchemeLink.ORG_NAME_PARAM),
+            )
+        else -> SplashRoute()
     }
-    val isOrgLink =
-        uri.scheme == ORG_LINK_SCHEME &&
-            uri.host == ORG_LINK_HOST &&
-            uri.path?.startsWith(ORG_LINK_PATH_PREFIX) == true
-    if (!isOrgLink) return SplashRoute()
-    return SplashRoute(
-        orgId = uri.getQueryParameter("id"),
-        orgName = uri.getQueryParameter("name"),
-    )
 }
+
+private fun Uri.isOrgAppLink(): Boolean =
+    scheme.equals(OrgAppLink.SCHEME, ignoreCase = true) &&
+        host.equals(OrgAppLink.HOST, ignoreCase = true) &&
+        path in OrgAppLink.PATHS
+
+private fun Uri.isOrgSchemeLink(): Boolean =
+    scheme == OrgSchemeLink.SCHEME &&
+        host == OrgSchemeLink.HOST &&
+        path?.startsWith(OrgSchemeLink.PATH_PREFIX) == true

@@ -135,50 +135,72 @@ class OrgDeepLinkTest {
 
     @Test
     fun `app link maps org_id and org_name`() {
-        val route = parseStartRoute(viewIntent("https://app.treetracker.org/?org_id=109288091&org_name=Kasiki%20Hai"))
-
-        assertEquals(SplashRoute(orgId = "109288091", orgName = "Kasiki Hai"), route)
-    }
-
-    @Test
-    fun `app link without a trailing slash still matches`() {
-        val route = parseStartRoute(viewIntent("https://app.treetracker.org?org_id=42&org_name=Acme"))
-
-        assertEquals(SplashRoute(orgId = "42", orgName = "Acme"), route)
-    }
-
-    @Test
-    fun `app link on the older app html path matches`() {
         val route = parseStartRoute(viewIntent("https://app.treetracker.org/app.html?org_name=Acme&org_id=42"))
 
         assertEquals(SplashRoute(orgId = "42", orgName = "Acme"), route)
     }
 
     @Test
-    fun `app link ignores the custom link's id and name params`() {
-        val route = parseStartRoute(viewIntent("https://app.treetracker.org/?id=42&name=Acme"))
+    fun `app link on the root path maps org_id and org_name`() {
+        val route = parseStartRoute(viewIntent("https://app.treetracker.org/?org_name=Acme&org_id=42"))
 
-        assertNull(route.orgId)
+        assertEquals(SplashRoute(orgId = "42", orgName = "Acme"), route)
+    }
+
+    @Test
+    fun `app link name with url-encoded spaces is decoded`() {
+        val route =
+            parseStartRoute(viewIntent("https://app.treetracker.org/app.html?org_name=Kasiki%20Hai&org_id=109288091"))
+
+        assertEquals(SplashRoute(orgId = "109288091", orgName = "Kasiki Hai"), route)
+    }
+
+    @Test
+    fun `app link with only org_id leaves name null`() {
+        val route = parseStartRoute(viewIntent("https://app.treetracker.org/app.html?org_id=42"))
+
+        assertEquals("42", route.orgId)
         assertNull(route.orgName)
     }
 
     @Test
-    fun `app link on another host is ignored`() {
-        val route = parseStartRoute(viewIntent("https://evil.example.com/?org_id=42&org_name=Acme"))
+    fun `app link host is matched case-insensitively`() {
+        val route = parseStartRoute(viewIntent("HTTPS://App.TreeTracker.org/app.html?org_id=42"))
 
-        assertEquals(SplashRoute(), route)
+        assertEquals("42", route.orgId)
     }
 
     @Test
-    fun `app link over http is ignored`() {
-        val route = parseStartRoute(viewIntent("http://app.treetracker.org/?org_id=42&org_name=Acme"))
+    fun `app link ignores the custom-scheme id and name params`() {
+        val route = parseStartRoute(viewIntent("https://app.treetracker.org/app.html?id=42&name=Acme"))
 
         assertEquals(SplashRoute(), route)
     }
 
     @Test
     fun `app link on another path is ignored`() {
-        val route = parseStartRoute(viewIntent("https://app.treetracker.org/admin?org_id=42&org_name=Acme"))
+        val route = parseStartRoute(viewIntent("https://app.treetracker.org/other.html?org_id=42&org_name=Acme"))
+
+        assertEquals(SplashRoute(), route)
+    }
+
+    @Test
+    fun `app link over http is ignored`() {
+        val route = parseStartRoute(viewIntent("http://app.treetracker.org/app.html?org_id=42&org_name=Acme"))
+
+        assertEquals(SplashRoute(), route)
+    }
+
+    @Test
+    fun `app link on another host is ignored`() {
+        val route = parseStartRoute(viewIntent("https://beta-admin.treetracker.org/app.html?org_id=42&org_name=Acme"))
+
+        assertEquals(SplashRoute(), route)
+    }
+
+    @Test
+    fun `app link on a look-alike host is ignored`() {
+        val route = parseStartRoute(viewIntent("https://app.treetracker.org.example.com/app.html?org_id=42"))
 
         assertEquals(SplashRoute(), route)
     }

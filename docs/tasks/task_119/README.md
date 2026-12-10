@@ -1,37 +1,36 @@
-# Task 119 - Org App Links on app.treetracker.org
+# Task 119 - Verified App Links for org links
 
 ## Goal
 
-Open org links as verified Android App Links instead of a browser hop to the `app://` deep
-link (issue #1468). `https://app.treetracker.org/.well-known/assetlinks.json` is live with the
-release package and the Play app-signing SHA-256, and the admin panel now shares
-`https://app.treetracker.org/?org_name=..&org_id=..`.
+Open org links on `app.treetracker.org` in the app directly, with no browser or website in between
+(issue #1468).
+
+## Problem
+
+Org links pointed to `app.html`, which redirected to `app://mobile.treetracker.org/org`. A tap went
+link, browser, `app.html`, redirect, app: it needed a network connection and could show an
+"open with" chooser. `app.treetracker.org` now serves `/.well-known/assetlinks.json` with the
+package and the Play app-signing SHA-256, and the admin panel's org links start with
+`https://app.treetracker.org/app.html?org_name=...&org_id=...`.
 
 ## Changes
 
-- `AndroidManifest.xml`: an `autoVerify` https intent filter for host `app.treetracker.org`,
-  paths `/` and `/app.html` (the older landing page path).
-- `OrgDeepLink.parseStartRoute` reads `org_id` / `org_name` from that link. The `app://` link
-  (`id` / `name`) still works, for links already shared and the landing page's redirect.
-- Flow `e2e/flows/org-app-link.yaml`: the https link opens the app and applies a minimal org,
-  so capture setup skips Add org.
+- `AndroidManifest.xml`: a separate `autoVerify` intent filter for
+  `https://app.treetracker.org/app.html` on `TreeTrackerActivity`.
+- `OrgDeepLink.kt`: `parseStartRoute` reads `org_id` and `org_name` from that link into the same
+  `SplashRoute` the custom-scheme link fills, so the rest of the org-link flow (Remote Config or a
+  minimal org, the planter binding) is unchanged. Host and path are in `OrgAppLink`. The
+  `app://mobile.treetracker.org/org` link is kept for the browser hop older installs still take.
+- `OrgDeepLinkTest`: the new link, its params, and wrong scheme, host, path and params.
+- `e2e/flows/org-app-link.yaml` (G5): opens the link with no target app and checks the app, not a
+  browser, takes it and that the link's org is current (Dev options shows its name and id).
+  `seed-org.sh app-link` seeds Ada and approves
+  the domain for the debug app, since a debug build cannot pass verification.
+- Docs: `org-link-features.md`, the e2e test plan.
 
-## Testing on a device
+## Open
 
-Only the release package (`org.greenstand.android.TreeTracker`) is in assetlinks.json, so only
-release builds verify. For a debug/dev build, approve the domain by hand (Android 12+):
-
-```bash
-PKG=org.greenstand.android.TreeTracker.debug
-adb shell pm set-app-links-user-selection --user cur --package $PKG true app.treetracker.org
-adb shell am start -a android.intent.action.VIEW -d "https://app.treetracker.org/?org_id=42&org_name=Acme"
-```
-
-Release build: `adb shell pm verify-app-links --re-verify org.greenstand.android.TreeTracker`,
-then `adb shell pm get-app-links org.greenstand.android.TreeTracker` should show
-`app.treetracker.org: verified`.
-
-## Verification
-
-- `OrgDeepLinkTest` covers the https link shapes. Run in CI (the authoring session had no
-  Android SDK).
+- Since Dec 8 the panel shares `https://app.treetracker.org/?org_name=..&org_id=..` (path `/`).
+  The app accepts `/` and the older `/app.html` (`OrgAppLink.PATHS` and the manifest filter).
+- A link tapped while the app is running is still ignored (cold start only, finding 4 in the test
+  plan); unchanged here.
