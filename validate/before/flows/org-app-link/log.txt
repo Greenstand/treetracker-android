@@ -1,0 +1,29 @@
+   0.000s tb 0.6.3: "G5 Org App Link opens the app" (/home/runner/work/treetracker-android/treetracker-android/e2e/flows/.ci-org-app-link.yaml)
+   0.000s device: android sdk gphone64 x86 64 (emulator-5554)
+   0.330s recording the screen to recording.mp4
+   0.331s ▶ Stop app "org.greenstand.android.TreeTracker.debug"  (.ci-org-app-link.yaml:14)
+   0.510s ✓ Stop app "org.greenstand.android.TreeTracker.debug"  178 ms
+   0.510s   --annotate: holding the screen 820ms for the recording
+   1.331s ▶ Set permissions  (.ci-org-app-link.yaml:15)
+   1.398s ✓ Set permissions  66 ms
+   1.398s ▶ Open https://app.treetracker.org/?org_name=App%20Link%20Trees&org_id=424242  (.ci-org-app-link.yaml:16)
+   2.336s ✓ Open https://app.treetracker.org/?org_name=App%20Link%20Trees&org_id=424242  937 ms
+   2.336s   --annotate: holding the screen 60ms for the recording
+   2.400s ▶ Wait until id: TrackButton is visible  (.ci-org-app-link.yaml:19)
+   4.018s   no change reported by the device for 1.5s while looking for id: TrackButton: reading the screen again
+   7.033s   no change reported by the device for 3s while looking for id: TrackButton: reading the screen again
+  10.044s   no change reported by the device for 3s while looking for id: TrackButton: reading the screen again
+  13.057s   no change reported by the device for 3s while looking for id: TrackButton: reading the screen again
+  16.068s   no change reported by the device for 3s while looking for id: TrackButton: reading the screen again
+  19.079s   no change reported by the device for 3s while looking for id: TrackButton: reading the screen again
+  22.090s   no change reported by the device for 3s while looking for id: TrackButton: reading the screen again
+  25.100s   no change reported by the device for 3s while looking for id: TrackButton: reading the screen again
+  28.111s   no change reported by the device for 3s while looking for id: TrackButton: reading the screen again
+  31.122s   no change reported by the device for 3s while looking for id: TrackButton: reading the screen again
+  32.401s   deadline reached 1.27s after the last read: reading the screen once more
+  32.411s   not found: id: TrackButton, after 30010 ms and 14 reads (screen: com.android.chrome, 39 elements, allowed 30s)
+  32.411s ✗ Wait until id: TrackButton is visible  30010 ms: Assertion is false: id: TrackButton is visible
+  32.697s --annotate: recording.mp4 is in sync (its frame times say so, within -69 ms)
+  33.374s --annotate: drew 4 captions and 0 touches on recording.mp4 in 677 ms
+  33.532s FAILED in 33.374s: Assertion is false: id: TrackButton is visible
+  33.532s the screen at the failure: screen*.txt, screenshot*.png, hierarchy*.json in this folder

@@ -1,0 +1,32 @@
+   0.000s tb 0.6.3: "G5 Org App Link opens the app" (/home/runner/work/treetracker-android/treetracker-android/e2e/flows/.ci-org-app-link.yaml)
+   0.000s device: android sdk gphone64 x86 64 (emulator-5554)
+   0.159s recording the screen to recording.mp4
+   0.159s ▶ Stop app "org.greenstand.android.TreeTracker.debug"  (.ci-org-app-link.yaml:14)
+   0.254s ✓ Stop app "org.greenstand.android.TreeTracker.debug"  95 ms
+   0.254s   --annotate: holding the screen 900ms for the recording
+   1.159s ▶ Set permissions  (.ci-org-app-link.yaml:15)
+   1.188s ✓ Set permissions  28 ms
+   1.188s ▶ Open https://app.treetracker.org/?org_name=App%20Link%20Trees&org_id=424242  (.ci-org-app-link.yaml:16)
+   2.862s ✓ Open https://app.treetracker.org/?org_name=App%20Link%20Trees&org_id=424242  1673 ms
+   2.862s ▶ Wait until id: TrackButton is visible  (.ci-org-app-link.yaml:19)
+   4.927s   snapshot history: screen context changed; discarding 1 snapshots
+   4.927s   found id: TrackButton: View #TrackButton [20,473][300,606], after 2065 ms and 4 reads
+   4.927s ✓ Wait until id: TrackButton is visible  2065 ms
+   4.927s ▶ Long press on id: TopBarLogo  (.ci-org-app-link.yaml:22)
+   4.981s   found id: TopBarLogo: ImageView "Treetracker icon" #TopBarLogo [125,43][195,93]
+   5.080s   waited 99 ms for a still screen
+   5.122s   found id: TopBarLogo: ImageView "Treetracker icon" #TopBarLogo [125,43][195,93]
+   8.147s   long press at (160, 68): the screen changed (sent in 3022 ms, waited 0 ms)
+   8.148s ✓ Long press on id: TopBarLogo  3220 ms
+   8.148s ▶ Assert that "424242", id: CurrentOrgId is visible  (.ci-org-app-link.yaml:23)
+   8.169s   snapshot history: screen context changed; discarding 1 snapshots
+   8.169s   found "424242", id: CurrentOrgId: TextView "424242" #CurrentOrgId [246,76][304,100]
+   8.169s ✓ Assert that "424242", id: CurrentOrgId is visible  21 ms
+   8.169s ▶ Assert that "App Link Trees", id: CurrentOrgName is visible  (.ci-org-app-link.yaml:24)
+   8.182s   found "App Link Trees", id: CurrentOrgName: TextView "App Link Trees" #CurrentOrgName [187,116][304,140]
+   8.182s ✓ Assert that "App Link Trees", id: CurrentOrgName is visible  12 ms
+   8.182s ▶ Take screenshot step-07-end-assertVisible-CurrentOrgName  (.ci-org-app-link.yaml:25)
+   8.342s ✓ Take screenshot step-07-end-assertVisible-CurrentOrgName  159 ms
+   8.581s --annotate: recording.mp4 is in sync (its frame times say so, within -41 ms)
+   8.831s --annotate: drew 8 captions and 1 touches on recording.mp4 in 250 ms
+   8.831s PASSED in 8.831s

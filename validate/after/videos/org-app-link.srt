@@ -1,0 +1,32 @@
+1
+00:00:00,000 --> 00:00:01,000
+Stop app "org.greenstand.android.TreeTracker.debug"
+
+2
+00:00:01,000 --> 00:00:01,029
+Set permissions
+
+3
+00:00:01,029 --> 00:00:02,703
+Open https://app.treetracker.org/?org_name=App%20Link%20Trees&org_id=424242
+
+4
+00:00:02,703 --> 00:00:04,768
+Wait until id: TrackButton is visible
+
+5
+00:00:04,768 --> 00:00:07,989
+Long press on id: TopBarLogo
+
+6
+00:00:07,989 --> 00:00:08,010
+Assert that "424242", id: CurrentOrgId is visible
+
+7
+00:00:08,010 --> 00:00:08,023
+Assert that "App Link Trees", id: CurrentOrgName is visible
+
+8
+00:00:08,023 --> 00:00:08,183
+Take screenshot step-07-end-assertVisible-CurrentOrgName
+
