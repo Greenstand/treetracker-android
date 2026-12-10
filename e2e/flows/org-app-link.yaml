@@ -1,5 +1,5 @@
-# G5 (#1468): tapping an https org link (app.treetracker.org/app.html, the link the admin panel
-# hands out) opens Tree Tracker directly, with no browser or website in between, and the linked
+# G5 (#1468): tapping an https org link (app.treetracker.org/?org_id=.., the link the admin panel
+# hands out since Dec 8) opens Tree Tracker directly, with no browser or website in between, and the linked
 # org becomes the current org.
 #
 # Needs `bash e2e/seed-org.sh -s <serial> app-link`: Ada Admin is seeded and app.treetracker.org is
@@ -14,7 +14,7 @@ tags: [org-config]
 - stopApp
 - setPermissions: {permissions: {all: allow}}
 - openLink:
-    link: "https://app.treetracker.org/app.html?org_name=App%20Link%20Trees&org_id=424242"
+    link: "https://app.treetracker.org/?org_name=App%20Link%20Trees&org_id=424242"
     browser: true
 - extendedWaitUntil:
     visible: {id: TrackButton}

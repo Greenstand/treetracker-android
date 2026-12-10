@@ -7,8 +7,10 @@ Org links configure the app for a specific organization. The deeplink passes an 
 The admin panel hands out a verified Android App Link (#1468):
 
 ```
-https://app.treetracker.org/app.html?org_name={orgName}&org_id={orgId}
+https://app.treetracker.org/?org_name={orgName}&org_id={orgId}
 ```
+
+Links shared before Dec 8 used the `/app.html` path; the app accepts both.
 
 With the app installed, Android opens this link in the app directly: no browser, no `app.html` page
 and no "open with" chooser, offline too. Android verifies the domain when the app is installed,
@@ -30,7 +32,7 @@ app://mobile.treetracker.org/org?id={orgId}&name={orgName}
 - `org_id` / `id` -- Organization identifier. Used to look up config in Firebase Remote Config under the key `org_config_{id}`.
 - `org_name` / `name` -- Organization display name. Used as fallback label if Remote Config is unavailable.
 
-Both are parsed in `navigation/OrgDeepLink.kt`, at cold start only. The App Link's host and path
+Both are parsed in `navigation/OrgDeepLink.kt`, at cold start only. The App Link's host and paths
 are in `OrgAppLink` there and in the `autoVerify` intent filter in `AndroidManifest.xml`; change
 them together.
 

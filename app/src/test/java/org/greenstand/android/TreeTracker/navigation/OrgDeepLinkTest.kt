@@ -141,6 +141,13 @@ class OrgDeepLinkTest {
     }
 
     @Test
+    fun `app link on the root path maps org_id and org_name`() {
+        val route = parseStartRoute(viewIntent("https://app.treetracker.org/?org_name=Acme&org_id=42"))
+
+        assertEquals(SplashRoute(orgId = "42", orgName = "Acme"), route)
+    }
+
+    @Test
     fun `app link name with url-encoded spaces is decoded`() {
         val route =
             parseStartRoute(viewIntent("https://app.treetracker.org/app.html?org_name=Kasiki%20Hai&org_id=109288091"))

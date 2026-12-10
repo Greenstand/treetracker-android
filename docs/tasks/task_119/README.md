@@ -30,7 +30,7 @@ package and the Play app-signing SHA-256, and the admin panel's org links start 
 
 ## Open
 
-- The path `/app.html` may change (asked in Slack on Dec 7). Change `OrgAppLink.PATH` and the
-  manifest filter together.
+- Since Dec 8 the panel shares `https://app.treetracker.org/?org_name=..&org_id=..` (path `/`).
+  The app accepts `/` and the older `/app.html` (`OrgAppLink.PATHS` and the manifest filter).
 - A link tapped while the app is running is still ignored (cold start only, finding 4 in the test
   plan); unchanged here.
