@@ -11,7 +11,7 @@ Single activity (`TreeTrackerActivity`, `singleTask`, portrait) hosting a Naviga
 
 | Area | Routes | Entry points |
 |---|---|---|
-| Start | `SplashRoute(orgId, orgName)` | Launcher, org App Link `https://app.treetracker.org/?org_name=&org_id=` (also `/app.html`; cold start only) |
+| Start | `SplashRoute(orgId, orgName)` | Launcher, org App Link `https://app.treetracker.org/?org_name=&org_id=` (cold start only) |
 | First run | `LanguageRoute(isFromTopBar=false)` → `SignupFlowRoute` | Splash when no admin ("power user") exists |
 | Signup (one route, internal steps) | privacy dialog → credential (phone/email) → name → selfie (`ImageCaptureActivity`: `SelfieRoute` → `ImageReviewRoute`) | Language, UserSelect "add user", Settings logout, Delete profile (admin) |
 | Home | `DashboardRoute` | Splash (admin exists), Signup (first user) |

@@ -26,8 +26,8 @@ Org links are deep links that open the app and apply organization-specific confi
 ## Link Format
 
 Org links are verified Android App Links, and the only way to link into the app:
-`https://app.treetracker.org/?org_id={id}&org_name={name}` (the older `/app.html` path also
-works). The custom `app://mobile.treetracker.org/org` deep link was removed. See
+`https://app.treetracker.org/?org_id={id}&org_name={name}`. Older `/app.html` links don't open
+the app. The custom `app://mobile.treetracker.org/org` deep link was removed. See
 [Org Link Features](org-link-features.md) and [task 119](../tasks/task_119/README.md).
 
 ## Debug Overrides

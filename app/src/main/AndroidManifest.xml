@@ -70,7 +70,7 @@
 
             <!-- Verified App Link for org links (#1468), the only way to link into the app.
                  Android checks https://app.treetracker.org/.well-known/assetlinks.json at install,
-                 so a tap opens the app with no browser or chooser. Keep host and paths in step
+                 so a tap opens the app with no browser or chooser. Keep host and path in step
                  with OrgAppLink in navigation/OrgDeepLink.kt. -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW"/>
@@ -79,7 +79,6 @@
                 <data android:scheme="https"/>
                 <data android:host="app.treetracker.org"/>
                 <data android:path="/"/>
-                <data android:path="/app.html"/>
             </intent-filter>
 
         </activity>

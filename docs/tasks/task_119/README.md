@@ -10,13 +10,13 @@ Open org links on `app.treetracker.org` in the app directly, with no browser or 
 Org links pointed to `app.html`, which redirected to `app://mobile.treetracker.org/org`. A tap went
 link, browser, `app.html`, redirect, app: it needed a network connection and could show an
 "open with" chooser. `app.treetracker.org` now serves `/.well-known/assetlinks.json` with the
-package and the Play app-signing SHA-256, and the admin panel's org links start with
-`https://app.treetracker.org/app.html?org_name=...&org_id=...`.
+package and the Play app-signing SHA-256, and the admin panel's org links are
+`https://app.treetracker.org/?org_name=...&org_id=...`.
 
 ## Changes
 
 - `AndroidManifest.xml`: a separate `autoVerify` intent filter for
-  `https://app.treetracker.org/app.html` on `TreeTrackerActivity`.
+  `https://app.treetracker.org/` (path `/` only) on `TreeTrackerActivity`.
 - `OrgDeepLink.kt`: `parseStartRoute` reads `org_id` and `org_name` from that link into the same
   `SplashRoute` the custom-scheme link fills, so the rest of the org-link flow (Remote Config or a
   minimal org, the planter binding) is unchanged. Host and path are in `OrgAppLink`. The
@@ -31,7 +31,8 @@ package and the Play app-signing SHA-256, and the admin panel's org links start 
 ## Open
 
 - Since Dec 8 the panel shares `https://app.treetracker.org/?org_name=..&org_id=..` (path `/`).
-  The app accepts `/` and the older `/app.html` (`OrgAppLink.PATHS` and the manifest filter).
+  The app accepts only `/` (`OrgAppLink.PATH` and the manifest filter); `/app.html` links no
+  longer open the app.
 - A link tapped while the app is running is still ignored (cold start only, finding 4 in the test
   plan); unchanged here.
 

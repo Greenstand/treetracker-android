@@ -20,17 +20,17 @@ import android.net.Uri
 
 /**
  * The verified App Link the admin panel hands out
- * (`https://app.treetracker.org/?org_name={orgName}&org_id={orgId}`), #1468. Links shared before
- * Dec 8 use the `/app.html` path, which is still accepted.
+ * (`https://app.treetracker.org/?org_name={orgName}&org_id={orgId}`), #1468. Only the root path
+ * is accepted: the older `/app.html` links are not.
  *
- * Host and paths must match the `autoVerify` intent filter in `AndroidManifest.xml`; change both
+ * Host and path must match the `autoVerify` intent filter in `AndroidManifest.xml`; change both
  * together. The host is bound to `/.well-known/assetlinks.json` on it, which names this app's
  * package and the Play app-signing key.
  */
 internal object OrgAppLink {
     const val SCHEME = "https"
     const val HOST = "app.treetracker.org"
-    val PATHS = setOf("/", "/app.html")
+    const val PATH = "/"
     const val ORG_ID_PARAM = "org_id"
     const val ORG_NAME_PARAM = "org_name"
 }
@@ -53,4 +53,4 @@ fun parseStartRoute(intent: Intent?): SplashRoute {
 private fun Uri.isOrgAppLink(): Boolean =
     scheme.equals(OrgAppLink.SCHEME, ignoreCase = true) &&
         host.equals(OrgAppLink.HOST, ignoreCase = true) &&
-        path in OrgAppLink.PATHS
+        path == OrgAppLink.PATH

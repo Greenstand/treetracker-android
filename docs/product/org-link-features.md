@@ -10,16 +10,16 @@ The admin panel hands out a verified Android App Link (#1468):
 https://app.treetracker.org/?org_name={orgName}&org_id={orgId}
 ```
 
-Links shared before Dec 8 used the `/app.html` path; the app accepts both.
+Only the root path opens the app. Older `/app.html` links open in the browser.
 
-With the app installed, Android opens this link in the app directly: no browser, no `app.html` page
+With the app installed, Android opens this link in the app directly: no browser, no landing page
 and no "open with" chooser, offline too. Android verifies the domain when the app is installed,
 against `https://app.treetracker.org/.well-known/assetlinks.json`, which names the package
 `org.greenstand.android.TreeTracker` and the Play app-signing key's SHA-256. So only Play builds
 verify: debug, dev and other builds (another package suffix or signing key) open the link in the
 browser, unless the domain is approved by hand (Settings → Apps → Tree Tracker → Open by default,
 or `adb shell pm set-app-links-user-selection --user 0 --package <package> true app.treetracker.org`).
-Without the app, the link opens `app.html`, which sends the user to the Play Store; the install
+Without the app, the link opens the landing page, which sends the user to the Play Store; the install
 referrer then carries the org (`InstallReferrerOrg.kt`).
 
 This is the only link the app opens. The old custom-scheme link
