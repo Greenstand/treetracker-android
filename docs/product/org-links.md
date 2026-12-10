@@ -23,6 +23,14 @@ Org links are deep links that open the app and apply organization-specific confi
 - Better data integrity for org association.
 - Simpler org switching for shared devices.
 
+## Link Formats
+
+- App Link (what the admin panel shares): `https://app.treetracker.org/?org_id={id}&org_name={name}`.
+  Verified through `https://app.treetracker.org/.well-known/assetlinks.json`, so it opens the app
+  directly, offline too. Without the app, the same URL loads the landing page, which sends the
+  user to Play with the org in the install referrer. See [task 119](../tasks/task_119/README.md).
+- Custom deep link (older): `app://mobile.treetracker.org/org?id={id}&name={name}`. Still handled.
+
 ## Debug Overrides
 
 Debug builds can override the current org's link settings from Settings → Dev Options →

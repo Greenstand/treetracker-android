@@ -1,0 +1,24 @@
+# G: an org App Link (https://app.treetracker.org/?org_id=..&org_name=..) opens the app and
+# applies the org. Offline, a link builds a minimal org whose capture setup is user select only,
+# so after picking a user, Next goes straight to capture and skips the default org's Add org
+# screen. Before the https intent filter the link can't open the app at all. Covers #1468.
+appId: org.greenstand.android.TreeTracker.debug
+name: G Org App Link
+tags: [dev-tools]
+---
+- stopApp
+- openLink: "https://app.treetracker.org/?org_id=4242&org_name=App%20Link%20Org"
+- extendedWaitUntil:
+    visible: {id: TrackButton}
+    timeout: 30000
+- tapOn: {id: TrackButton}
+- tapOn: {id: "UserButton_5551230001"}
+- tapOn: {id: ArrowForwardButton}
+- runFlow:
+    when: {visible: {id: TutorialDoneButton}}
+    commands:
+      - tapOn: {id: TutorialDoneButton}
+- extendedWaitUntil:
+    visible: {id: CaptureButton}
+    timeout: 30000
+- assertNotVisible: {id: OrgNameField}
