@@ -64,6 +64,7 @@ import org.greenstand.android.TreeTracker.models.messages.MessageUploader
 import org.greenstand.android.TreeTracker.models.messages.MessagesRepo
 import org.greenstand.android.TreeTracker.models.organization.InstallReferrerDataSource
 import org.greenstand.android.TreeTracker.models.organization.InstallReferrerOrgProvider
+import org.greenstand.android.TreeTracker.models.organization.LinkedOrgIdResolver
 import org.greenstand.android.TreeTracker.models.organization.OrgConfigProvider
 import org.greenstand.android.TreeTracker.models.organization.PlayInstallReferrerDataSource
 import org.greenstand.android.TreeTracker.models.organization.OrgOverrideStore
@@ -172,6 +173,8 @@ val appModule =
 
         single { InstallReferrerOrgProvider(get(), get()) }
 
+        factory { LinkedOrgIdResolver(get(), get()) }
+
         single {
             org.greenstand.android.TreeTracker.models.organization
                 .FeatureResolver(get())
@@ -254,7 +257,7 @@ val appModule =
 
         factory { TreesToSyncHelper(get(), get()) }
 
-        factory { PlanterUploader(get(), get(), get(), get()) }
+        factory { PlanterUploader(get(), get(), get(), get(), get()) }
 
         factory { SessionUploader(get(), get(), get()) }
 

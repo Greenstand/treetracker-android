@@ -385,6 +385,48 @@ class OrgRepoRemoteConfigTest {
             assertNull(sharedPrefs.getString("greenstand/system-settings/current-org", null))
         }
 
+    @Test
+    fun `no org link applied means no linked org`() {
+        assertNull(repo.linkedOrg())
+    }
+
+    @Test
+    fun `an org link from Remote Config is remembered as the linked org`() =
+        runTest {
+            repo.addOrgFromRemoteConfig("42", "Acme", """{"captureSetupFlow": [{"route": "user-select"}], "captureFlow": [{"route": "capture/{profilePicUrl}"}]}""")
+
+            assertEquals(OrgLink("42", "Acme"), repo.linkedOrg())
+        }
+
+    @Test
+    fun `a minimal org link is remembered and a later link replaces it`() =
+        runTest {
+            repo.addMinimalOrg("7", "Seven")
+            repo.addMinimalOrg("8", "Eight")
+
+            assertEquals(OrgLink("8", "Eight"), repo.linkedOrg())
+        }
+
+    @Test
+    fun `a failed org link is not remembered`() =
+        runTest {
+            coEvery { store.dao.insertOrg(match { it.id == "7" }) } throws IllegalStateException("db")
+            repo.init()
+
+            repo.addMinimalOrg("7", "Seven")
+
+            assertNull(repo.linkedOrg())
+        }
+
+    @Test
+    fun `switching org does not change the linked org`() =
+        runTest {
+            repo.addMinimalOrg("7", "Seven")
+            repo.setOrg(OrgRepo.DEFAULT_ORG_ID)
+
+            assertEquals(OrgLink("7", "Seven"), repo.linkedOrg())
+        }
+
     private companion object {
         val MINIMAL_SETUP_FLOW = listOf(Destination(RouteRegistry.ROUTE_USER_SELECT))
         val MINIMAL_CAPTURE_FLOW =

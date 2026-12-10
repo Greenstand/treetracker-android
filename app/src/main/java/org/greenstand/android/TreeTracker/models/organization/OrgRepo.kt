@@ -147,6 +147,7 @@ class OrgRepo(
             val validatedEntity = validateOrgRoutes(orgEntity)
             dao.insertOrg(validatedEntity)
             setOrg(validatedEntity.id)
+            rememberLinkedOrg(validatedEntity.id, orgName)
             Timber.tag(ORG_LINK_TAG).i("Org '$orgName' ($orgId) loaded from Remote Config")
             true
         } catch (e: Exception) {
@@ -182,12 +183,33 @@ class OrgRepo(
                 )
             dao.insertOrg(orgEntity)
             setOrg(orgEntity.id)
+            rememberLinkedOrg(orgEntity.id, orgName)
             Timber.tag(ORG_LINK_TAG).i("Minimal org '$orgName' ($orgId) created with default flows")
             true
         } catch (e: Exception) {
             Timber.tag(ORG_LINK_TAG).e(e, "Failed to create minimal org for $orgId")
             false
         }
+
+    /**
+     * The org the most recent org link (deep link or install referrer) applied, or null if
+     * none ever did. Uploads use it to bind planters to that org.
+     */
+    fun linkedOrg(): OrgLink? {
+        val id = prefs.getString(LINKED_ORG_ID_KEY, null)?.takeIf { it.isNotBlank() } ?: return null
+        return OrgLink(id, prefs.getString(LINKED_ORG_NAME_KEY, null).orEmpty())
+    }
+
+    private fun rememberLinkedOrg(
+        orgId: String,
+        orgName: String,
+    ) {
+        prefs
+            .edit()
+            .putString(LINKED_ORG_ID_KEY, orgId)
+            .putString(LINKED_ORG_NAME_KEY, orgName)
+            .commit()
+    }
 
     private fun validateOrgRoutes(entity: OrganizationEntity): OrganizationEntity {
         val setupFlow = json.decodeFromString<List<Destination>>(entity.captureSetupFlowJson)
@@ -228,5 +250,7 @@ class OrgRepo(
         const val DEFAULT_ORG_ID = "-1"
         private const val ORG_LINK_TAG = "OrgLink"
         private val CURRENT_ORG_ID_KEY = PrefKeys.SYSTEM_SETTINGS + PrefKey("current-org")
+        private val LINKED_ORG_ID_KEY = PrefKeys.SYSTEM_SETTINGS + PrefKey("linked-org-id")
+        private val LINKED_ORG_NAME_KEY = PrefKeys.SYSTEM_SETTINGS + PrefKey("linked-org-name")
     }
 }

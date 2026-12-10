@@ -26,6 +26,7 @@ import org.greenstand.android.TreeTracker.api.models.requests.RegistrationReques
 import org.greenstand.android.TreeTracker.api.models.requests.UploadBundle
 import org.greenstand.android.TreeTracker.api.models.requests.WalletRegistrationRequest
 import org.greenstand.android.TreeTracker.database.TreeTrackerDAO
+import org.greenstand.android.TreeTracker.models.organization.LinkedOrgIdResolver
 import org.greenstand.android.TreeTracker.usecases.UploadImageParams
 import org.greenstand.android.TreeTracker.usecases.UploadImageUseCase
 import org.greenstand.android.TreeTracker.utilities.md5
@@ -41,6 +42,7 @@ class PlanterUploader(
     private val uploadImageUseCase: UploadImageUseCase,
     private val json: Json,
     private val objectStorageClient: ObjectStorageClient,
+    private val linkedOrgIdResolver: LinkedOrgIdResolver,
 ) {
     suspend fun upload(instanceId: String) {
         withContext(Dispatchers.IO) {
@@ -174,6 +176,7 @@ class PlanterUploader(
                         lon = user.longitude,
                         imageUrl = user.photoUrl!!,
                         createdAt = user.createdAt.toString(),
+                        organizationId = linkedOrgIdResolver.organizationIdFor(user),
                     )
                 }
 

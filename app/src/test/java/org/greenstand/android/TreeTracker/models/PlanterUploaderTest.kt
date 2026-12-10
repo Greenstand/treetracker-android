@@ -28,8 +28,10 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.Instant
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.double
+import kotlinx.serialization.json.int
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -39,6 +41,7 @@ import org.greenstand.android.TreeTracker.database.TreeTrackerDAO
 import org.greenstand.android.TreeTracker.database.entity.UserEntity
 import org.greenstand.android.TreeTracker.database.legacy.entity.PlanterCheckInEntity
 import org.greenstand.android.TreeTracker.database.legacy.entity.PlanterInfoEntity
+import org.greenstand.android.TreeTracker.models.organization.LinkedOrgIdResolver
 import org.greenstand.android.TreeTracker.usecases.UploadImageParams
 import org.greenstand.android.TreeTracker.usecases.UploadImageUseCase
 import org.greenstand.android.TreeTracker.utilities.DeviceUtils
@@ -78,6 +81,9 @@ class PlanterUploaderTest {
     @MockK(relaxed = true)
     private lateinit var objectStorageClient: ObjectStorageClient
 
+    @MockK
+    private lateinit var linkedOrgIdResolver: LinkedOrgIdResolver
+
     private val json =
         Json {
             explicitNulls = true
@@ -92,12 +98,14 @@ class PlanterUploaderTest {
         MockKAnnotations.init(this)
         mockkObject(DeviceUtils)
         every { DeviceUtils.deviceId } returns "test-device-id"
+        coEvery { linkedOrgIdResolver.organizationIdFor(any()) } returns null
         planterUploader =
             PlanterUploader(
                 dao = dao,
                 uploadImageUseCase = uploadImageUseCase,
                 json = json,
                 objectStorageClient = objectStorageClient,
+                linkedOrgIdResolver = linkedOrgIdResolver,
             )
     }
 
@@ -326,6 +334,22 @@ class PlanterUploaderTest {
             assertEquals(37.0, registration["lat"]!!.jsonPrimitive.double)
             assertEquals(-122.0, registration["lon"]!!.jsonPrimitive.double)
             assertEquals("2023-01-01T00:00:00Z", registration["registered_at"]!!.jsonPrimitive.content)
+            assertEquals(JsonNull, registration["organization_id"])
+        }
+
+    @Test
+    fun `WHEN user is bound to a linked org THEN wallet registration carries its organization id`() =
+        runTest {
+            stubNothingToUpload()
+            val bundles = mutableListOf<String>()
+            every { objectStorageClient.uploadBundle(capture(bundles), any()) } returns Unit
+            coEvery { dao.getAllUsersToUpload() } returns listOf(user(id = 1L, photoUrl = "https://uploaded.url/user.jpg"))
+            coEvery { linkedOrgIdResolver.organizationIdFor(any()) } returns 42
+
+            planterUploader.upload("instance-123")
+
+            val registration = parse(bundles.single())["wallet_registrations"]!!.jsonArray.single().jsonObject
+            assertEquals(42, registration["organization_id"]!!.jsonPrimitive.int)
         }
 
     @Test

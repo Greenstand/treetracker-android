@@ -40,4 +40,7 @@ data class WalletRegistrationRequest(
     val lon: Double,
     @SerialName("registered_at")
     val createdAt: String,
+    /** Org the planter joined through an org link; null when there is none or they switched org. */
+    @SerialName("organization_id")
+    val organizationId: Int? = null,
 )
