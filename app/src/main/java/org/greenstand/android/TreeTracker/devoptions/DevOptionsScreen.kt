@@ -94,6 +94,25 @@ fun DevOptionsScreen(
             },
         ) {
             LazyColumn(modifier = Modifier.statusBarsPadding().padding(it)) {
+                state.orgLink?.let { orgLink ->
+                    item {
+                        Text(
+                            text = "Current Org",
+                            modifier = Modifier.padding(start = 16.dp, top = 16.dp, bottom = 4.dp),
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 14.sp,
+                            color = AppColors.SkyBlue,
+                        )
+                    }
+                    item { CurrentOrgRow("Org ID", orgLink.orgId, TestTags.CURRENT_ORG_ID) }
+                    item { CurrentOrgRow("Org name", orgLink.orgName, TestTags.CURRENT_ORG_NAME) }
+                    item {
+                        Divider(
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                            color = AppColors.DeepGray,
+                        )
+                    }
+                }
                 item {
                     Text(
                         text = "Debug Overlays",
@@ -136,6 +155,31 @@ fun DevOptionsScreen(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun CurrentOrgRow(
+    label: String,
+    value: String,
+    testTag: String,
+) {
+    Row(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = label,
+            modifier = Modifier.weight(1f),
+        )
+        Text(
+            text = value,
+            modifier = Modifier.testTag(testTag),
+            fontWeight = FontWeight.Bold,
+        )
     }
 }
 

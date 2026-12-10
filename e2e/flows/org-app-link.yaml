@@ -19,8 +19,6 @@ tags: [org-config]
 - extendedWaitUntil:
     visible: {id: TrackButton}
     timeout: 30000
-# A linked org reaches no Add org screen offline (the minimal org's setup is user select only), so
-# Dev options' org line shows that the link's name and id became the current org.
 - longPressOn: {id: TopBarLogo}
-- scrollUntilVisible:
-    element: 'Current org: App Link Trees \(424242\)'
+- assertVisible: {id: CurrentOrgId, text: "424242"}
+- assertVisible: {id: CurrentOrgName, text: "App Link Trees"}
