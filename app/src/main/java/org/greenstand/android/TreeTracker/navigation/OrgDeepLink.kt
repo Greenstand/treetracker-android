@@ -18,10 +18,6 @@ package org.greenstand.android.TreeTracker.navigation
 import android.content.Intent
 import android.net.Uri
 
-private const val APP_LINK_SCHEME = "https"
-private const val APP_LINK_HOST = "app.treetracker.org"
-private val APP_LINK_PATHS = setOf("", "/", "/app.html")
-
 /**
  * The verified App Link the admin panel hands out
  * (`https://app.treetracker.org/?org_name={orgName}&org_id={orgId}`), #1468. Links shared before
@@ -40,47 +36,21 @@ internal object OrgAppLink {
 }
 
 /**
- * The custom-scheme link the `app.html` landing page redirects to
- * (`app://mobile.treetracker.org/org?id={orgId}&name={orgName}`). Kept for the browser hop,
- * which older installs and phones that have not verified the App Link still take.
- */
-internal object OrgSchemeLink {
-    const val SCHEME = "app"
-    const val HOST = "mobile.treetracker.org"
-    const val PATH_PREFIX = "/org"
-    const val ORG_ID_PARAM = "id"
-    const val ORG_NAME_PARAM = "name"
-}
-
-/**
- * Parses an org link from the launching intent into the start route: the verified App Link
- * ([OrgAppLink]) or the custom-scheme link ([OrgSchemeLink]). Navigation 3 has no built-in deep
+ * Parses an org link from the launching intent into the start route. The verified App Link
+ * ([OrgAppLink]) is the only link the app accepts. Navigation 3 has no built-in deep
  * link support, so this replaces the Nav2 `navDeepLink` on the splash destination. Handled at
  * cold start only, matching the pre-migration behavior.
  */
 fun parseStartRoute(intent: Intent?): SplashRoute {
     val uri = intent?.data ?: return SplashRoute()
-    return when {
-        uri.isOrgAppLink() ->
-            SplashRoute(
-                orgId = uri.getQueryParameter(OrgAppLink.ORG_ID_PARAM),
-                orgName = uri.getQueryParameter(OrgAppLink.ORG_NAME_PARAM),
-            )
-        uri.isOrgSchemeLink() ->
-            SplashRoute(
-                orgId = uri.getQueryParameter(OrgSchemeLink.ORG_ID_PARAM),
-                orgName = uri.getQueryParameter(OrgSchemeLink.ORG_NAME_PARAM),
-            )
-        else -> SplashRoute()
-    }
+    if (!uri.isOrgAppLink()) return SplashRoute()
+    return SplashRoute(
+        orgId = uri.getQueryParameter(OrgAppLink.ORG_ID_PARAM),
+        orgName = uri.getQueryParameter(OrgAppLink.ORG_NAME_PARAM),
+    )
 }
 
 private fun Uri.isOrgAppLink(): Boolean =
     scheme.equals(OrgAppLink.SCHEME, ignoreCase = true) &&
         host.equals(OrgAppLink.HOST, ignoreCase = true) &&
         path in OrgAppLink.PATHS
-
-private fun Uri.isOrgSchemeLink(): Boolean =
-    scheme == OrgSchemeLink.SCHEME &&
-        host == OrgSchemeLink.HOST &&
-        path?.startsWith(OrgSchemeLink.PATH_PREFIX) == true

@@ -40,97 +40,32 @@ class OrgDeepLinkTest {
     }
 
     @Test
-    fun `valid org link maps id and name`() {
+    fun `custom scheme org link is no longer accepted`() {
         val route = parseStartRoute(viewIntent("app://mobile.treetracker.org/org?id=abc&name=Acme"))
 
-        assertEquals(SplashRoute(orgId = "abc", orgName = "Acme"), route)
-    }
-
-    @Test
-    fun `org link with only id leaves name null`() {
-        val route = parseStartRoute(viewIntent("app://mobile.treetracker.org/org?id=abc"))
-
-        assertEquals("abc", route.orgId)
-        assertNull(route.orgName)
-    }
-
-    @Test
-    fun `org link without query params yields null args`() {
-        val route = parseStartRoute(viewIntent("app://mobile.treetracker.org/org"))
-
-        assertNull(route.orgId)
-        assertNull(route.orgName)
-    }
-
-    @Test
-    fun `name with url-encoded spaces is decoded`() {
-        val route = parseStartRoute(viewIntent("app://mobile.treetracker.org/org?id=abc&name=Green%20Trees"))
-
-        assertEquals("Green Trees", route.orgName)
-    }
-
-    @Test
-    fun `wrong host is ignored`() {
-        val route = parseStartRoute(viewIntent("app://evil.example.com/org?id=abc&name=Acme"))
-
         assertEquals(SplashRoute(), route)
     }
 
     @Test
-    fun `wrong scheme is ignored`() {
-        val route = parseStartRoute(viewIntent("https://mobile.treetracker.org/org?id=abc&name=Acme"))
+    fun `app link intent action does not matter`() {
+        val intent = Intent(Intent.ACTION_MAIN, Uri.parse("https://app.treetracker.org/?org_id=42"))
 
-        assertEquals(SplashRoute(), route)
+        assertEquals("42", parseStartRoute(intent).orgId)
     }
 
     @Test
-    fun `wrong path is ignored`() {
-        val route = parseStartRoute(viewIntent("app://mobile.treetracker.org/other?id=abc&name=Acme"))
+    fun `app link unknown query params are ignored`() {
+        val route = parseStartRoute(viewIntent("https://app.treetracker.org/?org_id=42&org_name=Acme&utm_source=mail"))
 
-        assertEquals(SplashRoute(), route)
+        assertEquals(SplashRoute(orgId = "42", orgName = "Acme"), route)
     }
 
     @Test
-    fun `path prefixed with org still matches`() {
-        val route = parseStartRoute(viewIntent("app://mobile.treetracker.org/organization?id=abc"))
-
-        assertEquals("abc", route.orgId)
-    }
-
-    @Test
-    fun `org link with only name leaves id null`() {
-        val route = parseStartRoute(viewIntent("app://mobile.treetracker.org/org?name=Acme"))
+    fun `app link with only org_name leaves id null`() {
+        val route = parseStartRoute(viewIntent("https://app.treetracker.org/?org_name=Acme"))
 
         assertNull(route.orgId)
         assertEquals("Acme", route.orgName)
-    }
-
-    @Test
-    fun `unknown query params are ignored`() {
-        val route = parseStartRoute(viewIntent("app://mobile.treetracker.org/org?id=abc&name=Acme&utm_source=mail"))
-
-        assertEquals(SplashRoute(orgId = "abc", orgName = "Acme"), route)
-    }
-
-    @Test
-    fun `link without a path is ignored`() {
-        val route = parseStartRoute(viewIntent("app://mobile.treetracker.org?id=abc"))
-
-        assertEquals(SplashRoute(), route)
-    }
-
-    @Test
-    fun `intent action does not matter`() {
-        val intent = Intent(Intent.ACTION_MAIN, Uri.parse("app://mobile.treetracker.org/org?id=abc"))
-
-        assertEquals("abc", parseStartRoute(intent).orgId)
-    }
-
-    @Test
-    fun `numeric id is kept as a string`() {
-        val route = parseStartRoute(viewIntent("app://mobile.treetracker.org/org?id=109288091&name=Kasiki%20Hai"))
-
-        assertEquals(SplashRoute(orgId = "109288091", orgName = "Kasiki Hai"), route)
     }
 
     @Test

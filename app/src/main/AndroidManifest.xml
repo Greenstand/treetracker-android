@@ -68,21 +68,10 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW"/>
-                <category android:name="android.intent.category.DEFAULT"/>
-                <category android:name="android.intent.category.BROWSABLE"/>
-                <data
-                    android:pathPrefix="/org"
-                    android:host="mobile.treetracker.org"
-                    android:scheme="app"/>
-            </intent-filter>
-
-            <!-- Verified App Link for org links (#1468). Android checks
-                 https://app.treetracker.org/.well-known/assetlinks.json at install, so a tap opens
-                 the app with no browser or chooser. Keep host and path in step with OrgAppLink in
-                 navigation/OrgDeepLink.kt. A separate filter, so the app:// scheme above stays out
-                 of verification. -->
+            <!-- Verified App Link for org links (#1468), the only way to link into the app.
+                 Android checks https://app.treetracker.org/.well-known/assetlinks.json at install,
+                 so a tap opens the app with no browser or chooser. Keep host and paths in step
+                 with OrgAppLink in navigation/OrgDeepLink.kt. -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>

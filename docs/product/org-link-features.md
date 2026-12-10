@@ -22,21 +22,18 @@ or `adb shell pm set-app-links-user-selection --user 0 --package <package> true 
 Without the app, the link opens `app.html`, which sends the user to the Play Store; the install
 referrer then carries the org (`InstallReferrerOrg.kt`).
 
-`app.html` redirects an installed app that did not verify the link to the custom-scheme link,
-which the app still handles:
+This is the only link the app opens. The old custom-scheme link
+(`app://mobile.treetracker.org/org?id=..&name=..`) was removed: `app.html` may still redirect to
+it, and on a phone where the App Link isn't verified (or approved) that redirect now does nothing.
 
-```
-app://mobile.treetracker.org/org?id={orgId}&name={orgName}
-```
+- `org_id` -- Organization identifier. Used to look up config in Firebase Remote Config under the key `org_config_{id}`.
+- `org_name` -- Organization display name. Used as fallback label if Remote Config is unavailable.
 
-- `org_id` / `id` -- Organization identifier. Used to look up config in Firebase Remote Config under the key `org_config_{id}`.
-- `org_name` / `name` -- Organization display name. Used as fallback label if Remote Config is unavailable.
-
-Both are parsed in `navigation/OrgDeepLink.kt`, at cold start only. The App Link's host and paths
+It is parsed in `navigation/OrgDeepLink.kt`, at cold start only. The App Link's host and paths
 are in `OrgAppLink` there and in the `autoVerify` intent filter in `AndroidManifest.xml`; change
 them together.
 
-When the app opens either link it checks Firebase Remote Config for a matching key. If found, the full org config is applied. If not (offline, unknown ID, timeout), a minimal org is created using the provided name with default flows.
+When the app opens the link it checks Firebase Remote Config for a matching key. If found, the full org config is applied. If not (offline, unknown ID, timeout), a minimal org is created using the provided name with default flows.
 
 ## Remote Config JSON Format
 
@@ -126,7 +123,13 @@ Unknown routes in the config are silently dropped. If a config contains a route 
 
 ---
 
-## Test Deeplinks
+## Test Links
+
+On a debug or dev build, approve the domain first (only Play builds verify it):
+
+```
+adb shell pm set-app-links-user-selection --user 0 --package org.greenstand.android.TreeTracker.debug true app.treetracker.org
+```
 
 ### Full-featured org (setup note + height selection + forceNote)
 
@@ -137,7 +140,7 @@ Firebase Remote Config key: `org_config_109288091`
 ```
 
 ```
-adb shell am start -a android.intent.action.VIEW -d "app://mobile.treetracker.org/org?id=109288091\&name=Kasiki%20Hai"
+adb shell am start -a android.intent.action.VIEW -d "https://app.treetracker.org/?org_id=109288091\&org_name=Kasiki%20Hai"
 ```
 
 ### Minimal custom org (default setup + capture with no extras)
@@ -149,7 +152,7 @@ Firebase Remote Config key: `org_config_200100300`
 ```
 
 ```
-adb shell am start -a android.intent.action.VIEW -d "app://mobile.treetracker.org/org?id=200100300\&name=Test%20Org"
+adb shell am start -a android.intent.action.VIEW -d "https://app.treetracker.org/?org_id=200100300\&org_name=Test%20Org"
 ```
 
 ### Org with wallet select and all capture screens
@@ -161,7 +164,7 @@ Firebase Remote Config key: `org_config_300200100`
 ```
 
 ```
-adb shell am start -a android.intent.action.VIEW -d "app://mobile.treetracker.org/org?id=300200100\&name=Full%20Config%20Org"
+adb shell am start -a android.intent.action.VIEW -d "https://app.treetracker.org/?org_id=300200100\&org_name=Full%20Config%20Org"
 ```
 
 ### Fallback test (no Remote Config entry)
@@ -169,7 +172,7 @@ adb shell am start -a android.intent.action.VIEW -d "app://mobile.treetracker.or
 No Firebase setup needed. This tests the offline/unknown org fallback path.
 
 ```
-adb shell am start -a android.intent.action.VIEW -d "app://mobile.treetracker.org/org?id=999999999\&name=Unknown%20Org"
+adb shell am start -a android.intent.action.VIEW -d "https://app.treetracker.org/?org_id=999999999\&org_name=Unknown%20Org"
 ```
 
 Expected: App creates a minimal org named "Unknown Org" with default flows (user-select, add-org, capture, image-review) and no destination wallet.

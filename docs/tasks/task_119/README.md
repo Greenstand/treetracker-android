@@ -34,3 +34,12 @@ package and the Play app-signing SHA-256, and the admin panel's org links start 
   The app accepts `/` and the older `/app.html` (`OrgAppLink.PATHS` and the manifest filter).
 - A link tapped while the app is running is still ignored (cold start only, finding 4 in the test
   plan); unchanged here.
+
+## App Links only (follow-up)
+
+- The `app://mobile.treetracker.org/org` intent filter and its parsing (`OrgSchemeLink`) are
+  removed, so the verified https App Link is the only way to link into the app.
+- Trade-off: `app.html` redirected unverified installs to `app://`. That redirect now goes
+  nowhere, so a phone that hasn't verified (or approved) `app.treetracker.org` stays in the
+  browser. Release builds from Play verify at install.
+- The debug-only `treetracker-e2e://` test links are unchanged.
