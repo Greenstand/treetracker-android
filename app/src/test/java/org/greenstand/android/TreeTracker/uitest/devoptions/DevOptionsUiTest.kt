@@ -21,6 +21,7 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasSetTextAction
@@ -241,10 +242,25 @@ class DevOptionsUiTest : ComposeUiTest() {
     }
 
     @Test
+    fun `current org shows its id and name at the top`() {
+        setDevOptions(DevOptionsState(orgLink = orgLinkState))
+
+        composeTestRule.onNodeWithTag(TestTags.CURRENT_ORG_ID).assertIsDisplayed().assertTextEquals("42")
+        composeTestRule.onNodeWithTag(TestTags.CURRENT_ORG_NAME).assertIsDisplayed().assertTextEquals("Kasiki Hai")
+    }
+
+    @Test
+    fun `current org is hidden without an org`() {
+        setDevOptions(DevOptionsState())
+
+        composeTestRule.onNodeWithTag(TestTags.CURRENT_ORG_ID).assertDoesNotExist()
+    }
+
+    @Test
     fun `org link overrides show the org value and the override`() {
         setDevOptions(DevOptionsState(orgLink = orgLinkState))
 
-        composeTestRule.onNodeWithText("Current org: Kasiki Hai (42)").assertIsDisplayed()
+        scrollTo(TestTags.ORG_OVERRIDES_SWITCH)
         composeTestRule.onNodeWithTag(TestTags.ORG_OVERRIDES_SWITCH).assertIsOn()
         scrollTo(TestTags.orgOverride(RouteRegistry.ROUTE_USER_SELECT))
         composeTestRule.onNodeWithTag(TestTags.orgOverride(RouteRegistry.ROUTE_USER_SELECT)).assertIsOn().assertIsNotEnabled()

@@ -55,14 +55,6 @@ fun LazyListScope.orgLinkOverridesSection(
     }
     item { SectionHeader("Org Link Overrides") }
     item {
-        Text(
-            text = "Current org: ${state.orgName} (${state.orgId})",
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
-            fontSize = 13.sp,
-            color = AppColors.MediumGray,
-        )
-    }
-    item {
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
