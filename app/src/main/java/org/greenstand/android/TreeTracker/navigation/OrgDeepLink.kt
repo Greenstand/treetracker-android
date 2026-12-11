@@ -16,26 +16,32 @@
 package org.greenstand.android.TreeTracker.navigation
 
 import android.content.Intent
+import android.net.Uri
 
-private const val ORG_LINK_SCHEME = "app"
-private const val ORG_LINK_HOST = "mobile.treetracker.org"
-private const val ORG_LINK_PATH_PREFIX = "/org"
+internal object OrgAppLink {
+    const val SCHEME = "https"
+    const val HOST = "app.treetracker.org"
+    const val PATH = "/"
+    const val ORG_ID_PARAM = "org_id"
+    const val ORG_NAME_PARAM = "org_name"
+}
 
 /**
- * Parses the org deep link (`app://mobile.treetracker.org/org?id={orgId}&name={orgName}`)
- * from the launching intent into the start route. Navigation 3 has no built-in deep link
- * support, so this replaces the Nav2 `navDeepLink` on the splash destination. Handled at
+ * Parses an org link from the launching intent into the start route. The verified App Link
+ * ([OrgAppLink]) is the only link the app accepts. Navigation 3 has no built-in deep
+ * link support, so this replaces the Nav2 `navDeepLink` on the splash destination. Handled at
  * cold start only, matching the pre-migration behavior.
  */
 fun parseStartRoute(intent: Intent?): SplashRoute {
     val uri = intent?.data ?: return SplashRoute()
-    val isOrgLink =
-        uri.scheme == ORG_LINK_SCHEME &&
-            uri.host == ORG_LINK_HOST &&
-            uri.path?.startsWith(ORG_LINK_PATH_PREFIX) == true
-    if (!isOrgLink) return SplashRoute()
+    if (!uri.isOrgAppLink()) return SplashRoute()
     return SplashRoute(
-        orgId = uri.getQueryParameter("id"),
-        orgName = uri.getQueryParameter("name"),
+        orgId = uri.getQueryParameter(OrgAppLink.ORG_ID_PARAM),
+        orgName = uri.getQueryParameter(OrgAppLink.ORG_NAME_PARAM),
     )
 }
+
+private fun Uri.isOrgAppLink(): Boolean =
+    scheme.equals(OrgAppLink.SCHEME, ignoreCase = true) &&
+        host.equals(OrgAppLink.HOST, ignoreCase = true) &&
+        path == OrgAppLink.PATH
