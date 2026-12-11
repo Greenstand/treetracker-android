@@ -15,6 +15,8 @@
  */
 package org.greenstand.android.TreeTracker.uitest.signup
 
+import androidx.activity.OnBackPressedDispatcher
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
@@ -140,6 +142,22 @@ class NameEntryUiTest : ComposeUiTest() {
         setNameEntry()
 
         composeTestRule.onNodeWithTag(ARROW_BACK_BUTTON_TAG).performClick()
+
+        assertEquals(listOf<SignupAction>(SignupAction.GoToCredentialEntry), actions)
+    }
+
+    @Test
+    fun `system back sends GoToCredentialEntry`() {
+        lateinit var backDispatcher: OnBackPressedDispatcher
+        setContent {
+            backDispatcher = LocalOnBackPressedDispatcherOwner.current!!.onBackPressedDispatcher
+            NameEntryView(
+                state = SignUpState(isCredentialView = false),
+                onHandleAction = { actions += it },
+            )
+        }
+
+        composeTestRule.runOnIdle { backDispatcher.onBackPressed() }
 
         assertEquals(listOf<SignupAction>(SignupAction.GoToCredentialEntry), actions)
     }
