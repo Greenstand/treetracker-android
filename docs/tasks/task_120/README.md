@@ -29,5 +29,6 @@ planter worked for a different org. Per session:
 ## Backend
 
 `bulk-pack-transformer-v2` whitelists session fields today, so the new key is dropped until the
-backend reads it. The id is sent as the link gives it (a string, currently a numeric legacy org id);
-`treetracker-field-data` stores `session.organization_id` as a UUID, so the backend has to map it.
+backend reads it. The id is sent as the link gives it (a string, currently a numeric legacy org id).
+The backend change (treetracker-field-data accepts it, bulk-pack-transformer-v2 forwards it) is
+separate; field-data must deploy first.
