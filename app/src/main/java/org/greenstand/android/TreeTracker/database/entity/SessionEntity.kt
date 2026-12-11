@@ -55,6 +55,9 @@ data class SessionEntity(
     var deviceConfigId: Long? = null,
     @ColumnInfo(name = "note")
     var note: String? = null,
+    /** Id of the org link the session was captured for, or null when the planter typed another org. */
+    @ColumnInfo(name = "organization_id")
+    var organizationId: String? = null,
 ) {
     @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = "_id")

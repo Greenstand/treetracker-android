@@ -29,4 +29,7 @@ data class SessionRequest(
     val organization: String,
     @SerialName("device_configuration_id")
     val deviceConfigId: String,
+    /** The org link's org_id (as given in the link, e.g. "109288091"); null when not from an org link. */
+    @SerialName("organization_id")
+    val organizationId: String? = null,
 )

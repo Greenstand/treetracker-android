@@ -29,6 +29,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.Instant
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
@@ -177,6 +178,22 @@ class SessionUploaderTest {
             assertEquals("dest-wallet-1", request["target_wallet"]!!.jsonPrimitive.content)
             assertEquals("TestOrg", request["organization"]!!.jsonPrimitive.content)
             assertEquals("device-config-uuid-10", request["device_configuration_id"]!!.jsonPrimitive.content)
+            assertEquals(JsonNull, request["organization_id"])
+        }
+
+    @Test
+    fun `WHEN session has an org link id THEN request sends it as organization_id`() =
+        runTest {
+            val bundleSlot = slot<String>()
+            every { objectStorageClient.uploadBundle(capture(bundleSlot), any()) } returns Unit
+            coEvery { dao.getSessionsToUpload() } returns
+                listOf(session(id = 1L, organization = "Kasiki Hai", deviceConfigId = 10L, organizationId = "109288091"))
+            coEvery { dao.getDeviceConfigById(10L) } returns deviceConfig(id = 10L, uuid = "device-config-uuid-10")
+
+            sessionUploader.upload()
+
+            val request = parse(bundleSlot.captured)["sessions"]!!.jsonArray.single().jsonObject
+            assertEquals("109288091", request["organization_id"]!!.jsonPrimitive.content)
         }
 
     @Test
@@ -277,6 +294,7 @@ class SessionUploaderTest {
         id: Long,
         organization: String?,
         deviceConfigId: Long?,
+        organizationId: String? = null,
     ): SessionEntity =
         SessionEntity(
             uuid = "session-uuid-$id",
@@ -287,6 +305,7 @@ class SessionUploaderTest {
             organization = organization,
             isUploaded = false,
             deviceConfigId = deviceConfigId,
+            organizationId = organizationId,
         ).apply { this.id = id }
 
     private fun deviceConfig(
