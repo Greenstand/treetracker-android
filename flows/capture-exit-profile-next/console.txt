@@ -1,0 +1,41 @@
+▶ B5b Profile exit then capture setup again on sdk gphone64 x86 64
+  ✓ Launch app "org.greenstand.android.TreeTracker.debug"  2.3s
+    ✓ Wait until id: LanguageOption_ENGLISH is visible  2.1s
+    ✓ Tap on id: LanguageOption_ENGLISH  284ms
+    ✓ Tap on id: ArrowForwardButton  245ms
+    ✓ Tap on id: PrivacyPolicyCloseButton  164ms
+    ○ Run flow when "${CREDENTIAL == 'Email'}" is true  1ms
+      ✓ Tap on id: PhoneCredentialButton  1.1s
+      ✓ Tap on id: PhoneField  206ms
+    ✓ Run flow when "${CREDENTIAL != 'Email'}" is true  2.1s
+    ✓ Input text 5551230001  669ms
+    ✓ Hide keyboard  72ms
+    ✓ Tap on id: ArrowForwardButton  129ms
+    ✓ Tap on id: FirstNameField  191ms
+    ✓ Input text Ada  268ms
+    ✓ Tap on id: LastNameField  250ms
+    ✓ Input text Admin  381ms
+    ✓ Hide keyboard  66ms
+    ✓ Tap on id: ArrowForwardButton  173ms
+    ✓ Tap on id: TutorialDoneButton  998ms
+    ✓ Tap on id: CaptureButton  610ms
+    ✓ Wait until id: ApproveButton is visible  7ms
+    ✓ Tap on id: ApproveButton  127ms
+    ✓ Wait until id: TrackButton is visible  9ms
+  ✓ Run Sign up  21.2s
+    ✓ Tap on id: TrackButton  100ms
+    ✓ Wait until id: UserButton_${WALLET} is visible  9ms
+    ✓ Tap on id: UserButton_5551230001  160ms
+    ✓ Tap on id: ArrowForwardButton  181ms
+    ✓ Wait until id: OrgNameField is visible  8ms
+    ✓ Tap on id: ArrowForwardButton  172ms
+      ✓ Tap on id: TutorialDoneButton  262ms
+    ✓ Run flow when id: TutorialDoneButton is visible  1.5s
+    ✓ Wait until id: CaptureButton is visible  31ms
+  ✓ Run Start capture  5.9s
+  ✓ Tap on id: UserImageButton  201ms
+  ✓ Take screenshot step-04-end-tapOn-UserImageButton  132ms
+✓ B5b Profile exit then capture setup again passed in 33.0s
+  video: build/flow-results/flows/capture-exit-profile-next/tb/B5b_Profile_exit_then_capture_setup_again/recording.mp4
+
+1 passed in 34.2s

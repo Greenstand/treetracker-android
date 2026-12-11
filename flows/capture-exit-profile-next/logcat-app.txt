@@ -1,0 +1,981 @@
+--------- beginning of main
+12-11 22:08:17.014  8028  8028 I eeTracker.debug: Late-enabling -Xcheck:jni
+12-11 22:08:17.041  8028  8028 I eeTracker.debug: Using CollectorTypeCMC GC.
+12-11 22:08:17.042  8028  8028 W eeTracker.debug: Unexpected CPU variant for x86: x86_64.
+12-11 22:08:17.042  8028  8028 W eeTracker.debug: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-11 22:08:17.050  8028  8028 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-11 22:08:17.175  8028  8028 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-11 22:08:17.175  8028  8028 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-11 22:08:17.176  8028  8028 W ziparchive: Unable to open '/data/app/~~BHZEaYvCnRh9XBC4HbfKNQ==/org.greenstand.android.TreeTracker.debug-0ErO2Q0OzRrffeGSSUR9jg==/base.dm': No such file or directory
+12-11 22:08:17.176  8028  8028 W ziparchive: Unable to open '/data/app/~~BHZEaYvCnRh9XBC4HbfKNQ==/org.greenstand.android.TreeTracker.debug-0ErO2Q0OzRrffeGSSUR9jg==/base.dm': No such file or directory
+12-11 22:08:17.646  8028  8028 D nativeloader: Configuring clns-7 for other apk /data/app/~~BHZEaYvCnRh9XBC4HbfKNQ==/org.greenstand.android.TreeTracker.debug-0ErO2Q0OzRrffeGSSUR9jg==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~BHZEaYvCnRh9XBC4HbfKNQ==/org.greenstand.android.TreeTracker.debug-0ErO2Q0OzRrffeGSSUR9jg==/lib/x86_64:/data/app/~~BHZEaYvCnRh9XBC4HbfKNQ==/org.greenstand.android.TreeTracker.debug-0ErO2Q0OzRrffeGSSUR9jg==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/org.greenstand.android.TreeTracker.debug
+12-11 22:08:17.653  8028  8028 V GraphicsEnvironment: Currently set values for:
+12-11 22:08:17.653  8028  8028 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-11 22:08:17.653  8028  8028 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-11 22:08:17.653  8028  8028 V GraphicsEnvironment: Global.Settings values are invalid: number of packages: 0, number of values: 0
+12-11 22:08:17.653  8028  8028 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-11 22:08:17.658  8028  8028 I MultiDex: VM with version 2.1.0 has multidex support
+12-11 22:08:17.658  8028  8028 I MultiDex: Installing application
+12-11 22:08:17.658  8028  8028 I MultiDex: VM has multidex support, MultiDex support library is disabled.
+12-11 22:08:17.681  8028  8028 D SessionsDependencies: Dependency to CRASHLYTICS added.
+12-11 22:08:17.689  8028  8028 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+12-11 22:08:17.699  8028  8028 I FirebaseCrashlytics: Initializing Firebase Crashlytics 18.6.3 for org.greenstand.android.TreeTracker.debug
+12-11 22:08:17.722  8028  8028 D SessionsDependencies: Subscriber CRASHLYTICS registered.
+12-11 22:08:17.738  8028  8060 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.uncompressed.dm': No such file or directory
+12-11 22:08:17.738  8028  8060 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.uncompressed.dm': No such file or directory
+12-11 22:08:17.753  8028  8060 I DynamiteModule: Considering local module com.google.android.gms.measurement.dynamite:105 and remote module com.google.android.gms.measurement.dynamite:115
+12-11 22:08:17.753  8028  8060 I DynamiteModule: Selected remote version of com.google.android.gms.measurement.dynamite, version >= 115
+12-11 22:08:17.753  8028  8060 V DynamiteModule: Dynamite loader version >= 2, using loadModule2NoCrashUtils
+12-11 22:08:17.773  8028  8060 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000007/MeasurementDynamite.dm': No such file or directory
+12-11 22:08:17.774  8028  8060 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000007/MeasurementDynamite.dm': No such file or directory
+12-11 22:08:17.839  8028  8028 D FirebaseSessions: Initializing Firebase Sessions SDK.
+12-11 22:08:17.840  8028  8028 I FirebaseInitProvider: FirebaseApp initialization successful
+12-11 22:08:17.852  8028  8028 D WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+12-11 22:08:17.871  8028  8075 I FA      : App measurement initialized, version: 95014
+12-11 22:08:17.871  8028  8075 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+12-11 22:08:17.871  8028  8075 I FA      : To enable faster debug mode event logging run:
+12-11 22:08:17.871  8028  8075 I FA      :   adb shell setprop debug.firebase.analytics.app org.greenstand.android.TreeTracker.debug
+12-11 22:08:17.878  8028  8028 D WM-PackageManagerHelper: Skipping component enablement for androidx.work.impl.background.systemjob.SystemJobService
+12-11 22:08:17.879  8028  8028 D WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+12-11 22:08:17.885  8028  8063 E FirebaseCrashlytics: Settings request failed.
+12-11 22:08:17.900  8028  8028 W LogFactory: Truncating log tag length as it exceed 23, the limit imposed by Android on certain API Levels
+12-11 22:08:17.902  8028  8028 W LogFactory: Truncating log tag length as it exceed 23, the limit imposed by Android on certain API Levels
+12-11 22:08:17.951  8028  8062 I FirebaseCrashlytics: No version control information found
+12-11 22:08:17.952  8028  8074 W InstallationId: Error getting authentication token.
+12-11 22:08:17.952  8028  8074 W InstallationId: com.google.firebase.installations.FirebaseInstallationsException: Firebase Installations Service is unavailable. Please try again later.
+12-11 22:08:17.952  8028  8074 W InstallationId: 	at com.google.firebase.installations.remote.FirebaseInstallationServiceClient.createFirebaseInstallation(FirebaseInstallationServiceClient.java:208)
+12-11 22:08:17.952  8028  8074 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.registerFidWithServer(FirebaseInstallations.java:533)
+12-11 22:08:17.952  8028  8074 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.doNetworkCallIfNecessary(FirebaseInstallations.java:387)
+12-11 22:08:17.952  8028  8074 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.lambda$doRegistrationOrRefresh$3$com-google-firebase-installations-FirebaseInstallations(FirebaseInstallations.java:372)
+12-11 22:08:17.952  8028  8074 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+12-11 22:08:17.952  8028  8074 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$1.run(SequentialExecutor.java:117)
+12-11 22:08:17.952  8028  8074 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.workOnQueue(SequentialExecutor.java:229)
+12-11 22:08:17.952  8028  8074 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.run(SequentialExecutor.java:174)
+12-11 22:08:17.952  8028  8074 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-11 22:08:17.952  8028  8074 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-11 22:08:17.952  8028  8074 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com-google-firebase-concurrent-CustomThreadFactory(CustomThreadFactory.java:47)
+12-11 22:08:17.952  8028  8074 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-11 22:08:17.952  8028  8074 W InstallationId: 	at java.lang.Thread.run(Thread.java:1012)
+12-11 22:08:17.957  8028  8028 I AWSKeyValueStore: Detected Android API Level = 35
+12-11 22:08:17.959  8028  8028 I AWSKeyValueStore: Creating the AWSKeyValueStore with key for sharedPreferencesForData = com.amazonaws.android.auth
+12-11 22:08:17.961  8028  8073 D SessionConfigFetcher: Fetching settings from server.
+12-11 22:08:17.966  8028  8028 E AWSKeyValueStore: com.amazonaws.internal.keyvaluestore.KeyNotFoundException: Error occurred while accessing AndroidKeyStore to retrieve the key for keyAlias: com.amazonaws.android.auth.aesKeyStoreAlias
+12-11 22:08:17.966  8028  8028 I AWSKeyValueStore: Deleting the encryption key identified by the keyAlias: com.amazonaws.android.auth.aesKeyStoreAlias
+12-11 22:08:17.967  8028  8028 E AWSKeyValueStore: Error in retrieving the decryption key used to decrypt the data from the persistent store. Returning null for the requested dataKey = dummy-pool-id-test.identityId
+12-11 22:08:17.967  8028  8028 D CognitoCachingCredentia: Loading credentials from SharedPreferences
+12-11 22:08:17.968  8028  8028 E AWSKeyValueStore: com.amazonaws.internal.keyvaluestore.KeyNotFoundException: Error occurred while accessing AndroidKeyStore to retrieve the key for keyAlias: com.amazonaws.android.auth.aesKeyStoreAlias
+12-11 22:08:17.968  8028  8028 I AWSKeyValueStore: Deleting the encryption key identified by the keyAlias: com.amazonaws.android.auth.aesKeyStoreAlias
+12-11 22:08:17.968  8028  8028 E AWSKeyValueStore: Error in retrieving the decryption key used to decrypt the data from the persistent store. Returning null for the requested dataKey = dummy-pool-id-test.expirationDate
+12-11 22:08:17.983  8028  8061 E SessionConfigFetcher: Error failing to fetch the remote configs: Unable to resolve host "firebase-settings.crashlytics.com": No address associated with hostname
+12-11 22:08:17.985  8028  8074 D LifecycleServiceBinder: Binding service to application.
+12-11 22:08:17.987  8028  8028 W LogFactory: Truncating log tag length as it exceed 23, the limit imposed by Android on certain API Levels
+12-11 22:08:17.991  8028  8028 D AmazonS3Client: initialized with endpoint = https://s3.eu-central-1.amazonaws.com
+12-11 22:08:18.069  8028  8028 D AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+12-11 22:08:18.088  8028  8075 I FA      : Tag Manager is not found and thus will not be used
+12-11 22:08:18.125  8028  8028 W eeTracker.debug: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (unsupported, reflection, allowed)
+12-11 22:08:18.141  8028  8028 W HWUI    : Unknown dataspace 0
+12-11 22:08:18.146  8028  8064 D SessionLifecycleClient: Queued message 1. Queue size 1
+12-11 22:08:18.157  8028  8028 D SessionLifecycleService: Service bound to new client on process 8028
+12-11 22:08:18.164  8028  8085 D SessionLifecycleService: App has not yet foregrounded. Using previously stored session: null
+12-11 22:08:18.186  8028  8085 D SessionLifecycleService: Client android.os.Messenger@fb3709c bound at 219155. Clients: 1
+12-11 22:08:18.382  8028  8028 W eeTracker.debug: Accessing hidden method Landroid/os/SystemProperties;->addChangeCallback(Ljava/lang/Runnable;)V (unsupported, reflection, allowed)
+12-11 22:08:18.477  8028  8081 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+12-11 22:08:18.477  8028  8081 I EGL_emulation: Opening libGLESv2_emulation.so
+12-11 22:08:18.483  8028  8081 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-11 22:08:18.523  8028  8081 I Gralloc4: mapper 4.x is not supported
+12-11 22:08:18.927  8028  8028 D SessionLifecycleClient: Connected to SessionLifecycleService. Queue size 1
+12-11 22:08:18.934  8028  8069 D SessionLifecycleClient: Sending lifecycle 1 to service
+12-11 22:08:18.960  8028  8041 I HWUI    : Davey! duration=783ms; Flags=1, FrameTimelineVsyncId=26736, IntendedVsync=219149672507, Vsync=219149672507, InputEventId=0, HandleInputStart=219164186273, AnimationStart=219164191031, PerformTraversalsStart=219164192714, DrawStart=219557471538, FrameDeadline=219166339173, FrameInterval=219164137962, FrameStartTime=16666666, SyncQueued=219565208170, SyncStart=219565388446, IssueDrawCommandsStart=219565735022, SwapBuffers=219715280063, FrameCompleted=219933198257, DequeueBufferDuration=2254, QueueBufferDuration=146623, GpuCompleted=219933198257, SwapBuffersCompleted=219923885345, DisplayPresentTime=0, CommandSubmissionCompleted=219715280063, 
+12-11 22:08:18.961  8028  8028 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
+12-11 22:08:18.962  8028  8085 D SessionLifecycleService: Activity foregrounding at 219958.
+12-11 22:08:18.962  8028  8085 D SessionLifecycleService: Cold start detected.
+12-11 22:08:18.965  8028  8085 D SessionLifecycleService: Generated new session 93e7167875a7448c9dcb3aae0727d489
+12-11 22:08:18.967  8028  8085 D SessionLifecycleService: Broadcasting new session: SessionDetails(sessionId=93e7167875a7448c9dcb3aae0727d489, firstSessionId=93e7167875a7448c9dcb3aae0727d489, sessionIndex=0, sessionStartTimestampUs=1797026898965000)
+12-11 22:08:18.983  8028  8064 D SessionFirelogPublisher: Data Collection is enabled for at least one Subscriber
+12-11 22:08:19.008  8028  8094 I HWUI    : Davey! duration=766ms; Flags=0, FrameTimelineVsyncId=26758, IntendedVsync=219216339171, Vsync=219949672475, InputEventId=0, HandleInputStart=219959313395, AnimationStart=219959314276, PerformTraversalsStart=219959314718, DrawStart=219962085222, FrameDeadline=219966339141, FrameInterval=219957606183, FrameStartTime=16666666, SyncQueued=219964481068, SyncStart=219964628573, IssueDrawCommandsStart=219965558186, SwapBuffers=219965889443, FrameCompleted=219983187608, DequeueBufferDuration=2054, QueueBufferDuration=714421, GpuCompleted=219983187608, SwapBuffersCompleted=219973469313, DisplayPresentTime=0, CommandSubmissionCompleted=219965889443, 
+12-11 22:08:19.045  8028  8028 D SessionLifecycleClient: Session update received: 93e7167875a7448c9dcb3aae0727d489
+12-11 22:08:19.063  8028  8064 D SessionLifecycleClient: Notified CRASHLYTICS of new session 93e7167875a7448c9dcb3aae0727d489
+12-11 22:08:19.096  8028  8035 I eeTracker.debug: Compiler allocated 5174KB to compile void android.view.ViewRootImpl.performTraversals()
+12-11 22:08:19.096  8028  8028 D OrgRepo : Org set to: Greenstand
+12-11 22:08:19.097  8028  8028 D OrgRepo : Org settings: Org(id=-1, name=Greenstand, walletId=, logoPath=, captureSetupFlow=[Destination(route=user-select, features=null), Destination(route=add-org, features=null)], captureFlow=[Destination(route=capture/{profilePicUrl}, features=null), Destination(route=tree-image-review/{photoPath}, features=null)])
+12-11 22:08:19.170  8028  8064 W InstallationId: Error getting authentication token.
+12-11 22:08:19.170  8028  8064 W InstallationId: com.google.firebase.installations.FirebaseInstallationsException: Firebase Installations Service is unavailable. Please try again later.
+12-11 22:08:19.170  8028  8064 W InstallationId: 	at com.google.firebase.installations.remote.FirebaseInstallationServiceClient.createFirebaseInstallation(FirebaseInstallationServiceClient.java:208)
+12-11 22:08:19.170  8028  8064 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.registerFidWithServer(FirebaseInstallations.java:533)
+12-11 22:08:19.170  8028  8064 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.doNetworkCallIfNecessary(FirebaseInstallations.java:387)
+12-11 22:08:19.170  8028  8064 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.lambda$doRegistrationOrRefresh$3$com-google-firebase-installations-FirebaseInstallations(FirebaseInstallations.java:372)
+12-11 22:08:19.170  8028  8064 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+12-11 22:08:19.170  8028  8064 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$1.run(SequentialExecutor.java:117)
+12-11 22:08:19.170  8028  8064 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.workOnQueue(SequentialExecutor.java:229)
+12-11 22:08:19.170  8028  8064 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.run(SequentialExecutor.java:174)
+12-11 22:08:19.170  8028  8064 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-11 22:08:19.170  8028  8064 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-11 22:08:19.170  8028  8064 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com-google-firebase-concurrent-CustomThreadFactory(CustomThreadFactory.java:47)
+12-11 22:08:19.170  8028  8064 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-11 22:08:19.170  8028  8064 W InstallationId: 	at java.lang.Thread.run(Thread.java:1012)
+12-11 22:08:19.173  8028  8064 D SessionConfigFetcher: Fetching settings from server.
+12-11 22:08:19.178  8028  8061 E SessionConfigFetcher: Error failing to fetch the remote configs: Unable to resolve host "firebase-settings.crashlytics.com": No address associated with hostname
+12-11 22:08:19.189  8028  8064 W InstallationId: Error getting authentication token.
+12-11 22:08:19.189  8028  8064 W InstallationId: com.google.firebase.installations.FirebaseInstallationsException: Firebase Installations Service is unavailable. Please try again later.
+12-11 22:08:19.189  8028  8064 W InstallationId: 	at com.google.firebase.installations.remote.FirebaseInstallationServiceClient.createFirebaseInstallation(FirebaseInstallationServiceClient.java:208)
+12-11 22:08:19.189  8028  8064 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.registerFidWithServer(FirebaseInstallations.java:533)
+12-11 22:08:19.189  8028  8064 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.doNetworkCallIfNecessary(FirebaseInstallations.java:387)
+12-11 22:08:19.189  8028  8064 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.lambda$doRegistrationOrRefresh$3$com-google-firebase-installations-FirebaseInstallations(FirebaseInstallations.java:372)
+12-11 22:08:19.189  8028  8064 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+12-11 22:08:19.189  8028  8064 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$1.run(SequentialExecutor.java:117)
+12-11 22:08:19.189  8028  8064 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.workOnQueue(SequentialExecutor.java:229)
+12-11 22:08:19.189  8028  8064 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.run(SequentialExecutor.java:174)
+12-11 22:08:19.189  8028  8064 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-11 22:08:19.189  8028  8064 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-11 22:08:19.189  8028  8064 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com-google-firebase-concurrent-CustomThreadFactory(CustomThreadFactory.java:47)
+12-11 22:08:19.189  8028  8064 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-11 22:08:19.189  8028  8064 W InstallationId: 	at java.lang.Thread.run(Thread.java:1012)
+12-11 22:08:19.196  8028  8064 D EventGDTLogger: Session Event: {"eventType":1,"sessionData":{"sessionId":"93e7167875a7448c9dcb3aae0727d489","firstSessionId":"93e7167875a7448c9dcb3aae0727d489","sessionIndex":0,"eventTimestampUs":1797026898965000,"dataCollectionStatus":{"performance":1,"crashlytics":2,"sessionSamplingRate":1.0},"firebaseInstallationId":"cH3vJ6reRKymO1SWVJ2RG1","firebaseAuthenticationToken":""},"applicationInfo":{"appId":"1:422699885542:android:11ddac217a11a7f4a0ec27","deviceModel":"sdk_gphone64_x86_64","sessionSdkVersion":"1.2.3","osVersion":"15","logEnvironment":3,"androidAppInfo":{"packageName":"org.greenstand.android.TreeTracker.debug","versionName":"2.2.0","appBuildVersion":"197","deviceManufacturer":"Google","currentProcessDetails":{"processName":"org.greenstand.android.TreeTracker.debug","pid":8028,"importance":100,"defaultProcess":true},"appProcessDetails":[{"processName":"org.greenstand.android.TreeTracker.debug","pid":8028,"importance":100,"defaultProcess":true}]}}}
+12-11 22:08:19.201  8028  8064 D SessionFirelogPublisher: Successfully logged Session Start event: 93e7167875a7448c9dcb3aae0727d489
+12-11 22:08:19.373  8028  8028 D BuildVariant: build variant: debug
+12-11 22:08:19.411  8028  8070 W OrgLink : Install referrer not supported on this device
+12-11 22:08:19.420  8028  8028 D OrgLink : No org deeplink, using existing org
+12-11 22:08:19.488  8028  8108 W eeTracker.debug: Accessing hidden method Landroid/database/sqlite/SQLiteDatabase;->getThreadSession()Landroid/database/sqlite/SQLiteSession; (unsupported, reflection, allowed)
+12-11 22:08:19.488  8028  8108 W eeTracker.debug: Accessing hidden method Landroid/database/sqlite/SQLiteSession;->beginTransaction(ILandroid/database/sqlite/SQLiteTransactionListener;ILandroid/os/CancellationSignal;)V (unsupported, reflection, allowed)
+12-11 22:08:20.690  8028  8081 D EGL_emulation: app_time_stats: avg=588.00ms min=49.55ms max=1104.08ms count=3
+12-11 22:08:22.406  8028  8064 D SessionLifecycleClient: Sending lifecycle 2 to service
+12-11 22:08:22.409  8028  8085 D SessionLifecycleService: Activity backgrounding at 223405
+12-11 22:08:22.427  8028  8028 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@aafcaac
+12-11 22:08:22.430  8028  8028 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda0@f5e480f
+12-11 22:08:22.456  8028  8064 D SessionLifecycleClient: Sending lifecycle 1 to service
+12-11 22:08:22.457  8028  8085 D SessionLifecycleService: Activity foregrounding at 223454.
+12-11 22:08:22.462  8028  8028 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-11 22:08:23.728  8028  8161 D ProfileInstaller: Installing profile for org.greenstand.android.TreeTracker.debug
+12-11 22:08:24.593  8028  8081 D EGL_emulation: app_time_stats: avg=344.94ms min=7.33ms max=1034.63ms count=6
+12-11 22:08:24.641  8028  8028 D LocationUpdateManager$locationUpdateListener: Posting location value Location[gps -3.500000,37.299998 hAcc=5.0 et=+3m45s634ms alt=0.0 vAcc=0.5 mslAlt=18.455229244980163 mslAltAcc=0.5682429 vel=0.0 sAcc=0.5 bear=0.0 bAcc=30.0 {Bundle[{satellites=0, maxCn0=0, meanCn0=0}]}]
+12-11 22:08:25.689  8028  8028 D InsetsController: show(ime(), fromIme=false)
+12-11 22:08:25.690  8028  8028 I ImeTracker: org.greenstand.android.TreeTracker.debug:5ca04199: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT_BY_INSETS_API fromUser false
+12-11 22:08:25.691  8028  8028 D InputMethodManager: showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{323f422 VFED..... .F....ID 0,0-320,640 aid=1073741825} flags=0 reason=SHOW_SOFT_INPUT_BY_INSETS_API
+12-11 22:08:25.704  8028  8081 D EGL_emulation: app_time_stats: avg=1110.87ms min=1110.87ms max=1110.87ms count=1
+12-11 22:08:25.708  8028  8028 I AssistStructure: Flattened final assist data: 1024 bytes, containing 1 windows, 5 views
+12-11 22:08:25.733  8028  8028 I ImeTracker: org.greenstand.android.TreeTracker.debug:a79fb6a: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+12-11 22:08:25.733  8028  8028 D InputMethodManager: showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{323f422 VFED..... .F...... 0,0-320,640 aid=1073741825} flags=0 reason=SHOW_SOFT_INPUT
+12-11 22:08:25.739  8028  8028 D Autofill Status: Autofill popup isn't shown because autofill is not available.
+12-11 22:08:25.739  8028  8028 D Autofill Status: 
+12-11 22:08:25.739  8028  8028 D Autofill Status: Did you set up autofill?
+12-11 22:08:25.739  8028  8028 D Autofill Status: 1. Go to Settings > System > Languages&input > Advanced > Autofill Service
+12-11 22:08:25.739  8028  8028 D Autofill Status: 2. Pick a service
+12-11 22:08:25.739  8028  8028 D Autofill Status: 
+12-11 22:08:25.739  8028  8028 D Autofill Status: Did you add an account?
+12-11 22:08:25.739  8028  8028 D Autofill Status: 1. Go to Settings > System > Languages&input > Advanced
+12-11 22:08:25.739  8028  8028 D Autofill Status: 2. Click on the settings icon next to the Autofill Service
+12-11 22:08:25.739  8028  8028 D Autofill Status: 3. Add your account
+12-11 22:08:25.789  8028  8028 D InsetsController: show(ime(), fromIme=true)
+12-11 22:08:25.811  8028  8028 W InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=org.greenstand.android.TreeTracker.debug
+12-11 22:08:25.819  8028  8028 I ImeTracker: org.greenstand.android.TreeTracker.debug:a79fb6a: onShown
+12-11 22:08:26.638  8028  8028 D LocationUpdateManager$locationUpdateListener: Posting location value Location[gps -3.500000,37.299998 hAcc=5.0 et=+3m47s634ms alt=0.0 vAcc=0.5 mslAlt=18.455229244980163 mslAltAcc=0.5682429 vel=0.0 sAcc=0.5 bear=0.0 bAcc=30.0 {Bundle[{satellites=0, maxCn0=0, meanCn0=0}]}]
+12-11 22:08:26.734  8028  8081 D EGL_emulation: app_time_stats: avg=126.14ms min=9.07ms max=463.32ms count=8
+12-11 22:08:27.105  8028  8036 W eeTracker.debug: Cleared Reference was only reachable from finalizer (only reported once)
+12-11 22:08:27.153  8028  8036 I eeTracker.debug: Background concurrent mark compact GC freed 14MB AllocSpace bytes, 189(7812KB) LOS objects, 49% free, 8757KB/17MB, paused 469us,3.657ms total 104.913ms
+12-11 22:08:27.639  8028  8028 D LocationUpdateManager$locationUpdateListener: Posting location value Location[gps -3.500000,37.299998 hAcc=5.0 et=+3m48s634ms alt=0.0 vAcc=0.5 mslAlt=18.455229244980163 mslAltAcc=0.5682429 vel=0.0 sAcc=0.5 bear=0.0 bAcc=30.0 {Bundle[{satellites=0, maxCn0=0, meanCn0=0}]}]
+12-11 22:08:27.655  8028  8028 D InsetsController: hide(ime(), fromIme=true)
+12-11 22:08:27.678  8028  8028 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=ImeCallback=ImeOnBackInvokedCallback@6765657 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@673d854
+12-11 22:08:27.689  8028  8028 I ImeTracker: org.greenstand.android.TreeTracker.debug:94ab748d: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_ON_ANIMATION_STATE_CHANGED fromUser false
+12-11 22:08:27.692  8028  8028 I ImeTracker: com.google.android.inputmethod.latin:5f56a230: onHidden
+12-11 22:08:28.188  8028  8081 D EGL_emulation: app_time_stats: avg=71.15ms min=10.38ms max=495.63ms count=20
+12-11 22:08:28.639  8028  8028 D LocationUpdateManager$locationUpdateListener: Posting location value Location[gps -3.500000,37.299998 hAcc=5.0 et=+3m49s634ms alt=0.0 vAcc=0.5 mslAlt=18.455229244980163 mslAltAcc=0.5682429 vel=0.0 sAcc=0.5 bear=0.0 bAcc=30.0 {Bundle[{satellites=0, maxCn0=0, meanCn0=0}]}]
+12-11 22:08:28.774  8028  8028 D InsetsController: hide(ime(), fromIme=false)
+12-11 22:08:28.775  8028  8028 I ImeTracker: org.greenstand.android.TreeTracker.debug:e81f353d: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_BY_INSETS_API fromUser false
+12-11 22:08:28.775  8028  8028 I ImeTracker: org.greenstand.android.TreeTracker.debug:e81f353d: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-11 22:08:29.639  8028  8028 D LocationUpdateManager$locationUpdateListener: Posting location value Location[gps -3.500000,37.299998 hAcc=5.0 et=+3m50s634ms alt=0.0 vAcc=0.5 mslAlt=18.455229244980163 mslAltAcc=0.5682429 vel=0.0 sAcc=0.5 bear=0.0 bAcc=30.0 {Bundle[{satellites=0, maxCn0=0, meanCn0=0}]}]
+12-11 22:08:29.841  8028  8028 D InsetsController: show(ime(), fromIme=false)
+12-11 22:08:29.842  8028  8028 I ImeTracker: org.greenstand.android.TreeTracker.debug:5da43a19: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT_BY_INSETS_API fromUser false
+12-11 22:08:29.843  8028  8028 D InputMethodManager: showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{323f422 VFED..... .F....ID 0,0-320,640 aid=1073741825} flags=0 reason=SHOW_SOFT_INPUT_BY_INSETS_API
+12-11 22:08:29.855  8028  8081 D EGL_emulation: app_time_stats: avg=413.67ms min=9.69ms max=1064.86ms count=4
+12-11 22:08:29.859  8028  8028 I AssistStructure: Flattened final assist data: 1148 bytes, containing 1 windows, 6 views
+12-11 22:08:29.862  8028  8028 I ImeTracker: org.greenstand.android.TreeTracker.debug:8c31a25e: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+12-11 22:08:29.863  8028  8028 D InputMethodManager: showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{323f422 VFED..... .F....ID 0,0-320,640 aid=1073741825} flags=0 reason=SHOW_SOFT_INPUT
+12-11 22:08:29.896  8028  8028 D Autofill Status: Autofill popup isn't shown because autofill is not available.
+12-11 22:08:29.896  8028  8028 D Autofill Status: 
+12-11 22:08:29.896  8028  8028 D Autofill Status: Did you set up autofill?
+12-11 22:08:29.896  8028  8028 D Autofill Status: 1. Go to Settings > System > Languages&input > Advanced > Autofill Service
+12-11 22:08:29.896  8028  8028 D Autofill Status: 2. Pick a service
+12-11 22:08:29.896  8028  8028 D Autofill Status: 
+12-11 22:08:29.896  8028  8028 D Autofill Status: Did you add an account?
+12-11 22:08:29.896  8028  8028 D Autofill Status: 1. Go to Settings > System > Languages&input > Advanced
+12-11 22:08:29.896  8028  8028 D Autofill Status: 2. Click on the settings icon next to the Autofill Service
+12-11 22:08:29.896  8028  8028 D Autofill Status: 3. Add your account
+12-11 22:08:29.950  8028  8028 D InsetsController: show(ime(), fromIme=true)
+12-11 22:08:29.969  8028  8028 I ImeTracker: org.greenstand.android.TreeTracker.debug:8c31a25e: onShown
+12-11 22:08:30.865  8028  8081 D EGL_emulation: app_time_stats: avg=122.95ms min=3.94ms max=478.17ms count=8
+12-11 22:08:31.640  8028  8028 D LocationUpdateManager$locationUpdateListener: Posting location value Location[gps -3.500000,37.299998 hAcc=5.0 et=+3m52s635ms alt=0.0 vAcc=0.5 mslAlt=18.455229244980163 mslAltAcc=0.5682429 vel=0.0 sAcc=0.5 bear=0.0 bAcc=30.0 {Bundle[{satellites=0, maxCn0=0, meanCn0=0}]}]
+12-11 22:08:31.956  8028  8081 D EGL_emulation: app_time_stats: avg=154.03ms min=4.90ms max=501.38ms count=7
+12-11 22:08:31.997  8028  8028 I AssistStructure: Flattened final assist data: 1148 bytes, containing 1 windows, 6 views
+12-11 22:08:32.011  8028  8028 D InsetsController: show(ime(), fromIme=false)
+12-11 22:08:32.011  8028  8028 I ImeTracker: org.greenstand.android.TreeTracker.debug:109945fc: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT_BY_INSETS_API fromUser false
+12-11 22:08:32.012  8028  8028 I ImeTracker: org.greenstand.android.TreeTracker.debug:109945fc: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-11 22:08:32.021  8028  8028 D Autofill Status: Autofill popup isn't shown because autofill is not available.
+12-11 22:08:32.021  8028  8028 D Autofill Status: 
+12-11 22:08:32.021  8028  8028 D Autofill Status: Did you set up autofill?
+12-11 22:08:32.021  8028  8028 D Autofill Status: 1. Go to Settings > System > Languages&input > Advanced > Autofill Service
+12-11 22:08:32.021  8028  8028 D Autofill Status: 2. Pick a service
+12-11 22:08:32.021  8028  8028 D Autofill Status: 
+12-11 22:08:32.021  8028  8028 D Autofill Status: Did you add an account?
+12-11 22:08:32.021  8028  8028 D Autofill Status: 1. Go to Settings > System > Languages&input > Advanced
+12-11 22:08:32.021  8028  8028 D Autofill Status: 2. Click on the settings icon next to the Autofill Service
+12-11 22:08:32.021  8028  8028 D Autofill Status: 3. Add your account
+12-11 22:08:32.024  8028  8028 I ImeTracker: org.greenstand.android.TreeTracker.debug:23123069: onRequestShow at ORIGIN_CLIENT reason SHOW_SOFT_INPUT fromUser false
+12-11 22:08:32.024  8028  8028 D InputMethodManager: showSoftInput() view=androidx.compose.ui.platform.AndroidComposeView{323f422 VFED..... .F....ID 0,0-320,640 aid=1073741825} flags=0 reason=SHOW_SOFT_INPUT
+12-11 22:08:32.048  8028  8028 D InsetsController: show(ime(), fromIme=true)
+12-11 22:08:32.048  8028  8028 I ImeTracker: org.greenstand.android.TreeTracker.debug:c8b0967c: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-11 22:08:32.076  8028  8028 D InsetsController: show(ime(), fromIme=true)
+12-11 22:08:32.076  8028  8028 I ImeTracker: org.greenstand.android.TreeTracker.debug:23123069: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-11 22:08:32.639  8028  8028 D LocationUpdateManager$locationUpdateListener: Posting location value Location[gps -3.500000,37.299998 hAcc=5.0 et=+3m53s635ms alt=0.0 vAcc=0.5 mslAlt=18.455229244980163 mslAltAcc=0.5682429 vel=0.0 sAcc=0.5 bear=0.0 bAcc=30.0 {Bundle[{satellites=0, maxCn0=0, meanCn0=0}]}]
+12-11 22:08:33.022  8028  8081 D EGL_emulation: app_time_stats: avg=173.10ms min=6.67ms max=501.02ms count=6
+12-11 22:08:33.990  8028  8028 D InsetsController: hide(ime(), fromIme=true)
+12-11 22:08:34.007  8028  8028 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=ImeCallback=ImeOnBackInvokedCallback@6765657 Callback=android.window.IOnBackInvokedCallback$Stub$Proxy@85d8b4b
+12-11 22:08:34.019  8028  8028 I ImeTracker: org.greenstand.android.TreeTracker.debug:6a205c69: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_ON_ANIMATION_STATE_CHANGED fromUser false
+12-11 22:08:34.020  8028  8028 I ImeTracker: com.google.android.inputmethod.latin:81b22892: onHidden
+12-11 22:08:34.030  8028  8081 D EGL_emulation: app_time_stats: avg=74.50ms min=2.50ms max=296.60ms count=13
+12-11 22:08:34.640  8028  8028 D LocationUpdateManager$locationUpdateListener: Posting location value Location[gps -3.500000,37.299998 hAcc=5.0 et=+3m55s635ms alt=0.0 vAcc=0.5 mslAlt=18.455229244980163 mslAltAcc=0.5682429 vel=0.0 sAcc=0.5 bear=0.0 bAcc=30.0 {Bundle[{satellites=0, maxCn0=0, meanCn0=0}]}]
+12-11 22:08:35.058  8028  8073 D SessionLifecycleClient: Sending lifecycle 2 to service
+12-11 22:08:35.059  8028  8085 D SessionLifecycleService: Activity backgrounding at 236057
+12-11 22:08:35.076  8028  8069 D SessionLifecycleClient: Sending lifecycle 1 to service
+12-11 22:08:35.079  8028  8085 D SessionLifecycleService: Activity foregrounding at 236076.
+12-11 22:08:35.093  8028  8028 D AutofillManager: Fill dialog is enabled:false, hints=[password, passwordAuto, creditCardNumber, creditCardSecurityCode, creditCardExpirationDate]
+12-11 22:08:35.146  8028  8028 D QuirkSettingsLoader: QuirkSettings$MetadataHolderService is not found.
+12-11 22:08:35.146  8028  8028 D CameraX : QuirkSettings from app metadata: null
+12-11 22:08:35.147  8028  8028 D CameraX : QuirkSettings by default: QuirkSettings{enabledWhenDeviceHasQuirk=true, forceEnabledQuirks=[], forceDisabledQuirks=[]}
+12-11 22:08:35.155  8028  8272 D DeviceQuirks: camera2 DeviceQuirks = CaptureSessionShouldUseMrirQuirk
+12-11 22:08:35.157  8028  8272 I CameraManagerGlobal: Connecting to camera service
+12-11 22:08:35.252  8028  8272 D Camera2CameraCoordinator: Updated concurrent camera map: {0=[1], 1=[0]}
+12-11 22:08:35.255  8028  8272 D Camera2CameraFactory: Updated available camera list: [] -> [0, 1]
+12-11 22:08:35.265  8028  8272 D CameraRepository: Added camera: 0
+12-11 22:08:35.271  8028  8272 D CameraQuirks: camera2 CameraQuirks = 
+12-11 22:08:35.325  8028  8272 I Camera2CameraInfo: Device Level: INFO_SUPPORTED_HARDWARE_LEVEL_3
+12-11 22:08:35.329  8028  8272 D CameraRepository: Added camera: 1
+12-11 22:08:35.329  8028  8272 D CameraQuirks: camera2 CameraQuirks = 
+12-11 22:08:35.330  8028  8272 I Camera2CameraInfo: Device Level: INFO_SUPPORTED_HARDWARE_LEVEL_FULL
+12-11 22:08:35.331  8028  8272 I CameraPresencePrvdr: Starting CameraPresenceProvider monitoring.
+12-11 22:08:35.331  8028  8272 I CameraPresenceSrc: First observer added. Starting monitoring.
+12-11 22:08:35.331  8028  8272 I Camera2PresenceSrc: Starting system availability monitoring.
+12-11 22:08:35.332  8028  8272 D CameraValidator: Verifying camera lens facing on emu64xa, lensFacingInteger: null
+12-11 22:08:35.333  8028  8277 D Camera2PresenceSrc: System onCameraAvailable: 0
+12-11 22:08:35.333  8028  8277 D Camera2PresenceSrc: System onCameraAvailable: 1
+12-11 22:08:35.333  8028  8277 D Camera2PresenceSrc: [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
+12-11 22:08:35.334  8028  8277 D Camera2PresenceSrc: [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
+12-11 22:08:35.334  8028  8277 D Camera2PresenceSrc: [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
+12-11 22:08:35.439  8028  8081 D EGL_emulation: app_time_stats: avg=469.44ms min=194.46ms max=717.86ms count=3
+12-11 22:08:35.460  8028  8028 D DeviceQuirks: core DeviceQuirks = SurfaceOrderQuirk
+12-11 22:08:35.468  8028  8028 D ResolvedFeatureGroup: resolveFeatureGroup: sessionConfig = androidx.camera.core.LegacySessionConfig@7ff40dd, lensFacing = 0
+12-11 22:08:35.473  8028  8028 D CameraUseCaseAdapter: addUseCases: appUseCasesToAdd = [ImageCapture:androidx.camera.core.ImageCapture-542ff5a6-74e7-4f57-ba31-4affa2590984, Preview:androidx.camera.core.Preview-54a3887b-6093-4caf-b345-581b4eaec7c0], featureGroup = null
+12-11 22:08:35.492  8028  8028 D UseCase : applyFeaturesToConfig: mFeatureGroup = null, this = ImageCapture:androidx.camera.core.ImageCapture-542ff5a6-74e7-4f57-ba31-4affa2590984
+12-11 22:08:35.495  8028  8028 D UseCase : applyFeaturesToConfig: mFeatureGroup = null, this = Preview:androidx.camera.core.Preview-54a3887b-6093-4caf-b345-581b4eaec7c0
+12-11 22:08:35.496  8028  8028 D DynamicRangeResolver: Resolved dynamic range for use case androidx.camera.core.Preview-54a3887b-6093-4caf-b345-581b4eaec7c0 to no compatible HDR dynamic ranges.
+12-11 22:08:35.496  8028  8028 D DynamicRangeResolver: DynamicRange@9b8339e{encoding=UNSPECIFIED, bitDepth=0}
+12-11 22:08:35.496  8028  8028 D DynamicRangeResolver: ->
+12-11 22:08:35.496  8028  8028 D DynamicRangeResolver: DynamicRange@ab40dd9{encoding=SDR, bitDepth=8}
+12-11 22:08:35.497  8028  8028 D SupportedSurfaceCombination: resolvedDynamicRanges = {androidx.camera.core.impl.ImageCaptureConfig@5602452=DynamicRange@ab40dd9{encoding=SDR, bitDepth=8}, androidx.camera.core.impl.PreviewConfig@e085020=DynamicRange@ab40dd9{encoding=SDR, bitDepth=8}}
+12-11 22:08:35.497  8028  8028 D SupportedSurfaceCombination: getSuggestedStreamSpecifications: isPreviewStabilizationOn = false, mIsPreviewStabilizationSupported = false, isFeatureComboInvocation = false
+12-11 22:08:35.497  8028  8028 D SupportedSurfaceCombination: resolveSpecsByCheckingMethod: checkingMethod = WITHOUT_FEATURE_COMBO
+12-11 22:08:35.497  8028  8028 D SupportedSurfaceCombination: resolveSpecsBySettings: featureSettings = FeatureSettings{getCameraMode=0, hasVideoCapture=false, getRequiredMaxBitDepth=8, isPreviewStabilizationOn=false, isUltraHdrOn=false, isHighSpeedOn=false, isFeatureComboInvocation=false, requiresFeatureComboQuery=false, getTargetFpsRange=[0, 0], isStrictFpsRequired=false}
+12-11 22:08:35.499  8028  8028 D CameraQuirks: camera2 CameraQuirks = 
+12-11 22:08:35.499  8028  8028 D CameraQuirks: camera2 CameraQuirks = 
+12-11 22:08:35.500  8028  8028 D SupportedSurfaceCombination: orderedSurfaceConfigListForStreamUseCase = [SurfaceConfig(configType=JPEG, configSize=MAXIMUM, streamUseCase=STILL_CAPTURE), SurfaceConfig(configType=PRIV, configSize=PREVIEW, streamUseCase=PREVIEW)]
+12-11 22:08:35.500  8028  8028 D SupportedSurfaceCombination: resolveSpecsBySettings: bestSizesAndFps = BestSizesAndMaxFpsForConfigs{bestSizes=[1440x1080, 352x288], bestSizesForStreamUseCase=[1440x1080, 352x288], maxFpsForBestSizes=30, maxFpsForStreamUseCase=30, maxFpsForAllSizes=2147483647}
+12-11 22:08:35.501  8028  8028 D UseCase : applyFeaturesToConfig: mFeatureGroup = null, this = ImageCapture:androidx.camera.core.ImageCapture-542ff5a6-74e7-4f57-ba31-4affa2590984
+12-11 22:08:35.501  8028  8028 D ImageCapture: onSuggestedStreamSpecUpdated: primaryStreamSpec = StreamSpec{resolution=1440x1080, originalConfiguredResolution=1440x1080, dynamicRange=DynamicRange@ab40dd9{encoding=SDR, bitDepth=8}, sessionType=0, expectedFrameRateRange=[0, 0], implementationOptions=androidx.camera.camera2.impl.Camera2ImplConfig@1b89f11, zslDisabled=false}, secondaryStreamSpec null
+12-11 22:08:35.506  8028  8028 D ImageCapture: createPipeline(cameraId: 1, streamSpec: StreamSpec{resolution=1440x1080, originalConfiguredResolution=1440x1080, dynamicRange=DynamicRange@ab40dd9{encoding=SDR, bitDepth=8}, sessionType=0, expectedFrameRateRange=[0, 0], implementationOptions=androidx.camera.camera2.impl.Camera2ImplConfig@1b89f11, zslDisabled=false})
+12-11 22:08:35.512  8028  8028 D DeferrableSurface: Surface created[total_surfaces=1, used_surfaces=0](androidx.camera.core.impl.ImmediateSurface@4391876}
+12-11 22:08:35.517  8028  8277 D Camera2CameraImpl: {Camera@556d3db[id=1]} Use case androidx.camera.core.ImageCapture-542ff5a6-74e7-4f57-ba31-4affa2590984143866072 ACTIVE
+12-11 22:08:35.517  8028  8277 D UseCaseAttachState: Active and attached use case: [] for camera: 1
+12-11 22:08:35.518  8028  8028 D UseCase : applyFeaturesToConfig: mFeatureGroup = null, this = Preview:androidx.camera.core.Preview-54a3887b-6093-4caf-b345-581b4eaec7c0
+12-11 22:08:35.522  8028  8028 D Preview : onSuggestedStreamSpecUpdated: primaryStreamSpec = StreamSpec{resolution=352x288, originalConfiguredResolution=352x288, dynamicRange=DynamicRange@ab40dd9{encoding=SDR, bitDepth=8}, sessionType=0, expectedFrameRateRange=[0, 0], implementationOptions=androidx.camera.camera2.impl.Camera2ImplConfig@2f71b4d, zslDisabled=false}, secondaryStreamSpec null
+12-11 22:08:35.522  8028  8028 D DeferrableSurface: Surface created[total_surfaces=2, used_surfaces=0](androidx.camera.core.processing.SurfaceEdge$SettableSurface@8164602}
+12-11 22:08:35.526  8028  8028 D DeferrableSurface: Surface created[total_surfaces=3, used_surfaces=0](androidx.camera.core.SurfaceRequest$2@ca6c04e}
+12-11 22:08:35.527  8028  8028 D DeferrableSurface: New surface in use[total_surfaces=3, used_surfaces=1](androidx.camera.core.SurfaceRequest$2@ca6c04e}
+12-11 22:08:35.527  8028  8028 D DeferrableSurface: use count+1, useCount=1 androidx.camera.core.SurfaceRequest$2@ca6c04e
+12-11 22:08:35.528  8028  8272 D Camera2CameraImpl: {Camera@556d3db[id=1]} Use case androidx.camera.core.ImageCapture-542ff5a6-74e7-4f57-ba31-4affa2590984143866072 ACTIVE
+12-11 22:08:35.528  8028  8272 D UseCaseAttachState: Active and attached use case: [] for camera: 1
+12-11 22:08:35.528  8028  8028 D ImageCapture: onCameraControlReady
+12-11 22:08:35.528  8028  8028 D Camera2CameraControlImp: setFlashMode: mFlashMode = 2
+12-11 22:08:35.529  8028  8028 D DeferrableSurface: surface closed,  useCount=1 closed=true androidx.camera.core.SurfaceRequest$2@ca6c04e
+12-11 22:08:35.529  8028  8028 D DeferrableSurface: surface closed,  useCount=0 closed=true androidx.camera.core.processing.SurfaceEdge$SettableSurface@8164602
+12-11 22:08:35.529  8028  8028 D DeferrableSurface: Surface terminated[total_surfaces=2, used_surfaces=1](androidx.camera.core.processing.SurfaceEdge$SettableSurface@8164602}
+12-11 22:08:35.529  8028  8028 D DeferrableSurface: use count-1,  useCount=0 closed=true androidx.camera.core.SurfaceRequest$2@ca6c04e
+12-11 22:08:35.530  8028  8028 D DeferrableSurface: Surface no longer in use[total_surfaces=2, used_surfaces=0](androidx.camera.core.SurfaceRequest$2@ca6c04e}
+12-11 22:08:35.530  8028  8028 D DeferrableSurface: Surface terminated[total_surfaces=1, used_surfaces=0](androidx.camera.core.SurfaceRequest$2@ca6c04e}
+12-11 22:08:35.530  8028  8272 D Camera2CameraImpl: {Camera@556d3db[id=1]} Use case androidx.camera.core.Preview-54a3887b-6093-4caf-b345-581b4eaec7c017904689 INACTIVE
+12-11 22:08:35.530  8028  8272 D UseCaseAttachState: Active and attached use case: [] for camera: 1
+12-11 22:08:35.531  8028  8028 D DeferrableSurface: Surface created[total_surfaces=2, used_surfaces=0](androidx.camera.core.processing.SurfaceEdge$SettableSurface@7430367}
+12-11 22:08:35.531  8028  8028 D DeferrableSurface: Surface created[total_surfaces=3, used_surfaces=0](androidx.camera.core.SurfaceRequest$2@6f26f03}
+12-11 22:08:35.532  8028  8028 D DeferrableSurface: New surface in use[total_surfaces=3, used_surfaces=1](androidx.camera.core.SurfaceRequest$2@6f26f03}
+12-11 22:08:35.532  8028  8028 D DeferrableSurface: use count+1, useCount=1 androidx.camera.core.SurfaceRequest$2@6f26f03
+12-11 22:08:35.533  8028  8272 D UseCaseAttachState: Active and attached use case: [] for camera: 1
+12-11 22:08:35.533  8028  8272 D Camera2CameraImpl: {Camera@556d3db[id=1]} Use cases [androidx.camera.core.ImageCapture-542ff5a6-74e7-4f57-ba31-4affa2590984143866072, androidx.camera.core.Preview-54a3887b-6093-4caf-b345-581b4eaec7c017904689] now ATTACHED
+12-11 22:08:35.533  8028  8272 D Camera2CameraControlImp: setActive: isActive = true
+12-11 22:08:35.533  8028  8272 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-542ff5a6-74e7-4f57-ba31-4affa2590984143866072, androidx.camera.core.Preview-54a3887b-6093-4caf-b345-581b4eaec7c017904689] for camera: 1
+12-11 22:08:35.535  8028  8272 D MeteringRepeating: MeteringSession SurfaceTexture size: 352x288
+12-11 22:08:35.535  8028  8272 D DeferrableSurface: Surface created[total_surfaces=4, used_surfaces=1](androidx.camera.core.impl.ImmediateSurface@806870a}
+12-11 22:08:35.537  8028  8272 D DynamicRangeResolver: Resolved dynamic range for use case androidx.camera.camera2.internal.MeteringRepeatingSession-d0d105c3-5e25-4f84-a860-ccc4cae95c88 to no compatible HDR dynamic ranges.
+12-11 22:08:35.537  8028  8272 D DynamicRangeResolver: DynamicRange@9b8339e{encoding=UNSPECIFIED, bitDepth=0}
+12-11 22:08:35.537  8028  8272 D DynamicRangeResolver: ->
+12-11 22:08:35.537  8028  8272 D DynamicRangeResolver: DynamicRange@ab40dd9{encoding=SDR, bitDepth=8}
+12-11 22:08:35.537  8028  8272 D SupportedSurfaceCombination: resolvedDynamicRanges = {androidx.camera.camera2.internal.MeteringRepeatingSession$MeteringRepeatingConfig@eaef9f1=DynamicRange@ab40dd9{encoding=SDR, bitDepth=8}}
+12-11 22:08:35.537  8028  8272 D SupportedSurfaceCombination: getSuggestedStreamSpecifications: isPreviewStabilizationOn = false, mIsPreviewStabilizationSupported = false, isFeatureComboInvocation = false
+12-11 22:08:35.537  8028  8272 D SupportedSurfaceCombination: resolveSpecsByCheckingMethod: checkingMethod = WITHOUT_FEATURE_COMBO
+12-11 22:08:35.537  8028  8272 D SupportedSurfaceCombination: resolveSpecsBySettings: featureSettings = FeatureSettings{getCameraMode=0, hasVideoCapture=false, getRequiredMaxBitDepth=8, isPreviewStabilizationOn=false, isUltraHdrOn=false, isHighSpeedOn=false, isFeatureComboInvocation=false, requiresFeatureComboQuery=false, getTargetFpsRange=[0, 0], isStrictFpsRequired=false}
+12-11 22:08:35.537  8028  8272 D CameraQuirks: camera2 CameraQuirks = 
+12-11 22:08:35.537  8028  8272 D SupportedSurfaceCombination: orderedSurfaceConfigListForStreamUseCase = [SurfaceConfig(configType=JPEG, configSize=MAXIMUM, streamUseCase=STILL_CAPTURE), SurfaceConfig(configType=PRIV, configSize=PREVIEW, streamUseCase=PREVIEW)]
+12-11 22:08:35.538  8028  8272 D SupportedSurfaceCombination: resolveSpecsBySettings: bestSizesAndFps = BestSizesAndMaxFpsForConfigs{bestSizes=[352x288], bestSizesForStreamUseCase=[352x288], maxFpsForBestSizes=30, maxFpsForStreamUseCase=30, maxFpsForAllSizes=2147483647}
+12-11 22:08:35.538  8028  8272 D Camera2CameraImpl: {Camera@556d3db[id=1]} Surface combination with metering repeating supported!
+12-11 22:08:35.538  8028  8272 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-542ff5a6-74e7-4f57-ba31-4affa2590984143866072, MeteringRepeating34474454] for camera: 1
+12-11 22:08:35.539  8028  8272 D Camera2CameraImpl: {Camera@556d3db[id=1]} Resetting Capture Session
+12-11 22:08:35.539  8028  8272 D Camera2CameraImpl: {Camera@556d3db[id=1]} Skipping Capture Session state check due to current camera state: INITIALIZED and previous session status: false
+12-11 22:08:35.539  8028  8272 D Camera2CameraImpl: {Camera@556d3db[id=1]} Releasing session in state INITIALIZED
+12-11 22:08:35.539  8028  8272 D Camera2CameraImpl: {Camera@556d3db[id=1]} Attempting to force open the camera.
+12-11 22:08:35.539  8028  8272 D CameraStateRegistry: tryOpenCamera(Camera@556d3db[id=1]) [Available Cameras: 1, Already Open: false (Previous state: null)] --> SUCCESS
+12-11 22:08:35.539  8028  8272 D CameraStateRegistry: Recalculating open cameras:
+12-11 22:08:35.539  8028  8272 D CameraStateRegistry: Camera                                       State                 
+12-11 22:08:35.539  8028  8272 D CameraStateRegistry: -------------------------------------------------------------------
+12-11 22:08:35.539  8028  8272 D CameraStateRegistry: Camera@3ef78de[id=0]                         UNKNOWN               
+12-11 22:08:35.539  8028  8272 D CameraStateRegistry: Camera@556d3db[id=1]                         OPENING               
+12-11 22:08:35.539  8028  8272 D CameraStateRegistry: -------------------------------------------------------------------
+12-11 22:08:35.539  8028  8272 D CameraStateRegistry: Open count: 1 (Max allowed: 1)
+12-11 22:08:35.539  8028  8272 D Camera2CameraImpl: {Camera@556d3db[id=1]} Opening camera.
+12-11 22:08:35.539  8028  8272 D Camera2CameraImpl: {Camera@556d3db[id=1]} Transitioning camera internal state: INITIALIZED --> OPENING
+12-11 22:08:35.540  8028  8272 D CameraStateMachine: New public camera state CameraState{type=OPENING, error=null} from OPENING and null
+12-11 22:08:35.540  8028  8272 D CameraStateMachine: Publishing new public camera state CameraState{type=OPENING, error=null}
+12-11 22:08:35.540  8028  8272 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-542ff5a6-74e7-4f57-ba31-4affa2590984143866072, androidx.camera.core.Preview-54a3887b-6093-4caf-b345-581b4eaec7c017904689, MeteringRepeating34474454] for camera: 1
+12-11 22:08:35.545  8028  8028 D VRI[TreeTrackerActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-11 22:08:35.553  8028  8277 D Camera2PresenceSrc: System onCameraUnavailable: 1
+12-11 22:08:35.553  8028  8277 D Camera2PresenceSrc: [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
+12-11 22:08:35.555  8028  8028 D PreviewView: Surface requested by Preview.
+12-11 22:08:35.556  8028  8028 D DeviceQuirks: view DeviceQuirks = 
+12-11 22:08:35.561  8028  8272 D Camera2CameraImpl: {Camera@556d3db[id=1]} Use case androidx.camera.core.ImageCapture-542ff5a6-74e7-4f57-ba31-4affa2590984143866072 ACTIVE
+12-11 22:08:35.561  8028  8272 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-542ff5a6-74e7-4f57-ba31-4affa2590984143866072, MeteringRepeating34474454] for camera: 1
+12-11 22:08:35.562  8028  8272 D Camera2CameraImpl: {Camera@556d3db[id=1]} Use case androidx.camera.core.Preview-54a3887b-6093-4caf-b345-581b4eaec7c017904689 INACTIVE
+12-11 22:08:35.562  8028  8272 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-542ff5a6-74e7-4f57-ba31-4affa2590984143866072, MeteringRepeating34474454] for camera: 1
+12-11 22:08:35.562  8028  8272 D Camera2CameraImpl: {Camera@556d3db[id=1]} Use case androidx.camera.core.Preview-54a3887b-6093-4caf-b345-581b4eaec7c017904689 RESET
+12-11 22:08:35.563  8028  8272 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-542ff5a6-74e7-4f57-ba31-4affa2590984143866072, androidx.camera.core.Preview-54a3887b-6093-4caf-b345-581b4eaec7c017904689, MeteringRepeating34474454] for camera: 1
+12-11 22:08:35.563  8028  8272 D MeteringRepeating: MeteringRepeating clear!
+12-11 22:08:35.563  8028  8272 D DeferrableSurface: surface closed,  useCount=0 closed=true androidx.camera.core.impl.ImmediateSurface@806870a
+12-11 22:08:35.563  8028  8272 D DeferrableSurface: Surface terminated[total_surfaces=3, used_surfaces=1](androidx.camera.core.impl.ImmediateSurface@806870a}
+12-11 22:08:35.563  8028  8272 D Camera2CameraImpl: {Camera@556d3db[id=1]} Resetting Capture Session
+12-11 22:08:35.563  8028  8272 D Camera2CameraImpl: {Camera@556d3db[id=1]} Skipping Capture Session state check due to current camera state: OPENING and previous session status: false
+12-11 22:08:35.563  8028  8272 D Camera2CameraImpl: {Camera@556d3db[id=1]} Releasing session in state OPENING
+12-11 22:08:35.563  8028  8272 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-542ff5a6-74e7-4f57-ba31-4affa2590984143866072] for camera: 1
+12-11 22:08:35.564  8028  8272 D Camera2CameraImpl: {Camera@556d3db[id=1]} Use case androidx.camera.core.Preview-54a3887b-6093-4caf-b345-581b4eaec7c017904689 ACTIVE
+12-11 22:08:35.564  8028  8272 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-542ff5a6-74e7-4f57-ba31-4affa2590984143866072, androidx.camera.core.Preview-54a3887b-6093-4caf-b345-581b4eaec7c017904689] for camera: 1
+12-11 22:08:35.564  8028  8272 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-542ff5a6-74e7-4f57-ba31-4affa2590984143866072, androidx.camera.core.Preview-54a3887b-6093-4caf-b345-581b4eaec7c017904689] for camera: 1
+12-11 22:08:35.565  8028  8277 D Camera2CameraImpl: {Camera@556d3db[id=1]} CameraDevice.onOpened()
+12-11 22:08:35.565  8028  8277 D Camera2CameraImpl: {Camera@556d3db[id=1]} Transitioning camera internal state: OPENING --> OPENED
+12-11 22:08:35.565  8028  8277 D CameraStateRegistry: Recalculating open cameras:
+12-11 22:08:35.565  8028  8277 D CameraStateRegistry: Camera                                       State                 
+12-11 22:08:35.565  8028  8277 D CameraStateRegistry: -------------------------------------------------------------------
+12-11 22:08:35.565  8028  8277 D CameraStateRegistry: Camera@3ef78de[id=0]                         UNKNOWN               
+12-11 22:08:35.565  8028  8277 D CameraStateRegistry: Camera@556d3db[id=1]                         OPEN                  
+12-11 22:08:35.565  8028  8277 D CameraStateRegistry: -------------------------------------------------------------------
+12-11 22:08:35.565  8028  8277 D CameraStateRegistry: Open count: 1 (Max allowed: 1)
+12-11 22:08:35.566  8028  8277 D CameraStateMachine: New public camera state CameraState{type=OPEN, error=null} from OPEN and null
+12-11 22:08:35.566  8028  8277 D CameraStateMachine: Publishing new public camera state CameraState{type=OPEN, error=null}
+12-11 22:08:35.566  8028  8277 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-542ff5a6-74e7-4f57-ba31-4affa2590984143866072, androidx.camera.core.Preview-54a3887b-6093-4caf-b345-581b4eaec7c017904689] for camera: 1
+12-11 22:08:35.567  8028  8277 D StreamUseCaseUtil: populateSurfaceToStreamUseCaseMapping() - streamUseCaseMap = {androidx.camera.core.SurfaceRequest$2@6f26f03=1, androidx.camera.core.impl.ImmediateSurface@4391876=2}
+12-11 22:08:35.618  8028  8028 D TextureViewImpl: SurfaceTexture available. Size: 352x288
+12-11 22:08:35.618  8028  8028 D TextureViewImpl: Surface set on Preview.
+12-11 22:08:35.619  8028  8272 D SyncCaptureSessionBase: [androidx.camera.camera2.internal.SynchronizedCaptureSessionImpl@cd872a3] getSurface done with results: [Surface(name=android.graphics.SurfaceTexture@6b20d07 mNativeObject=135017382903808)/@0x431de34, Surface(name=null mNativeObject=135017382851488)/@0xe381d2]
+12-11 22:08:35.620  8028  8272 D CaptureSession: Opening capture session.
+12-11 22:08:35.634  8028  8272 D Camera2CaptureRequestBuilder: template type = 1
+12-11 22:08:35.642  8028  8272 D Camera2CaptureRequestBuilder: applyAeFpsRange: expectedFrameRateRange = [0, 0]
+12-11 22:08:35.643  8028  8272 D SyncCaptureSessionImpl: [androidx.camera.camera2.internal.SynchronizedCaptureSessionImpl@cd872a3] start openCaptureSession
+12-11 22:08:35.643  8028  8272 D DeferrableSurface: use count+1, useCount=2 androidx.camera.core.SurfaceRequest$2@6f26f03
+12-11 22:08:35.643  8028  8272 D DeferrableSurface: New surface in use[total_surfaces=3, used_surfaces=2](androidx.camera.core.impl.ImmediateSurface@4391876}
+12-11 22:08:35.643  8028  8272 D DeferrableSurface: use count+1, useCount=1 androidx.camera.core.impl.ImmediateSurface@4391876
+12-11 22:08:35.659  8028  8036 I eeTracker.debug: Background concurrent mark compact GC freed 7896KB AllocSpace bytes, 16(636KB) LOS objects, 49% free, 9477KB/18MB, paused 350us,6.583ms total 88.140ms
+12-11 22:08:35.672  8028  8272 D SyncCaptureSessionImpl: [androidx.camera.camera2.internal.SynchronizedCaptureSessionImpl@cd872a3] Session onConfigured()
+12-11 22:08:35.672  8028  8272 D CaptureSession: Attempting to send capture request onConfigured
+12-11 22:08:35.674  8028  8272 D CaptureSession: Issuing request for session.
+12-11 22:08:35.674  8028  8272 D Camera2CaptureRequestBuilder: createCaptureRequest
+12-11 22:08:35.675  8028  8272 D Camera2CaptureRequestBuilder: applyAeFpsRange: expectedFrameRateRange = [0, 0]
+12-11 22:08:35.675  8028  8272 D Camera2CaptureRequestBuilder: applyVideoStabilization: mode = null
+12-11 22:08:35.681  8028  8272 D CaptureSession: CameraCaptureSession.onConfigured() mState=OPENED
+12-11 22:08:35.685  8028  8272 D CaptureSession: CameraCaptureSession.onReady() OPENED
+12-11 22:08:36.343  8028  8028 D PreviewView: Preview transformation info updated. TransformationInfo{getCropRect=Rect(0, 0 - 352, 288), getRotationDegrees=270, getTargetRotation=0, hasCameraTransform=true, getSensorToBufferTransform=Matrix{[0.2, 0.0, -16.0][0.0, 0.2, -0.0][0.0, 0.0, 1.0]}, isMirroring=true}
+12-11 22:08:36.343  8028  8028 D PreviewTransform: Transformation info set: TransformationInfo{getCropRect=Rect(0, 0 - 352, 288), getRotationDegrees=270, getTargetRotation=0, hasCameraTransform=true, getSensorToBufferTransform=Matrix{[0.2, 0.0, -16.0][0.0, 0.2, -0.0][0.0, 0.0, 1.0]}, isMirroring=true} 352x288 true
+12-11 22:08:36.352  8028  8028 I Choreographer: Skipped 47 frames!  The application may be doing too much work on its main thread.
+12-11 22:08:36.486  8028  8305 I HWUI    : Davey! duration=844ms; Flags=1, FrameTimelineVsyncId=28769, IntendedVsync=236549671811, Vsync=236549671811, InputEventId=0, HandleInputStart=236559565873, AnimationStart=236559566644, PerformTraversalsStart=236592291065, DrawStart=236665041367, FrameDeadline=236566338477, FrameInterval=236559563639, FrameStartTime=16666666, SyncQueued=236675641447, SyncStart=236676470041, IssueDrawCommandsStart=236676847705, SwapBuffers=237237496935, FrameCompleted=237394853357, DequeueBufferDuration=2275, QueueBufferDuration=133519, GpuCompleted=237394853357, SwapBuffersCompleted=237309259545, DisplayPresentTime=27303562374807672, CommandSubmissionCompleted=237237496935, 
+12-11 22:08:36.573  8028  8028 D LocationUpdateManager$locationUpdateListener: Posting location value Location[gps -3.500000,37.299998 hAcc=5.0 et=+3m56s636ms alt=0.0 vAcc=0.5 mslAlt=18.455229244980163 mslAltAcc=0.5682429 vel=0.0 sAcc=0.5 bear=0.0 bAcc=30.0 {Bundle[{satellites=0, maxCn0=0, meanCn0=0}]}]
+12-11 22:08:36.576  8028  8041 I HWUI    : Davey! duration=911ms; Flags=0, FrameTimelineVsyncId=28776, IntendedVsync=236566338477, Vsync=237349671779, InputEventId=0, HandleInputStart=237352740596, AnimationStart=237352741568, PerformTraversalsStart=237355445077, DrawStart=237364644416, FrameDeadline=237416338443, FrameInterval=237350091318, FrameStartTime=16666666, SyncQueued=237364712383, SyncStart=237364735606, IssueDrawCommandsStart=237364866319, SwapBuffers=237399518165, FrameCompleted=237478232240, DequeueBufferDuration=2204, QueueBufferDuration=228255, GpuCompleted=237478177668, SwapBuffersCompleted=237478232240, DisplayPresentTime=6065896152118748270, CommandSubmissionCompleted=237399518165, 
+12-11 22:08:36.579  8028  8041 I HWUI    : Davey! duration=889ms; Flags=0, FrameTimelineVsyncId=28776, IntendedVsync=236566338477, Vsync=237349671779, InputEventId=0, HandleInputStart=237352740596, AnimationStart=237352741568, PerformTraversalsStart=237355445077, DrawStart=237365584729, FrameDeadline=236666338473, FrameInterval=237350091318, FrameStartTime=16666666, SyncQueued=237365727885, SyncStart=237478635171, IssueDrawCommandsStart=237478681798, SwapBuffers=237480245182, FrameCompleted=237568696343, DequeueBufferDuration=4278, QueueBufferDuration=60311554, GpuCompleted=237568005129, SwapBuffersCompleted=237568696343, DisplayPresentTime=240518168577, CommandSubmissionCompleted=237480245182, 
+12-11 22:08:36.582  8028  8028 E FrameTracker: force finish cuj, time out: J<IME_INSETS_SHOW_ANIMATION::0@1@org.greenstand.android.TreeTracker.debug>
+12-11 22:08:36.619  8028  8028 D StreamStateObserver: Update Preview stream state to STREAMING
+12-11 22:08:36.716  8028  8081 D EGL_emulation: app_time_stats: avg=434.38ms min=145.33ms max=940.93ms count=3
+12-11 22:08:36.749  8028  8028 D LocationUpdateManager$locationUpdateListener: Posting location value Location[gps -3.500000,37.299998 hAcc=5.0 et=+3m57s725ms alt=0.0 vAcc=0.5 mslAlt=18.455229244980163 mslAltAcc=0.5682429 vel=0.0 sAcc=0.5 bear=0.0 bAcc=30.0 {Bundle[{satellites=0, maxCn0=0, meanCn0=0}]}]
+12-11 22:08:36.988  8028  8028 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@ebf2959
+12-11 22:08:37.738  8028  8081 D EGL_emulation: app_time_stats: avg=31.62ms min=14.33ms max=51.56ms count=32
+12-11 22:08:37.928  8028  8028 E FrameTracker: force finish cuj, time out: J<IME_INSETS_HIDE_ANIMATION::1@1@org.greenstand.android.TreeTracker.debug>
+12-11 22:08:38.094  8028  8028 D ImageCapture: takePictureInternal
+12-11 22:08:38.096  8028  8028 D TakePictureManagerImpl: Issue the next TakePictureRequest.
+12-11 22:08:38.100  8028  8277 D Camera2CapturePipeline: createPipeline: captureMode = 1, flashMode = 2, flashType = 0, pipeline tasks = [androidx.camera.camera2.internal.Camera2CapturePipeline$AePreCaptureTask@453ec35]
+12-11 22:08:38.100  8028  8277 D Camera2CapturePipeline: isFlashRequired: flashMode = 2
+12-11 22:08:38.106  8028  8277 D Camera2CapturePipeline: isFlashRequired: flashMode = 2
+12-11 22:08:38.106  8028  8277 D Camera2CapturePipeline: applyStillCaptureTemplate: templateToModify = -1
+12-11 22:08:38.107  8028  8277 D Camera2CameraImpl: {Camera@556d3db[id=1]} Issue capture request
+12-11 22:08:38.107  8028  8277 D CaptureSession: Issuing capture request.
+12-11 22:08:38.107  8028  8277 D Camera2CaptureRequestBuilder: createCaptureRequest
+12-11 22:08:38.136  8028  8277 D Camera2CaptureRequestBuilder: applyAeFpsRange: expectedFrameRateRange = [0, 0]
+12-11 22:08:38.136  8028  8277 D Camera2CaptureRequestBuilder: applyVideoStabilization: mode = null
+12-11 22:08:38.373  8028  8028 D TakePictureManagerImpl: Issue the next TakePictureRequest.
+12-11 22:08:38.373  8028  8028 D TakePictureManagerImpl: No new request.
+12-11 22:08:38.444  8028  8028 D CameraXApp: Photo capture succeeded: /data/user/0/org.greenstand.android.TreeTracker.debug/app_treeImages/IMG_20261211_220838_583271921223316479.jpg
+12-11 22:08:38.520  8028  8028 W ScreenFlashWrapper: completePendingScreenFlashClear: none pending!
+12-11 22:08:38.520  8028  8028 W ScreenFlashWrapper: completePendingScreenFlashClear: none pending!
+12-11 22:08:38.520  8028  8028 D ImageCapture: clearPipeline
+12-11 22:08:38.520  8028  8277 D Camera2CameraImpl: {Camera@556d3db[id=1]} Use cases [androidx.camera.core.ImageCapture-542ff5a6-74e7-4f57-ba31-4affa2590984143866072, androidx.camera.core.Preview-54a3887b-6093-4caf-b345-581b4eaec7c017904689] now DETACHED for camera
+12-11 22:08:38.520  8028  8277 D UseCaseAttachState: All use case: [] for camera: 1
+12-11 22:08:38.521  8028  8277 D Camera2CameraImpl: {Camera@556d3db[id=1]} Resetting Capture Session
+12-11 22:08:38.521  8028  8277 D SyncCaptureSessionImpl: [androidx.camera.camera2.internal.SynchronizedCaptureSessionImpl@cd872a3] Session call close()
+12-11 22:08:38.521  8028  8277 D Camera2CameraImpl: {Camera@556d3db[id=1]} Releasing session in state OPENED
+12-11 22:08:38.521  8028  8277 D Camera2CameraControlImp: setActive: isActive = false
+12-11 22:08:38.521  8028  8277 D UseCaseAttachState: Active and attached use case: [] for camera: 1
+12-11 22:08:38.521  8028  8277 D UseCaseAttachState: Active and attached use case: [] for camera: 1
+12-11 22:08:38.522  8028  8028 D DeferrableSurface: surface closed,  useCount=1 closed=true androidx.camera.core.impl.ImmediateSurface@4391876
+12-11 22:08:38.522  8028  8028 D DeferrableSurface: surface closed,  useCount=2 closed=true androidx.camera.core.SurfaceRequest$2@6f26f03
+12-11 22:08:38.522  8028  8028 D DeferrableSurface: surface closed,  useCount=0 closed=true androidx.camera.core.processing.SurfaceEdge$SettableSurface@7430367
+12-11 22:08:38.522  8028  8028 D DeferrableSurface: Surface terminated[total_surfaces=2, used_surfaces=2](androidx.camera.core.processing.SurfaceEdge$SettableSurface@7430367}
+12-11 22:08:38.522  8028  8028 D DeferrableSurface: use count-1,  useCount=1 closed=true androidx.camera.core.SurfaceRequest$2@6f26f03
+12-11 22:08:38.525  8028  8277 D VideoUsageControl: resetDirectly: mVideoUsage reset!
+12-11 22:08:38.530  8028  8277 D Camera2CameraImpl: {Camera@556d3db[id=1]} Closing camera.
+12-11 22:08:38.530  8028  8277 D Camera2CameraImpl: {Camera@556d3db[id=1]} Transitioning camera internal state: OPENED --> CLOSING
+12-11 22:08:38.531  8028  8277 D CameraStateRegistry: Recalculating open cameras:
+12-11 22:08:38.531  8028  8277 D CameraStateRegistry: Camera                                       State                 
+12-11 22:08:38.531  8028  8277 D CameraStateRegistry: -------------------------------------------------------------------
+12-11 22:08:38.531  8028  8277 D CameraStateRegistry: Camera@3ef78de[id=0]                         UNKNOWN               
+12-11 22:08:38.531  8028  8277 D CameraStateRegistry: Camera@556d3db[id=1]                         CLOSING               
+12-11 22:08:38.531  8028  8277 D CameraStateRegistry: -------------------------------------------------------------------
+12-11 22:08:38.531  8028  8277 D CameraStateRegistry: Open count: 1 (Max allowed: 1)
+12-11 22:08:38.531  8028  8277 D CameraStateMachine: New public camera state CameraState{type=CLOSING, error=null} from CLOSING and null
+12-11 22:08:38.531  8028  8277 D CameraStateMachine: Publishing new public camera state CameraState{type=CLOSING, error=null}
+12-11 22:08:38.531  8028  8277 D Camera2CameraImpl: {Camera@556d3db[id=1]} Resetting Capture Session
+12-11 22:08:38.531  8028  8277 D Camera2CameraImpl: {Camera@556d3db[id=1]} Skipping Capture Session state check due to current camera state: CLOSING and previous session status: false
+12-11 22:08:38.532  8028  8277 D Camera2CameraImpl: {Camera@556d3db[id=1]} Releasing session in state CLOSING
+12-11 22:08:38.532  8028  8277 D SyncCaptureSessionImpl: [androidx.camera.camera2.internal.SynchronizedCaptureSessionImpl@cd872a3] Session call super.close()
+12-11 22:08:38.532  8028  8277 D UseCaseAttachState: Active and attached use case: [] for camera: 1
+12-11 22:08:38.532  8028  8028 W LifecycleCameraRepository: Attempt to unbind use cases from an invalid camera.
+12-11 22:08:38.533  8028  8277 D CaptureSession: onSessionFinished()
+12-11 22:08:38.534  8028  8277 D Camera2CameraImpl: {Camera@556d3db[id=1]} closing camera
+12-11 22:08:38.539  8028  8028 D StreamStateObserver: Update Preview stream state to IDLE
+12-11 22:08:38.646  8028  8028 D LocationUpdateManager$locationUpdateListener: Posting location value Location[gps -3.500000,37.299998 hAcc=5.0 et=+3m59s640ms alt=0.0 vAcc=0.5 mslAlt=18.455229244980163 mslAltAcc=0.5682429 vel=0.0 sAcc=0.5 bear=0.0 bAcc=30.0 {Bundle[{satellites=0, maxCn0=0, meanCn0=0}]}]
+12-11 22:08:38.709  8028  8277 D Camera2PresenceSrc: System onCameraAvailable: 1
+12-11 22:08:38.710  8028  8277 D Camera2PresenceSrc: [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
+12-11 22:08:38.710  8028  8277 D DeferrableSurface: use count-1,  useCount=0 closed=true androidx.camera.core.SurfaceRequest$2@6f26f03
+12-11 22:08:38.710  8028  8277 D DeferrableSurface: Surface no longer in use[total_surfaces=2, used_surfaces=1](androidx.camera.core.SurfaceRequest$2@6f26f03}
+12-11 22:08:38.710  8028  8277 D DeferrableSurface: Surface terminated[total_surfaces=1, used_surfaces=1](androidx.camera.core.SurfaceRequest$2@6f26f03}
+12-11 22:08:38.711  8028  8277 D DeferrableSurface: use count-1,  useCount=0 closed=true androidx.camera.core.impl.ImmediateSurface@4391876
+12-11 22:08:38.711  8028  8028 D TextureViewImpl: Safe to release surface.
+12-11 22:08:38.711  8028  8028 D TextureViewImpl: SurfaceTexture about to manually be destroyed
+12-11 22:08:38.711  8028  8277 D DeferrableSurface: Surface no longer in use[total_surfaces=1, used_surfaces=0](androidx.camera.core.impl.ImmediateSurface@4391876}
+12-11 22:08:38.711  8028  8277 D DeferrableSurface: Surface terminated[total_surfaces=0, used_surfaces=0](androidx.camera.core.impl.ImmediateSurface@4391876}
+12-11 22:08:38.712  8028  8277 D Camera2CameraImpl: {Camera@556d3db[id=1]} CameraDevice.onClosed()
+12-11 22:08:38.712  8028  8277 D Camera2CameraImpl: {Camera@556d3db[id=1]} Transitioning camera internal state: CLOSING --> INITIALIZED
+12-11 22:08:38.712  8028  8277 D CameraStateRegistry: Recalculating open cameras:
+12-11 22:08:38.712  8028  8277 D CameraStateRegistry: Camera                                       State                 
+12-11 22:08:38.712  8028  8277 D CameraStateRegistry: -------------------------------------------------------------------
+12-11 22:08:38.712  8028  8277 D CameraStateRegistry: Camera@3ef78de[id=0]                         UNKNOWN               
+12-11 22:08:38.712  8028  8277 D CameraStateRegistry: Camera@556d3db[id=1]                         CLOSED                
+12-11 22:08:38.712  8028  8277 D CameraStateRegistry: -------------------------------------------------------------------
+12-11 22:08:38.712  8028  8277 D CameraStateRegistry: Open count: 0 (Max allowed: 1)
+12-11 22:08:38.712  8028  8277 D CameraStateMachine: New public camera state CameraState{type=CLOSED, error=null} from CLOSED and null
+12-11 22:08:38.712  8028  8277 D CameraStateMachine: Publishing new public camera state CameraState{type=CLOSED, error=null}
+12-11 22:08:38.713  8028  8277 D SyncCaptureSessionImpl: [androidx.camera.camera2.internal.SynchronizedCaptureSessionImpl@cd872a3] onClosed()
+12-11 22:08:39.197  8028  8073 D SessionLifecycleClient: Sending lifecycle 2 to service
+12-11 22:08:39.199  8028  8085 D SessionLifecycleService: Activity backgrounding at 240195
+12-11 22:08:39.207  8028  8069 D SessionLifecycleClient: Sending lifecycle 1 to service
+12-11 22:08:39.207  8028  8085 D SessionLifecycleService: Activity foregrounding at 240204.
+12-11 22:08:39.315  8028  8028 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@cd867c2
+12-11 22:08:39.367  8028  8028 D LocationUpdateManager: Request to stop location updates submitted
+12-11 22:08:39.368  8028  8028 D LocationUpdateManager: Request to stop location update honored
+12-11 22:08:39.458  8028  8028 D VRI[ImageCaptureActivity]: visibilityChanged oldVisibility=true newVisibility=false
+12-11 22:08:39.561  8028  8028 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@6ce0185
+12-11 22:08:39.565  8028  8028 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda0@31167f7
+12-11 22:08:39.592  8028  8028 D InsetsController: hide(ime(), fromIme=false)
+12-11 22:08:39.592  8028  8028 I ImeTracker: org.greenstand.android.TreeTracker.debug:eb1c624f: onRequestHide at ORIGIN_CLIENT reason HIDE_SOFT_INPUT_BY_INSETS_API fromUser false
+12-11 22:08:39.593  8028  8028 I ImeTracker: org.greenstand.android.TreeTracker.debug:eb1c624f: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-11 22:08:40.208  8028  8028 E FrameTracker: force finish cuj, time out: J<IME_INSETS_SHOW_ANIMATION::0@1@org.greenstand.android.TreeTracker.debug>
+12-11 22:08:40.343  8028  8081 D EGL_emulation: app_time_stats: avg=186.90ms min=13.67ms max=730.49ms count=6
+12-11 22:08:41.466  8028  8081 D EGL_emulation: app_time_stats: avg=275.57ms min=3.85ms max=624.13ms count=4
+12-11 22:08:42.535  8028  8081 D EGL_emulation: app_time_stats: avg=351.63ms min=3.77ms max=1045.79ms count=3
+12-11 22:08:42.648  8028  8038 W System  : A resource failed to call close. 
+12-11 22:08:42.649  8028  8038 W System  : A resource failed to call close. 
+12-11 22:08:43.582  8028  8028 W StepCounter: StepCounter: No TYPE_STEP_COUNTER sensor available on this device
+12-11 22:08:43.583  8028  8028 D DeviceOrientation: DeviceOrientation - registering rotation vector sensor
+12-11 22:08:43.614  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,0.0,0.0,0.0,0.0,0.08280772,-0.9965656,0.0,0.0,0.9965656,0.08280772,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.659  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-7.4969203E-6,2.500279E-6,0.0,3.1124493E-6,0.0828014,-0.9965662,0.0,7.2641487E-6,0.9965662,0.0828014,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.659  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-1.6233884E-5,1.1250524E-5,0.0,1.2555945E-5,0.0827927,-0.9965669,0.0,1.5246687E-5,0.9965669,0.0827927,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.659  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-1.7462835E-5,1.6245638E-5,0.0,1.7635519E-5,0.08278394,-0.99656755,0.0,1.6058013E-5,0.99656755,0.08278394,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.660  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-2.617059E-5,2.1235348E-5,0.0,2.3328965E-5,0.08278394,-0.99656755,0.0,2.4322813E-5,0.99656755,0.08278394,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.661  8028  8081 D EGL_emulation: app_time_stats: avg=373.98ms min=7.46ms max=1102.65ms count=3
+12-11 22:08:43.671  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-3.4850025E-5,2.7466567E-5,0.0,3.0257272E-5,0.082782686,-0.9965676,0.0,3.245665E-5,0.9965676,0.082782686,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.689  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-3.601194E-5,2.9934108E-5,0.0,3.28122E-5,0.08277279,-0.99656856,0.0,3.3410626E-5,0.99656856,0.08277279,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.690  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-3.840248E-5,3.1141404E-5,0.0,3.4213186E-5,0.08277172,-0.99656856,0.0,3.5693076E-5,0.99656856,0.08277172,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.692  8028  8028 D ResolvedFeatureGroup: resolveFeatureGroup: sessionConfig = androidx.camera.core.LegacySessionConfig@88eab2e, lensFacing = 1
+12-11 22:08:43.692  8028  8028 D CameraUseCaseAdapter: addUseCases: appUseCasesToAdd = [ImageCapture:androidx.camera.core.ImageCapture-87a3c1c2-0f9d-4e78-abd2-030211b9b046, Preview:androidx.camera.core.Preview-2be0fe50-2077-48ce-87ec-429275c2491a], featureGroup = null
+12-11 22:08:43.697  8028  8028 D UseCase : applyFeaturesToConfig: mFeatureGroup = null, this = ImageCapture:androidx.camera.core.ImageCapture-87a3c1c2-0f9d-4e78-abd2-030211b9b046
+12-11 22:08:43.698  8028  8028 D UseCase : applyFeaturesToConfig: mFeatureGroup = null, this = Preview:androidx.camera.core.Preview-2be0fe50-2077-48ce-87ec-429275c2491a
+12-11 22:08:43.699  8028  8028 D DynamicRangeResolver: Resolved dynamic range for use case androidx.camera.core.Preview-2be0fe50-2077-48ce-87ec-429275c2491a to no compatible HDR dynamic ranges.
+12-11 22:08:43.699  8028  8028 D DynamicRangeResolver: DynamicRange@9b8339e{encoding=UNSPECIFIED, bitDepth=0}
+12-11 22:08:43.699  8028  8028 D DynamicRangeResolver: ->
+12-11 22:08:43.699  8028  8028 D DynamicRangeResolver: DynamicRange@ab40dd9{encoding=SDR, bitDepth=8}
+12-11 22:08:43.700  8028  8028 D SupportedSurfaceCombination: resolvedDynamicRanges = {androidx.camera.core.impl.ImageCaptureConfig@7b16cf=DynamicRange@ab40dd9{encoding=SDR, bitDepth=8}, androidx.camera.core.impl.PreviewConfig@875f85c=DynamicRange@ab40dd9{encoding=SDR, bitDepth=8}}
+12-11 22:08:43.700  8028  8028 D SupportedSurfaceCombination: getSuggestedStreamSpecifications: isPreviewStabilizationOn = false, mIsPreviewStabilizationSupported = true, isFeatureComboInvocation = false
+12-11 22:08:43.700  8028  8028 D SupportedSurfaceCombination: resolveSpecsByCheckingMethod: checkingMethod = WITHOUT_FEATURE_COMBO
+12-11 22:08:43.700  8028  8028 D SupportedSurfaceCombination: resolveSpecsBySettings: featureSettings = FeatureSettings{getCameraMode=0, hasVideoCapture=false, getRequiredMaxBitDepth=8, isPreviewStabilizationOn=false, isUltraHdrOn=false, isHighSpeedOn=false, isFeatureComboInvocation=false, requiresFeatureComboQuery=false, getTargetFpsRange=[0, 0], isStrictFpsRequired=false}
+12-11 22:08:43.701  8028  8028 D CameraQuirks: camera2 CameraQuirks = 
+12-11 22:08:43.702  8028  8028 D CameraQuirks: camera2 CameraQuirks = 
+12-11 22:08:43.703  8028  8028 D SupportedSurfaceCombination: orderedSurfaceConfigListForStreamUseCase = [SurfaceConfig(configType=JPEG, configSize=MAXIMUM, streamUseCase=STILL_CAPTURE), SurfaceConfig(configType=PRIV, configSize=PREVIEW, streamUseCase=PREVIEW)]
+12-11 22:08:43.703  8028  8028 D SupportedSurfaceCombination: resolveSpecsBySettings: bestSizesAndFps = BestSizesAndMaxFpsForConfigs{bestSizes=[1280x720, 320x240], bestSizesForStreamUseCase=[1280x720, 320x240], maxFpsForBestSizes=30, maxFpsForStreamUseCase=30, maxFpsForAllSizes=2147483647}
+12-11 22:08:43.703  8028  8028 D UseCase : applyFeaturesToConfig: mFeatureGroup = null, this = ImageCapture:androidx.camera.core.ImageCapture-87a3c1c2-0f9d-4e78-abd2-030211b9b046
+12-11 22:08:43.704  8028  8028 D ImageCapture: onSuggestedStreamSpecUpdated: primaryStreamSpec = StreamSpec{resolution=1280x720, originalConfiguredResolution=1280x720, dynamicRange=DynamicRange@ab40dd9{encoding=SDR, bitDepth=8}, sessionType=0, expectedFrameRateRange=[0, 0], implementationOptions=androidx.camera.camera2.impl.Camera2ImplConfig@5de4c3a, zslDisabled=false}, secondaryStreamSpec null
+12-11 22:08:43.704  8028  8028 D ImageCapture: createPipeline(cameraId: 0, streamSpec: StreamSpec{resolution=1280x720, originalConfiguredResolution=1280x720, dynamicRange=DynamicRange@ab40dd9{encoding=SDR, bitDepth=8}, sessionType=0, expectedFrameRateRange=[0, 0], implementationOptions=androidx.camera.camera2.impl.Camera2ImplConfig@5de4c3a, zslDisabled=false})
+12-11 22:08:43.705  8028  8028 D DeferrableSurface: Surface created[total_surfaces=1, used_surfaces=0](androidx.camera.core.impl.ImmediateSurface@9bc50eb}
+12-11 22:08:43.707  8028  8028 D UseCase : applyFeaturesToConfig: mFeatureGroup = null, this = Preview:androidx.camera.core.Preview-2be0fe50-2077-48ce-87ec-429275c2491a
+12-11 22:08:43.708  8028  8028 D Preview : onSuggestedStreamSpecUpdated: primaryStreamSpec = StreamSpec{resolution=320x240, originalConfiguredResolution=320x240, dynamicRange=DynamicRange@ab40dd9{encoding=SDR, bitDepth=8}, sessionType=0, expectedFrameRateRange=[0, 0], implementationOptions=androidx.camera.camera2.impl.Camera2ImplConfig@57ca4e1, zslDisabled=false}, secondaryStreamSpec null
+12-11 22:08:43.708  8028  8028 D DeferrableSurface: Surface created[total_surfaces=2, used_surfaces=0](androidx.camera.core.processing.SurfaceEdge$SettableSurface@754f206}
+12-11 22:08:43.708  8028  8028 D DeferrableSurface: Surface created[total_surfaces=3, used_surfaces=0](androidx.camera.core.SurfaceRequest$2@73e2892}
+12-11 22:08:43.709  8028  8028 D DeferrableSurface: New surface in use[total_surfaces=3, used_surfaces=1](androidx.camera.core.SurfaceRequest$2@73e2892}
+12-11 22:08:43.709  8028  8028 D DeferrableSurface: use count+1, useCount=1 androidx.camera.core.SurfaceRequest$2@73e2892
+12-11 22:08:43.710  8028  8277 D Camera2CameraImpl: {Camera@3ef78de[id=0]} Use case androidx.camera.core.ImageCapture-87a3c1c2-0f9d-4e78-abd2-030211b9b046208852164 ACTIVE
+12-11 22:08:43.710  8028  8277 D UseCaseAttachState: Active and attached use case: [] for camera: 0
+12-11 22:08:43.711  8028  8277 D Camera2CameraImpl: {Camera@3ef78de[id=0]} Use case androidx.camera.core.ImageCapture-87a3c1c2-0f9d-4e78-abd2-030211b9b046208852164 ACTIVE
+12-11 22:08:43.711  8028  8277 D UseCaseAttachState: Active and attached use case: [] for camera: 0
+12-11 22:08:43.711  8028  8028 D ImageCapture: onCameraControlReady
+12-11 22:08:43.711  8028  8028 D Camera2CameraControlImp: setFlashMode: mFlashMode = 2
+12-11 22:08:43.711  8028  8028 D DeferrableSurface: surface closed,  useCount=1 closed=true androidx.camera.core.SurfaceRequest$2@73e2892
+12-11 22:08:43.712  8028  8028 D DeferrableSurface: surface closed,  useCount=0 closed=true androidx.camera.core.processing.SurfaceEdge$SettableSurface@754f206
+12-11 22:08:43.712  8028  8028 D DeferrableSurface: Surface terminated[total_surfaces=2, used_surfaces=1](androidx.camera.core.processing.SurfaceEdge$SettableSurface@754f206}
+12-11 22:08:43.712  8028  8028 D DeferrableSurface: use count-1,  useCount=0 closed=true androidx.camera.core.SurfaceRequest$2@73e2892
+12-11 22:08:43.712  8028  8028 D DeferrableSurface: Surface no longer in use[total_surfaces=2, used_surfaces=0](androidx.camera.core.SurfaceRequest$2@73e2892}
+12-11 22:08:43.712  8028  8028 D DeferrableSurface: Surface terminated[total_surfaces=1, used_surfaces=0](androidx.camera.core.SurfaceRequest$2@73e2892}
+12-11 22:08:43.713  8028  8028 D DeferrableSurface: Surface created[total_surfaces=2, used_surfaces=0](androidx.camera.core.processing.SurfaceEdge$SettableSurface@e774adb}
+12-11 22:08:43.714  8028  8028 D DeferrableSurface: Surface created[total_surfaces=3, used_surfaces=0](androidx.camera.core.SurfaceRequest$2@595b9b7}
+12-11 22:08:43.715  8028  8028 D DeferrableSurface: New surface in use[total_surfaces=3, used_surfaces=1](androidx.camera.core.SurfaceRequest$2@595b9b7}
+12-11 22:08:43.715  8028  8028 D DeferrableSurface: use count+1, useCount=1 androidx.camera.core.SurfaceRequest$2@595b9b7
+12-11 22:08:43.716  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-4.6999936E-5,3.7341324E-5,0.0,4.1103027E-5,0.082761824,-0.9965695,0.0,4.3748256E-5,0.9965695,0.082761824,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.716  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-4.931912E-5,3.851987E-5,0.0,4.246914E-5,0.08275473,-0.99656993,0.0,4.596225E-5,0.99656993,0.08275473,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.716  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-5.0367635E-5,4.843572E-5,0.0,5.243769E-5,0.0827536,-0.99657,0.0,4.6186648E-5,0.99657,0.0827536,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.722  8028  8277 D Camera2CameraImpl: {Camera@3ef78de[id=0]} Use case androidx.camera.core.Preview-2be0fe50-2077-48ce-87ec-429275c2491a223379373 INACTIVE
+12-11 22:08:43.722  8028  8277 D UseCaseAttachState: Active and attached use case: [] for camera: 0
+12-11 22:08:43.722  8028  8277 D UseCaseAttachState: Active and attached use case: [] for camera: 0
+12-11 22:08:43.723  8028  8277 D Camera2CameraImpl: {Camera@3ef78de[id=0]} Use cases [androidx.camera.core.ImageCapture-87a3c1c2-0f9d-4e78-abd2-030211b9b046208852164, androidx.camera.core.Preview-2be0fe50-2077-48ce-87ec-429275c2491a223379373] now ATTACHED
+12-11 22:08:43.724  8028  8277 D Camera2CameraControlImp: setActive: isActive = true
+12-11 22:08:43.725  8028  8277 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-87a3c1c2-0f9d-4e78-abd2-030211b9b046208852164, androidx.camera.core.Preview-2be0fe50-2077-48ce-87ec-429275c2491a223379373] for camera: 0
+12-11 22:08:43.725  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-5.3881362E-5,5.6445308E-5,0.0,6.0710343E-5,0.08274877,-0.9965705,0.0,4.9025788E-5,0.9965705,0.08274877,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.729  8028  8277 D MeteringRepeating: MeteringSession SurfaceTexture size: 320x240
+12-11 22:08:43.729  8028  8277 D DeferrableSurface: Surface created[total_surfaces=4, used_surfaces=1](androidx.camera.core.impl.ImmediateSurface@7f5eb66}
+12-11 22:08:43.733  8028  8277 D DynamicRangeResolver: Resolved dynamic range for use case androidx.camera.camera2.internal.MeteringRepeatingSession-bc6329c9-f06b-4ef0-aac2-d2939e0d2744 to no compatible HDR dynamic ranges.
+12-11 22:08:43.733  8028  8277 D DynamicRangeResolver: DynamicRange@9b8339e{encoding=UNSPECIFIED, bitDepth=0}
+12-11 22:08:43.733  8028  8277 D DynamicRangeResolver: ->
+12-11 22:08:43.733  8028  8277 D DynamicRangeResolver: DynamicRange@ab40dd9{encoding=SDR, bitDepth=8}
+12-11 22:08:43.733  8028  8277 D SupportedSurfaceCombination: resolvedDynamicRanges = {androidx.camera.camera2.internal.MeteringRepeatingSession$MeteringRepeatingConfig@1907efd=DynamicRange@ab40dd9{encoding=SDR, bitDepth=8}}
+12-11 22:08:43.733  8028  8277 D SupportedSurfaceCombination: getSuggestedStreamSpecifications: isPreviewStabilizationOn = false, mIsPreviewStabilizationSupported = true, isFeatureComboInvocation = false
+12-11 22:08:43.734  8028  8277 D SupportedSurfaceCombination: resolveSpecsByCheckingMethod: checkingMethod = WITHOUT_FEATURE_COMBO
+12-11 22:08:43.734  8028  8277 D SupportedSurfaceCombination: resolveSpecsBySettings: featureSettings = FeatureSettings{getCameraMode=0, hasVideoCapture=false, getRequiredMaxBitDepth=8, isPreviewStabilizationOn=false, isUltraHdrOn=false, isHighSpeedOn=false, isFeatureComboInvocation=false, requiresFeatureComboQuery=false, getTargetFpsRange=[0, 0], isStrictFpsRequired=false}
+12-11 22:08:43.735  8028  8277 D CameraQuirks: camera2 CameraQuirks = 
+12-11 22:08:43.735  8028  8277 D SupportedSurfaceCombination: orderedSurfaceConfigListForStreamUseCase = [SurfaceConfig(configType=JPEG, configSize=MAXIMUM, streamUseCase=STILL_CAPTURE), SurfaceConfig(configType=PRIV, configSize=PREVIEW, streamUseCase=PREVIEW)]
+12-11 22:08:43.736  8028  8277 D SupportedSurfaceCombination: resolveSpecsBySettings: bestSizesAndFps = BestSizesAndMaxFpsForConfigs{bestSizes=[320x240], bestSizesForStreamUseCase=[320x240], maxFpsForBestSizes=30, maxFpsForStreamUseCase=30, maxFpsForAllSizes=2147483647}
+12-11 22:08:43.736  8028  8277 D Camera2CameraImpl: {Camera@3ef78de[id=0]} Surface combination with metering repeating supported!
+12-11 22:08:43.736  8028  8277 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-87a3c1c2-0f9d-4e78-abd2-030211b9b046208852164, MeteringRepeating98916338] for camera: 0
+12-11 22:08:43.737  8028  8277 D Camera2CameraImpl: {Camera@3ef78de[id=0]} Resetting Capture Session
+12-11 22:08:43.737  8028  8277 D Camera2CameraImpl: {Camera@3ef78de[id=0]} Skipping Capture Session state check due to current camera state: INITIALIZED and previous session status: false
+12-11 22:08:43.737  8028  8277 D Camera2CameraImpl: {Camera@3ef78de[id=0]} Releasing session in state INITIALIZED
+12-11 22:08:43.737  8028  8277 D Camera2CameraImpl: {Camera@3ef78de[id=0]} Attempting to force open the camera.
+12-11 22:08:43.738  8028  8277 D CameraStateRegistry: tryOpenCamera(Camera@3ef78de[id=0]) [Available Cameras: 1, Already Open: false (Previous state: null)] --> SUCCESS
+12-11 22:08:43.738  8028  8277 D CameraStateRegistry: Recalculating open cameras:
+12-11 22:08:43.738  8028  8277 D CameraStateRegistry: Camera                                       State                 
+12-11 22:08:43.738  8028  8277 D CameraStateRegistry: -------------------------------------------------------------------
+12-11 22:08:43.738  8028  8277 D CameraStateRegistry: Camera@3ef78de[id=0]                         OPENING               
+12-11 22:08:43.738  8028  8277 D CameraStateRegistry: Camera@556d3db[id=1]                         CLOSED                
+12-11 22:08:43.738  8028  8277 D CameraStateRegistry: -------------------------------------------------------------------
+12-11 22:08:43.738  8028  8277 D CameraStateRegistry: Open count: 1 (Max allowed: 1)
+12-11 22:08:43.739  8028  8277 D Camera2CameraImpl: {Camera@3ef78de[id=0]} Opening camera.
+12-11 22:08:43.739  8028  8277 D Camera2CameraImpl: {Camera@3ef78de[id=0]} Transitioning camera internal state: INITIALIZED --> OPENING
+12-11 22:08:43.739  8028  8277 D CameraStateMachine: New public camera state CameraState{type=OPENING, error=null} from OPENING and null
+12-11 22:08:43.739  8028  8277 D CameraStateMachine: Publishing new public camera state CameraState{type=OPENING, error=null}
+12-11 22:08:43.740  8028  8277 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-87a3c1c2-0f9d-4e78-abd2-030211b9b046208852164, androidx.camera.core.Preview-2be0fe50-2077-48ce-87ec-429275c2491a223379373, MeteringRepeating98916338] for camera: 0
+12-11 22:08:43.749  8028  8272 D Camera2PresenceSrc: System onCameraUnavailable: 0
+12-11 22:08:43.749  8028  8272 D Camera2PresenceSrc: [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
+12-11 22:08:43.770  8028  8277 D Camera2CameraImpl: {Camera@3ef78de[id=0]} Use case androidx.camera.core.ImageCapture-87a3c1c2-0f9d-4e78-abd2-030211b9b046208852164 ACTIVE
+12-11 22:08:43.770  8028  8277 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-87a3c1c2-0f9d-4e78-abd2-030211b9b046208852164, MeteringRepeating98916338] for camera: 0
+12-11 22:08:43.771  8028  8277 D Camera2CameraImpl: {Camera@3ef78de[id=0]} Use case androidx.camera.core.Preview-2be0fe50-2077-48ce-87ec-429275c2491a223379373 INACTIVE
+12-11 22:08:43.771  8028  8277 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-87a3c1c2-0f9d-4e78-abd2-030211b9b046208852164, MeteringRepeating98916338] for camera: 0
+12-11 22:08:43.771  8028  8277 D Camera2CameraImpl: {Camera@3ef78de[id=0]} Use case androidx.camera.core.Preview-2be0fe50-2077-48ce-87ec-429275c2491a223379373 RESET
+12-11 22:08:43.772  8028  8277 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-87a3c1c2-0f9d-4e78-abd2-030211b9b046208852164, androidx.camera.core.Preview-2be0fe50-2077-48ce-87ec-429275c2491a223379373, MeteringRepeating98916338] for camera: 0
+12-11 22:08:43.772  8028  8277 D MeteringRepeating: MeteringRepeating clear!
+12-11 22:08:43.772  8028  8277 D DeferrableSurface: surface closed,  useCount=0 closed=true androidx.camera.core.impl.ImmediateSurface@7f5eb66
+12-11 22:08:43.772  8028  8277 D DeferrableSurface: Surface terminated[total_surfaces=3, used_surfaces=1](androidx.camera.core.impl.ImmediateSurface@7f5eb66}
+12-11 22:08:43.772  8028  8277 D Camera2CameraImpl: {Camera@3ef78de[id=0]} Resetting Capture Session
+12-11 22:08:43.772  8028  8277 D Camera2CameraImpl: {Camera@3ef78de[id=0]} Skipping Capture Session state check due to current camera state: OPENING and previous session status: false
+12-11 22:08:43.772  8028  8277 D Camera2CameraImpl: {Camera@3ef78de[id=0]} Releasing session in state OPENING
+12-11 22:08:43.772  8028  8277 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-87a3c1c2-0f9d-4e78-abd2-030211b9b046208852164] for camera: 0
+12-11 22:08:43.773  8028  8277 D Camera2CameraImpl: {Camera@3ef78de[id=0]} Use case androidx.camera.core.Preview-2be0fe50-2077-48ce-87ec-429275c2491a223379373 ACTIVE
+12-11 22:08:43.773  8028  8277 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-87a3c1c2-0f9d-4e78-abd2-030211b9b046208852164, androidx.camera.core.Preview-2be0fe50-2077-48ce-87ec-429275c2491a223379373] for camera: 0
+12-11 22:08:43.775  8028  8277 D Camera2CameraImpl: {Camera@3ef78de[id=0]} CameraDevice.onOpened()
+12-11 22:08:43.775  8028  8277 D Camera2CameraImpl: {Camera@3ef78de[id=0]} Transitioning camera internal state: OPENING --> OPENED
+12-11 22:08:43.776  8028  8277 D CameraStateRegistry: Recalculating open cameras:
+12-11 22:08:43.776  8028  8277 D CameraStateRegistry: Camera                                       State                 
+12-11 22:08:43.776  8028  8277 D CameraStateRegistry: -------------------------------------------------------------------
+12-11 22:08:43.776  8028  8277 D CameraStateRegistry: Camera@3ef78de[id=0]                         OPEN                  
+12-11 22:08:43.776  8028  8277 D CameraStateRegistry: Camera@556d3db[id=1]                         CLOSED                
+12-11 22:08:43.776  8028  8277 D CameraStateRegistry: -------------------------------------------------------------------
+12-11 22:08:43.776  8028  8277 D CameraStateRegistry: Open count: 1 (Max allowed: 1)
+12-11 22:08:43.776  8028  8277 D CameraStateMachine: New public camera state CameraState{type=OPEN, error=null} from OPEN and null
+12-11 22:08:43.776  8028  8277 D CameraStateMachine: Publishing new public camera state CameraState{type=OPEN, error=null}
+12-11 22:08:43.776  8028  8277 D UseCaseAttachState: All use case: [androidx.camera.core.ImageCapture-87a3c1c2-0f9d-4e78-abd2-030211b9b046208852164, androidx.camera.core.Preview-2be0fe50-2077-48ce-87ec-429275c2491a223379373] for camera: 0
+12-11 22:08:43.776  8028  8277 D StreamUseCaseUtil: populateSurfaceToStreamUseCaseMapping() - streamUseCaseMap = {androidx.camera.core.SurfaceRequest$2@595b9b7=1, androidx.camera.core.impl.ImmediateSurface@9bc50eb=2}
+12-11 22:08:43.777  8028  8277 D UseCaseAttachState: Active and attached use case: [androidx.camera.core.ImageCapture-87a3c1c2-0f9d-4e78-abd2-030211b9b046208852164, androidx.camera.core.Preview-2be0fe50-2077-48ce-87ec-429275c2491a223379373] for camera: 0
+12-11 22:08:43.977  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-6.108853E-5,6.129935E-5,0.0,6.6143795E-5,0.08274292,-0.99657094,0.0,5.5806962E-5,0.99657094,0.08274293,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.978  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-6.699342E-5,7.112519E-5,0.0,7.642417E-5,0.08273714,-0.99657136,0.0,6.0879043E-5,0.99657136,0.08273715,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.978  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-6.910831E-5,7.090477E-5,0.0,7.637942E-5,0.08273619,-0.9965715,0.0,6.300498E-5,0.9965715,0.082736194,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.978  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-7.739928E-5,7.817136E-5,0.0,8.430658E-5,0.08272921,-0.99657214,0.0,7.0666894E-5,0.99657214,0.08272922,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.979  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-8.43645E-5,8.039499E-5,0.0,8.709817E-5,0.08272099,-0.9965728,0.0,7.7425015E-5,0.9965728,0.082720995,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.979  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-9.125096E-5,8.196615E-5,0.0,8.9233086E-5,0.08271485,-0.99657327,0.0,8.415844E-5,0.99657327,0.082714856,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.980  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-9.92965E-5,8.5387226E-5,0.0,9.330731E-5,0.08270805,-0.9965739,0.0,9.189407E-5,0.9965739,0.08270806,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.980  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-1.0600589E-4,9.002337E-5,0.0,9.848159E-5,0.08269905,-0.99657464,0.0,9.8197925E-5,0.99657464,0.08269906,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.980  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-1.1262634E-4,9.58685E-5,0.0,1.0485333E-4,0.08269065,-0.9965753,0.0,1.0431319E-4,0.9965753,0.082690656,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.980  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-1.1915598E-4,1.04164996E-4,0.0,1.1366064E-4,0.082684144,-0.99657583,0.0,1.10135166E-4,0.99657583,0.08268416,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.980  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-1.2249137E-4,1.09896566E-4,0.0,1.1964805E-4,0.0826814,-0.99657613,0.0,1.12985545E-4,0.99657613,0.08268142,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.980  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-1.2451629E-4,1.1244992E-4,0.0,1.2235978E-4,0.08267884,-0.99657625,0.0,1.1479275E-4,0.99657625,0.082678854,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.981  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-1.2586404E-4,1.1683994E-4,0.0,1.2684563E-4,0.08267383,-0.99657667,0.0,1.1577356E-4,0.99657667,0.08267385,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.981  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-1.3025501E-4,1.21808785E-4,0.0,1.3215997E-4,0.08266948,-0.99657714,0.0,1.1973927E-4,0.99657714,0.0826695,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.981  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-1.3641857E-4,1.2672509E-4,0.0,1.3756838E-4,0.08266477,-0.9965775,0.0,1.2547596E-4,0.9965775,0.08266479,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.981  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-1.4247761E-4,1.3158513E-4,0.0,1.4291205E-4,0.082660116,-0.99657786,0.0,1.3111318E-4,0.99657786,0.08266014,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.981  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-1.5028607E-4,1.3701408E-4,0.0,1.4896723E-4,0.08265559,-0.9965782,0.0,1.3844683E-4,0.9965782,0.08265561,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.981  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-1.5487701E-4,1.4487674E-4,0.0,1.5718157E-4,0.08264909,-0.9965788,0.0,1.4237317E-4,0.9965788,0.08264911,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.981  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-1.5566577E-4,1.520308E-4,0.0,1.6437567E-4,0.08264462,-0.9965792,0.0,1.4256871E-4,0.9965792,0.08264464,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.982  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-1.582551E-4,1.5661011E-4,0.0,1.6915266E-4,0.08264009,-0.9965796,0.0,1.4477149E-4,0.9965796,0.08264011,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.982  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-1.6138636E-4,1.5862819E-4,0.0,1.7142159E-4,0.082633294,-0.9965801,0.0,1.4772644E-4,0.9965801,0.08263332,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.982  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-1.625838E-4,1.5997262E-4,0.0,1.7285976E-4,0.08262912,-0.9965805,0.0,1.4880941E-4,0.9965805,0.082629144,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.982  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-1.6372351E-4,1.6065032E-4,0.0,1.7362915E-4,0.08262798,-0.9965806,0.0,1.4988941E-4,0.9965806,0.08262801,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.982  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-1.6666128E-4,1.6441806E-4,0.0,1.7762667E-4,0.082627624,-0.99658054,0.0,1.5250589E-4,0.99658054,0.082627654,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.982  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [1.0,-1.7014012E-4,1.7062624E-4,0.0,1.8410094E-4,0.08262667,-0.99658066,0.0,1.5546003E-4,0.99658066,0.0826267,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.982  8028  8028 D PreviewView: Surface requested by Preview.
+12-11 22:08:43.985  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-1.7106539E-4,1.7612743E-4,0.0,1.8965913E-4,0.08262262,-0.996581,0.0,1.5592836E-4,0.996581,0.08262265,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.991  8028  8028 D TextureViewImpl: SurfaceTexture available. Size: 320x240
+12-11 22:08:43.991  8028  8028 D TextureViewImpl: Surface set on Preview.
+12-11 22:08:43.994  8028  8272 D SyncCaptureSessionBase: [androidx.camera.camera2.internal.SynchronizedCaptureSessionImpl@9bd1125] getSurface done with results: [Surface(name=android.graphics.SurfaceTexture@6835e33 mNativeObject=135017382834048)/@0xb14d5f0, Surface(name=null mNativeObject=135017382956128)/@0xc89611c]
+12-11 22:08:43.994  8028  8272 D CaptureSession: Opening capture session.
+12-11 22:08:43.995  8028  8028 D PreviewView: Preview transformation info updated. TransformationInfo{getCropRect=Rect(0, 0 - 320, 240), getRotationDegrees=90, getTargetRotation=0, hasCameraTransform=true, getSensorToBufferTransform=Matrix{[0.17241378, 0.0, -0.0][0.0, 0.17241378, -0.0][0.0, 0.0, 1.0]}, isMirroring=false}
+12-11 22:08:43.995  8028  8028 D PreviewTransform: Transformation info set: TransformationInfo{getCropRect=Rect(0, 0 - 320, 240), getRotationDegrees=90, getTargetRotation=0, hasCameraTransform=true, getSensorToBufferTransform=Matrix{[0.17241378, 0.0, -0.0][0.0, 0.17241378, -0.0][0.0, 0.0, 1.0]}, isMirroring=false} 320x240 false
+12-11 22:08:43.996  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-1.719392E-4,1.8092844E-4,0.0,1.9451551E-4,0.082620054,-0.9965811,0.0,1.5640305E-4,0.9965811,0.082620084,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:43.997  8028  8272 D Camera2CaptureRequestBuilder: template type = 1
+12-11 22:08:43.998  8028  8272 D Camera2CaptureRequestBuilder: applyAeFpsRange: expectedFrameRateRange = [0, 0]
+12-11 22:08:43.998  8028  8272 D SyncCaptureSessionImpl: [androidx.camera.camera2.internal.SynchronizedCaptureSessionImpl@9bd1125] start openCaptureSession
+12-11 22:08:43.998  8028  8272 D DeferrableSurface: use count+1, useCount=2 androidx.camera.core.SurfaceRequest$2@595b9b7
+12-11 22:08:43.999  8028  8272 D DeferrableSurface: New surface in use[total_surfaces=3, used_surfaces=2](androidx.camera.core.impl.ImmediateSurface@9bc50eb}
+12-11 22:08:43.999  8028  8272 D DeferrableSurface: use count+1, useCount=1 androidx.camera.core.impl.ImmediateSurface@9bc50eb
+12-11 22:08:44.012  8028  8272 D SyncCaptureSessionImpl: [androidx.camera.camera2.internal.SynchronizedCaptureSessionImpl@9bd1125] Session onConfigured()
+12-11 22:08:44.012  8028  8272 D CaptureSession: Attempting to send capture request onConfigured
+12-11 22:08:44.012  8028  8272 D CaptureSession: Issuing request for session.
+12-11 22:08:44.012  8028  8272 D Camera2CaptureRequestBuilder: createCaptureRequest
+12-11 22:08:44.012  8028  8272 D Camera2CaptureRequestBuilder: applyAeFpsRange: expectedFrameRateRange = [0, 0]
+12-11 22:08:44.012  8028  8272 D Camera2CaptureRequestBuilder: applyVideoStabilization: mode = null
+12-11 22:08:44.014  8028  8272 D CaptureSession: CameraCaptureSession.onConfigured() mState=OPENED
+12-11 22:08:44.017  8028  8277 D CaptureSession: CameraCaptureSession.onReady() OPENED
+12-11 22:08:44.333  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-1.7399628E-4,1.8565994E-4,0.0,1.9940046E-4,0.08261809,-0.99658126,0.0,1.5806255E-4,0.99658126,0.08261812,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.333  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-1.7845069E-4,1.8907311E-4,0.0,2.0316898E-4,0.08261194,-0.9965818,0.0,1.6222098E-4,0.9965818,0.08261198,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.333  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-1.8403408E-4,1.8992441E-4,0.0,2.0447781E-4,0.08260711,-0.9965822,0.0,1.6771597E-4,0.9965822,0.08260715,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.333  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-1.8765042E-4,1.9135533E-4,0.0,2.0620179E-4,0.08260246,-0.9965827,0.0,1.712027E-4,0.9965827,0.0826025,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.333  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-1.9055851E-4,1.9211379E-4,0.0,2.0719694E-4,0.0825971,-0.99658316,0.0,1.7403929E-4,0.99658316,0.08259714,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.333  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-1.9523714E-4,1.9595778E-4,0.0,2.1141398E-4,0.08259567,-0.9965832,0.0,1.7838477E-4,0.9965832,0.082595706,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.333  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-1.9981353E-4,2.0348247E-4,0.0,2.1929068E-4,0.08259418,-0.99658334,0.0,1.8232431E-4,0.99658334,0.082594216,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.333  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.018222E-4,2.1027656E-4,0.0,2.2622687E-4,0.08259113,-0.99658346,0.0,1.837657E-4,0.99658346,0.082591176,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.334  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.037658E-4,2.1697424E-4,0.0,2.330616E-4,0.08258791,-0.99658376,0.0,1.8515022E-4,0.99658376,0.08258796,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.334  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.0564559E-4,2.2357487E-4,0.0,2.3979436E-4,0.08258481,-0.996584,0.0,1.8647921E-4,0.996584,0.08258486,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.334  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.0746306E-4,2.300782E-4,0.0,2.4642498E-4,0.08258177,-0.9965843,0.0,1.8775417E-4,0.9965843,0.08258182,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.345  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.0921965E-4,2.3648384E-4,0.0,2.5295326E-4,0.082578845,-0.9965845,0.0,1.889765E-4,0.9965845,0.0825789,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.345  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.109168E-4,2.4279169E-4,0.0,2.5937916E-4,0.082575925,-0.9965848,0.0,1.901477E-4,0.9965848,0.08257598,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.345  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.1255591E-4,2.4900155E-4,0.0,2.6570263E-4,0.082573004,-0.9965851,0.0,1.912692E-4,0.9965851,0.082573056,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.345  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.122941E-4,2.5511064E-4,0.0,2.7176892E-4,0.082571395,-0.99658525,0.0,1.9050427E-4,0.99658525,0.08257145,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.345  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.1274992E-4,2.6363123E-4,0.0,2.802993E-4,0.082577884,-0.9965846,0.0,1.9025315E-4,0.9965846,0.082577944,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.345  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.1274992E-4,2.6363123E-4,0.0,2.802993E-4,0.082577884,-0.9965846,0.0,1.9025315E-4,0.9965846,0.082577944,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.346  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.1274992E-4,2.6363123E-4,0.0,2.802993E-4,0.082577884,-0.9965846,0.0,1.9025315E-4,0.9965846,0.082577944,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.346  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.1274992E-4,2.6363123E-4,0.0,2.802993E-4,0.082577884,-0.9965846,0.0,1.9025315E-4,0.9965846,0.082577944,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.348  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.1274992E-4,2.6363123E-4,0.0,2.802993E-4,0.082577884,-0.9965846,0.0,1.9025315E-4,0.9965846,0.082577944,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.348  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.1274992E-4,2.6363123E-4,0.0,2.802993E-4,0.082577884,-0.9965846,0.0,1.9025315E-4,0.9965846,0.082577944,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.348  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.1274992E-4,2.6363123E-4,0.0,2.802993E-4,0.082577884,-0.9965846,0.0,1.9025315E-4,0.9965846,0.082577944,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.348  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.1310906E-4,2.6720896E-4,0.0,2.8389558E-4,0.082583845,-0.9965842,0.0,1.9031393E-4,0.9965842,0.082583904,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.348  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.1310906E-4,2.6720896E-4,0.0,2.8389558E-4,0.082583845,-0.9965842,0.0,1.9031393E-4,0.9965842,0.082583904,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.349  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.1310906E-4,2.6720896E-4,0.0,2.8389558E-4,0.082583845,-0.9965842,0.0,1.9031393E-4,0.9965842,0.082583904,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.349  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.1310906E-4,2.6720896E-4,0.0,2.8389558E-4,0.082583845,-0.9965842,0.0,1.9031393E-4,0.9965842,0.082583904,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.364  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.1310906E-4,2.6720896E-4,0.0,2.8389558E-4,0.082583845,-0.9965842,0.0,1.9031393E-4,0.9965842,0.082583904,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.364  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.1310906E-4,2.6720896E-4,0.0,2.8389558E-4,0.082583845,-0.9965842,0.0,1.9031393E-4,0.9965842,0.082583904,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.364  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.1309033E-4,2.6768085E-4,0.0,2.843645E-4,0.0825848,-0.9965842,0.0,1.9025602E-4,0.9965842,0.08258486,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.364  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.1183107E-4,2.7311803E-4,0.0,2.8967863E-4,0.082582235,-0.9965843,0.0,1.8855277E-4,0.9965843,0.082582295,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.364  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.1057835E-4,2.7846545E-4,0.0,2.9490385E-4,0.08257967,-0.9965845,0.0,1.8686353E-4,0.9965845,0.08257973,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.365  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.1055539E-4,2.7997568E-4,0.0,2.9640697E-4,0.08257949,-0.9965845,0.0,1.8671596E-4,0.9965845,0.08257955,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.365  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.105101E-4,2.7769175E-4,0.0,2.941271E-4,0.082579315,-0.9965845,0.0,1.868595E-4,0.9965845,0.082579374,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.365  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.1106286E-4,2.772857E-4,0.0,2.9376746E-4,0.082576096,-0.99658483,0.0,1.874448E-4,0.99658483,0.082576156,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.365  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.1343163E-4,2.787364E-4,0.0,2.954081E-4,0.0825724,-0.9965852,0.0,1.8968682E-4,0.9965852,0.08257246,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.365  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.1144297E-4,2.776358E-4,0.0,2.9414662E-4,0.082570136,-0.99658525,0.0,1.8779651E-4,0.99658525,0.082570195,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.365  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.0886485E-4,2.777745E-4,0.0,2.940722E-4,0.08257139,-0.99658513,0.0,1.8521535E-4,0.99658513,0.08257145,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.365  8028  8028 E FrameTracker: force finish cuj, time out: J<IME_INSETS_HIDE_ANIMATION::1@1@org.greenstand.android.TreeTracker.debug>
+12-11 22:08:44.546  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-1.9648306E-4,2.7814403E-4,0.0,2.9341917E-4,0.082577415,-0.9965847,0.0,1.7284356E-4,0.9965847,0.08257747,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.546  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-1.9648306E-4,2.7814403E-4,0.0,2.9341917E-4,0.082577415,-0.9965847,0.0,1.7284356E-4,0.9965847,0.08257747,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.546  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-1.9648306E-4,2.7814403E-4,0.0,2.9341917E-4,0.082577415,-0.9965847,0.0,1.7284356E-4,0.9965847,0.08257747,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.546  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-1.9648306E-4,2.7814403E-4,0.0,2.9341917E-4,0.082577415,-0.9965847,0.0,1.7284356E-4,0.9965847,0.08257747,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.547  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-1.9648306E-4,2.7814403E-4,0.0,2.9341917E-4,0.082577415,-0.9965847,0.0,1.7284356E-4,0.9965847,0.08257747,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.547  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-1.9717819E-4,2.8003866E-4,0.0,2.953648E-4,0.082577884,-0.9965847,0.0,1.7337973E-4,0.9965847,0.082577944,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.547  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.0091837E-4,2.83768E-4,0.0,2.9939023E-4,0.082577705,-0.9965847,0.0,1.767992E-4,0.9965847,0.082577765,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.547  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.0579834E-4,2.8367797E-4,0.0,2.997037E-4,0.08257884,-0.9965846,0.0,1.816696E-4,0.9965846,0.0825789,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.547  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.1057764E-4,2.8606382E-4,0.0,3.0247652E-4,0.08258128,-0.9965843,0.0,1.8623484E-4,0.9965843,0.08258134,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.547  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.1525523E-4,2.8839466E-4,0.0,3.0518608E-4,0.08258355,-0.99658424,0.0,1.9070326E-4,0.99658424,0.082583606,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.547  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.1983287E-4,2.9067128E-4,0.0,3.0783343E-4,0.082585745,-0.99658406,0.0,1.9507657E-4,0.99658406,0.08258581,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.551  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.2431248E-4,2.928947E-4,0.0,3.1041965E-4,0.08258801,-0.99658376,0.0,1.9935654E-4,0.99658376,0.08258808,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.551  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.2869589E-4,2.950659E-4,0.0,3.129459E-4,0.082590275,-0.9965835,0.0,2.03545E-4,0.9965835,0.08259034,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.551  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.32985E-4,2.971858E-4,0.0,3.1541326E-4,0.08259242,-0.9965834,0.0,2.0764366E-4,0.9965834,0.08259249,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.631  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.3718154E-4,2.992553E-4,0.0,3.1782273E-4,0.08259462,-0.99658316,0.0,2.1165425E-4,0.99658316,0.08259469,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.632  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.412875E-4,3.0127555E-4,0.0,3.201757E-4,0.082596585,-0.99658316,0.0,2.1557862E-4,0.99658316,0.08259666,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.635  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4530746E-4,3.051219E-4,0.0,3.243414E-4,0.08259885,-0.9965828,0.0,2.1926647E-4,0.9965828,0.082598925,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.636  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.5064393E-4,3.150684E-4,0.0,3.3469556E-4,0.082602896,-0.9965825,0.0,2.2376179E-4,0.9965825,0.08260298,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.636  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.5064393E-4,3.150684E-4,0.0,3.3469556E-4,0.082602896,-0.9965825,0.0,2.2376179E-4,0.9965825,0.08260298,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.636  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.503434E-4,3.396613E-4,0.0,3.5918225E-4,0.08261463,-0.99658155,0.0,2.2142657E-4,0.99658155,0.08261472,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.636  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.503434E-4,3.396613E-4,0.0,3.5918225E-4,0.08261463,-0.99658155,0.0,2.2142657E-4,0.99658155,0.08261472,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.636  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.503434E-4,3.396613E-4,0.0,3.5918225E-4,0.08261463,-0.99658155,0.0,2.2142657E-4,0.99658155,0.08261472,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.636  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.503434E-4,3.396613E-4,0.0,3.5918225E-4,0.08261463,-0.99658155,0.0,2.2142657E-4,0.99658155,0.08261472,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.637  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.503434E-4,3.396613E-4,0.0,3.5918225E-4,0.08261463,-0.99658155,0.0,2.2142657E-4,0.99658155,0.08261472,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.637  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.503434E-4,3.396613E-4,0.0,3.5918225E-4,0.08261463,-0.99658155,0.0,2.2142657E-4,0.99658155,0.08261472,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.641  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.503434E-4,3.396613E-4,0.0,3.5918225E-4,0.08261463,-0.99658155,0.0,2.2142657E-4,0.99658155,0.08261472,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.641  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.504484E-4,3.4343952E-4,0.0,3.6295663E-4,0.0826166,-0.9965813,0.0,2.2121839E-4,0.9965813,0.08261669,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.641  8028  8028 D StreamStateObserver: Update Preview stream state to STREAMING
+12-11 22:08:44.728  8028  8081 D EGL_emulation: app_time_stats: avg=208.04ms min=2.82ms max=692.26ms count=5
+12-11 22:08:44.745  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.5053963E-4,3.446538E-4,0.0,3.641728E-4,0.0826098,-0.99658203,0.0,2.212114E-4,0.99658203,0.08260989,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.747  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.5062333E-4,3.4583712E-4,0.0,3.6535755E-4,0.082603365,-0.99658245,0.0,2.211995E-4,0.99658245,0.082603455,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.747  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.507E-4,3.4699042E-4,0.0,3.6651187E-4,0.08259687,-0.99658304,0.0,2.2118299E-4,0.99658304,0.08259696,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.747  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.5076984E-4,3.4811426E-4,0.0,3.676362E-4,0.08259061,-0.9965836,0.0,2.2116207E-4,0.9965836,0.0825907,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.747  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.5083325E-4,3.4920947E-4,0.0,3.6873153E-4,0.08258429,-0.9965842,0.0,2.2113713E-4,0.9965842,0.08258437,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.747  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.508905E-4,3.502766E-4,0.0,3.697984E-4,0.08257833,-0.9965846,0.0,2.2110833E-4,0.9965846,0.08257841,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.747  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.5094196E-4,3.5131644E-4,0.0,3.7083757E-4,0.08257219,-0.9965852,0.0,2.2107598E-4,0.9965852,0.082572274,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.747  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.5098788E-4,3.5232955E-4,0.0,3.7184975E-4,0.08256635,-0.9965856,0.0,2.2104025E-4,0.9965856,0.08256643,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.747  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.5102854E-4,3.5331672E-4,0.0,3.7283558E-4,0.08256057,-0.996586,0.0,2.210015E-4,0.996586,0.08256065,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.747  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.5229488E-4,3.5615367E-4,0.0,3.757676E-4,0.082561344,-0.99658597,0.0,2.2202896E-4,0.99658597,0.082561426,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.748  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.572068E-4,3.5831932E-4,0.0,3.783314E-4,0.082561515,-0.99658597,0.0,2.2674527E-4,0.99658597,0.082561605,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.760  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.5711762E-4,3.6167915E-4,0.0,3.8167223E-4,0.08256074,-0.996586,0.0,2.2637928E-4,0.996586,0.08256083,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.764  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.5579508E-4,3.5997882E-4,0.0,3.7986884E-4,0.08256217,-0.99658597,0.0,2.2520107E-4,0.99658597,0.08256226,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.765  8028  8028 D LocationUpdateManager$locationUpdateListener: Posting location value Location[gps -3.500000,37.299998 hAcc=5.0 et=+4m5s755ms alt=0.0 vAcc=0.5 mslAlt=18.455229244980163 mslAltAcc=0.5682429 vel=0.0 sAcc=0.5 bear=0.0 bAcc=30.0 {Bundle[{satellites=0, maxCn0=0, meanCn0=0}]}]
+12-11 22:08:44.771  8028  8072 D LocationDataCapturer$locationObserver: Inserting new location data {"planterCheckInId":1,"latitude":-3.5,"longitude":37.299998333333335,"accuracy":5.0,"treeUuid":null,"convergenceStatus":null,"capturedAt":"2026-12-11T22:08:44.757Z"}
+12-11 22:08:44.779  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.5204406E-4,3.5828978E-4,0.0,3.7787622E-4,0.08256361,-0.9965859,0.0,2.2160177E-4,0.9965859,0.08256369,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.784  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.557157E-4,3.578823E-4,0.0,3.777731E-4,0.082562834,-0.9965859,0.0,2.2529485E-4,0.9965859,0.082562916,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.794  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.5686453E-4,3.6121227E-4,0.0,3.811858E-4,0.08255961,-0.9965862,0.0,2.2616601E-4,0.9965862,0.0825597,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.804  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.616565E-4,3.6074076E-4,0.0,3.811105E-4,0.08255508,-0.99658656,0.0,2.3098232E-4,0.99658656,0.08255517,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.814  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.5776774E-4,3.5649567E-4,0.0,3.765587E-4,0.08255443,-0.9965866,0.0,2.2745754E-4,0.9965866,0.08255451,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.824  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.6253148E-4,3.5482156E-4,0.0,3.752834E-4,0.08255377,-0.9965866,0.0,2.3234345E-4,0.9965866,0.08255386,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.839  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.61068E-4,3.5189628E-4,0.0,3.7224736E-4,0.08255407,-0.9965866,0.0,2.3112632E-4,0.9965866,0.08255416,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.879  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.6453275E-4,3.515151E-4,0.0,3.7215307E-4,0.08255216,-0.9965867,0.0,2.3461148E-4,0.9965867,0.082552254,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.879  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.679241E-4,3.511269E-4,0.0,3.7204567E-4,0.08255037,-0.9965868,0.0,2.38024E-4,0.9965868,0.082550466,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.880  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.7124363E-4,3.507321E-4,0.0,3.7192582E-4,0.08254846,-0.99658704,0.0,2.4136544E-4,0.99658704,0.08254856,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.880  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.744926E-4,3.50331E-4,0.0,3.7179387E-4,0.08254667,-0.9965871,0.0,2.4463714E-4,0.9965871,0.08254677,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.884  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.776727E-4,3.499242E-4,0.0,3.7165047E-4,0.08254471,-0.99658734,0.0,2.4784065E-4,0.99658734,0.0825448,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.894  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.8201513E-4,3.5326436E-4,0.0,3.7533633E-4,0.0825394,-0.99658775,0.0,2.5189455E-4,0.99658775,0.0825395,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.913  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.7768308E-4,3.4902868E-4,0.0,3.7075742E-4,0.082538925,-0.99658793,0.0,2.479271E-4,0.99658793,0.08253902,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.942  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.7344064E-4,3.4860257E-4,0.0,3.6998253E-4,0.08253857,-0.99658793,0.0,2.4373441E-4,0.99658793,0.082538664,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.943  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.6520496E-4,3.4776592E-4,0.0,3.6846884E-4,0.08253798,-0.99658793,0.0,2.3559613E-4,0.99658793,0.08253807,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.943  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.6520496E-4,3.4776592E-4,0.0,3.6846884E-4,0.08253798,-0.99658793,0.0,2.3559613E-4,0.99658793,0.08253807,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.967  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.6551145E-4,3.527369E-4,0.0,3.7344568E-4,0.0825276,-0.9965887,0.0,2.354952E-4,0.9965887,0.0825277,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.968  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.6551145E-4,3.527369E-4,0.0,3.7344568E-4,0.0825276,-0.9965887,0.0,2.354952E-4,0.9965887,0.0825277,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.971  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.6551145E-4,3.527369E-4,0.0,3.7344568E-4,0.0825276,-0.9965887,0.0,2.354952E-4,0.9965887,0.0825277,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.976  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.6640762E-4,3.5474493E-4,0.0,3.7551986E-4,0.08252355,-0.99658906,0.0,2.3622406E-4,0.99658906,0.082523644,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.984  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.6483112E-4,3.5296121E-4,0.0,3.7361291E-4,0.082526945,-0.99658877,0.0,2.3479889E-4,0.99658877,0.08252704,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:44.994  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.6451852E-4,3.5745217E-4,0.0,3.7806298E-4,0.08252778,-0.9965887,0.0,2.3411642E-4,0.9965887,0.082527876,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.067  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.6174958E-4,3.543701E-4,0.0,3.7476255E-4,0.08252617,-0.99658895,0.0,2.3161189E-4,0.99658895,0.08252627,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.067  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.6638585E-4,3.5384478E-4,0.0,3.7462037E-4,0.08252116,-0.99658924,0.0,2.362776E-4,0.99658924,0.08252126,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.068  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.709258E-4,3.5331608E-4,0.0,3.7446694E-4,0.08251598,-0.9965898,0.0,2.4084758E-4,0.9965898,0.082516074,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.068  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.6680052E-4,3.5401882E-4,0.0,3.7482625E-4,0.082513414,-0.9965901,0.0,2.3667935E-4,0.9965901,0.08251351,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.068  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.627582E-4,3.5471196E-4,0.0,3.7518292E-4,0.08251115,-0.9965901,0.0,2.325945E-4,0.9965901,0.082511246,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.068  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.5879723E-4,3.5539584E-4,0.0,3.755371E-4,0.08250871,-0.9965903,0.0,2.2859155E-4,0.9965903,0.0825088,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.068  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.5491609E-4,3.5607058E-4,0.0,3.7588878E-4,0.08250633,-0.9965906,0.0,2.2466884E-4,0.9965906,0.08250641,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.074  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.5111315E-4,3.5673621E-4,0.0,3.7623785E-4,0.082504064,-0.99659073,0.0,2.2082482E-4,0.99659073,0.082504146,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.084  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.5472647E-4,3.5240687E-4,0.0,3.7222033E-4,0.082499176,-0.99659115,0.0,2.2478479E-4,0.99659115,0.08249926,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.094  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.5337288E-4,3.5312274E-4,0.0,3.7282158E-4,0.08249709,-0.99659127,0.0,2.2337757E-4,0.99659127,0.08249717,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.107  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.5205457E-4,3.5757403E-4,0.0,3.7714982E-4,0.082500786,-0.99659103,0.0,2.2169511E-4,0.99659103,0.08250087,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.114  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.4830614E-4,3.5695411E-4,0.0,3.762236E-4,0.08250454,-0.9965907,0.0,2.1800923E-4,0.9965907,0.08250462,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.125  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4707709E-4,3.5385025E-4,0.0,3.7302886E-4,0.08250466,-0.9965907,0.0,2.1704037E-4,0.9965907,0.08250474,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.134  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.5077187E-4,3.5204852E-4,0.0,3.7153816E-4,0.08250484,-0.9965907,0.0,2.2087115E-4,0.9965907,0.08250492,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.136  8028  8028 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@a7d8603
+12-11 22:08:45.147  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.470382E-4,3.4900295E-4,0.0,3.681947E-4,0.082503706,-0.9965908,0.0,2.1740189E-4,0.9965908,0.08250379,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.164  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4950778E-4,3.497647E-4,0.0,3.6915683E-4,0.08250019,-0.99659103,0.0,2.1980151E-4,0.99659103,0.08250027,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.165  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.482512E-4,3.492516E-4,0.0,3.6854186E-4,0.08250049,-0.996591,0.0,2.185915E-4,0.996591,0.08250057,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.178  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.5314477E-4,3.5000537E-4,0.0,3.6969653E-4,0.082499355,-0.9965911,0.0,2.2340656E-4,0.9965911,0.082499444,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.184  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.5671592E-4,3.5198536E-4,0.0,3.719647E-4,0.08250067,-0.99659103,0.0,2.268017E-4,0.99659103,0.082500756,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.195  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.5776663E-4,3.5517383E-4,0.0,3.7522928E-4,0.08250192,-0.99659085,0.0,2.2758533E-4,0.99659085,0.082502,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.205  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.575696E-4,3.5831006E-4,0.0,3.7833746E-4,0.08249726,-0.99659127,0.0,2.27132E-4,0.99659127,0.08249735,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.214  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.5614174E-4,3.538949E-4,0.0,3.7381964E-4,0.08249757,-0.9965912,0.0,2.2607314E-4,0.9965912,0.08249765,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.224  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.5842298E-4,3.5455014E-4,0.0,3.7466094E-4,0.082497925,-0.9965912,0.0,2.2829243E-4,0.9965912,0.082498014,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.234  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.569863E-4,3.5643255E-4,0.0,3.7641928E-4,0.08250162,-0.996591,0.0,2.2670391E-4,0.996591,0.0825017,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.244  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.6047922E-4,3.6079652E-4,0.0,3.8105546E-4,0.082496904,-0.9965913,0.0,2.2982666E-4,0.9965913,0.08249699,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.255  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.5776407E-4,3.5632873E-4,0.0,3.7637813E-4,0.08249357,-0.99659157,0.0,2.2749066E-4,0.99659157,0.082493655,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.264  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.5633755E-4,3.5817962E-4,0.0,3.7810454E-4,0.08249143,-0.99659175,0.0,2.2591709E-4,0.99659175,0.08249151,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.274  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.549425E-4,3.612524E-4,0.0,3.8105127E-4,0.082489334,-0.9965919,0.0,2.2427419E-4,0.9965919,0.08248942,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.284  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.5601964E-4,3.6053403E-4,0.0,3.8042344E-4,0.08248594,-0.9965922,0.0,2.2540815E-4,0.9965922,0.082486026,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.294  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.570722E-4,3.585725E-4,0.0,3.7855498E-4,0.08248403,-0.9965924,0.0,2.2661968E-4,0.9965924,0.08248412,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.306  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.532012E-4,3.5537803E-4,0.0,3.7505195E-4,0.0824832,-0.9965925,0.0,2.2302562E-4,0.9965925,0.082483284,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.314  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.506456E-4,3.5973487E-4,0.0,3.7918348E-4,0.08248469,-0.99659246,0.0,2.2011879E-4,0.99659246,0.082484774,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.324  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.5303426E-4,3.5903722E-4,0.0,3.7868557E-4,0.0824863,-0.9965922,0.0,2.2255626E-4,0.9965922,0.08248638,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.334  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.492542E-4,3.62085E-4,0.0,3.8141044E-4,0.08248302,-0.9965924,0.0,2.1853896E-4,0.9965924,0.082483105,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.344  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.455408E-4,3.5759108E-4,0.0,3.766254E-4,0.08248225,-0.9965925,0.0,2.152092E-4,0.9965925,0.08248233,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.355  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.4681204E-4,3.5942375E-4,0.0,3.785575E-4,0.0824863,-0.9965922,0.0,2.1632342E-4,0.9965922,0.08248638,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.364  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.4560356E-4,3.5872194E-4,0.0,3.7775905E-4,0.08248904,-0.996592,0.0,2.1517585E-4,0.996592,0.082489125,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.375  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.444128E-4,3.5428107E-4,0.0,3.7323567E-4,0.082491785,-0.9965918,0.0,2.1435446E-4,0.9965918,0.08249187,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.384  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.469307E-4,3.5741174E-4,0.0,3.7656398E-4,0.08249453,-0.9965915,0.0,2.166045E-4,0.9965915,0.08249461,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.394  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4571386E-4,3.5423483E-4,0.0,3.7329836E-4,0.0824984,-0.9965912,0.0,2.1565244E-4,0.9965912,0.08249848,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.405  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4941604E-4,3.4986474E-4,0.0,3.6924885E-4,0.08249965,-0.99659103,0.0,2.1970205E-4,0.99659103,0.082499735,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.414  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4691565E-4,3.4554343E-4,0.0,3.6473575E-4,0.0824987,-0.9965911,0.0,2.1756707E-4,0.9965911,0.08249878,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.424  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4937734E-4,3.4879494E-4,0.0,3.681801E-4,0.082502455,-0.99659085,0.0,2.1975071E-4,0.99659085,0.08250254,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.434  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.493377E-4,3.5073922E-4,0.0,3.7011504E-4,0.08250484,-0.99659073,0.0,2.1954988E-4,0.99659073,0.08250492,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.444  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4438967E-4,3.4639583E-4,0.0,3.6537848E-4,0.08250615,-0.99659055,0.0,2.1497661E-4,0.99659055,0.08250623,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.455  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4566898E-4,3.458842E-4,0.0,3.6497338E-4,0.082502455,-0.9965909,0.0,2.162951E-4,0.9965909,0.08250254,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.464  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4447628E-4,3.478726E-4,0.0,3.668558E-4,0.08249888,-0.99659115,0.0,2.149438E-4,0.99659115,0.08249896,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.474  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.469799E-4,3.4733734E-4,0.0,3.6652896E-4,0.082499176,-0.9965911,0.0,2.1748293E-4,0.9965911,0.08249926,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.484  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.5065558E-4,3.468081E-4,0.0,3.663043E-4,0.08249691,-0.9965913,0.0,2.2119052E-4,0.9965913,0.082497,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.494  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4936037E-4,3.4752075E-4,0.0,3.6690818E-4,0.082499534,-0.99659115,0.0,2.1983999E-4,0.99659115,0.082499616,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.504  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.5177049E-4,3.5072898E-4,0.0,3.703052E-4,0.08250341,-0.99659073,0.0,2.219758E-4,0.99659073,0.08250349,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.514  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.52896E-4,3.4763446E-4,0.0,3.6731415E-4,0.08250359,-0.9965908,0.0,2.2335272E-4,0.9965908,0.08250368,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.524  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4910807E-4,3.508247E-4,0.0,3.7018076E-4,0.082502455,-0.9965909,0.0,2.1931485E-4,0.9965909,0.08250254,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.534  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.4907346E-4,3.5397726E-4,0.0,3.7331975E-4,0.08250275,-0.99659085,0.0,2.1902019E-4,0.99659085,0.082502834,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.544  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.453595E-4,3.533264E-4,0.0,3.7236424E-4,0.08250049,-0.99659103,0.0,2.1537344E-4,0.99659103,0.08250057,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.556  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4172958E-4,3.5643746E-4,0.0,3.7516598E-4,0.08250418,-0.9965907,0.0,2.1149783E-4,0.9965907,0.082504265,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.564  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4062167E-4,3.58261E-4,0.0,3.768921E-4,0.082505316,-0.9965907,0.0,2.1024283E-4,0.9965907,0.0825054,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.574  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.3953969E-4,3.613073E-4,0.0,3.798393E-4,0.08250776,-0.99659055,0.0,2.0891224E-4,0.99659055,0.08250784,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.584  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.4337546E-4,3.6306842E-4,0.0,3.8191015E-4,0.08250418,-0.9965907,0.0,2.1259101E-4,0.9965907,0.082504265,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.594  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.3977464E-4,3.5853536E-4,0.0,3.7709466E-4,0.08250049,-0.9965911,0.0,2.0937787E-4,0.9965911,0.08250057,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.604  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4237987E-4,3.6033356E-4,0.0,3.7910123E-4,0.0824984,-0.9965912,0.0,2.1182667E-4,0.9965912,0.08249848,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.614  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.400353E-4,3.6209082E-4,0.0,3.8065965E-4,0.082500964,-0.99659103,0.0,2.0934413E-4,0.99659103,0.08250105,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.624  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.426398E-4,3.650827E-4,0.0,3.8385642E-4,0.082502276,-0.99659085,0.0,2.1169243E-4,0.99659085,0.08250236,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.634  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.464017E-4,3.592788E-4,0.0,3.7838274E-4,0.082502574,-0.9965908,0.0,2.1592023E-4,0.9965908,0.082502656,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.644  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.4886578E-4,3.573032E-4,0.0,3.7661745E-4,0.082503706,-0.9965908,0.0,2.1853844E-4,0.9965908,0.08250379,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.655  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.9999999,-2.4882721E-4,3.5409865E-4,0.0,3.7342118E-4,0.08250633,-0.99659055,0.0,2.1876345E-4,0.99659055,0.08250641,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.664  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4633558E-4,3.4968817E-4,0.0,3.688202E-4,0.08250645,-0.9965905,0.0,2.1664413E-4,0.9965905,0.08250653,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.674  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4634853E-4,3.491004E-4,0.0,3.6823555E-4,0.08250663,-0.9965905,0.0,2.1670549E-4,0.9965905,0.08250671,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.684  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4269309E-4,3.5226392E-4,0.0,3.7108673E-4,0.082506806,-0.9965905,0.0,2.1280143E-4,0.9965905,0.08250689,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.694  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4523647E-4,3.553955E-4,0.0,3.7441697E-4,0.08250436,-0.9965908,0.0,2.1507863E-4,0.9965908,0.082504444,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.704  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4160044E-4,3.559663E-4,0.0,3.746848E-4,0.082499534,-0.9965912,0.0,2.1140973E-4,0.9965912,0.082499616,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.714  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.429325E-4,3.5153993E-4,0.0,3.7038422E-4,0.08250341,-0.9965908,0.0,2.1310103E-4,0.9965908,0.08250349,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.724  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4301092E-4,3.484266E-4,0.0,3.6728778E-4,0.082502276,-0.996591,0.0,2.134364E-4,0.996591,0.08250236,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.735  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4676987E-4,3.5036402E-4,0.0,3.6952924E-4,0.08250484,-0.9965907,0.0,2.1702178E-4,0.9965907,0.08250492,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.744  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4923036E-4,3.5351398E-4,0.0,3.7287228E-4,0.082508534,-0.9965904,0.0,2.1921261E-4,0.9965904,0.082508616,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.755  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.504065E-4,3.503614E-4,0.0,3.698283E-4,0.08251211,-0.99659014,0.0,2.2064352E-4,0.99659014,0.08251219,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.756  8028  8081 D EGL_emulation: app_time_stats: avg=33.21ms min=12.24ms max=108.97ms count=29
+12-11 22:08:45.764  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.5155698E-4,3.4725404E-4,0.0,3.6682724E-4,0.08251569,-0.9965898,0.0,2.2204516E-4,0.9965898,0.082515776,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.775  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4778277E-4,3.4418353E-4,0.0,3.63456E-4,0.08251664,-0.9965898,0.0,2.1853682E-4,0.9965898,0.08251673,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.784  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4899043E-4,3.461726E-4,0.0,3.6553736E-4,0.08251408,-0.99659,0.0,2.1957717E-4,0.99659,0.08251417,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.794  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.5139414E-4,3.4563226E-4,0.0,3.651964E-4,0.08251032,-0.99659026,0.0,2.2201861E-4,0.99659026,0.08251041,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.804  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.5007923E-4,3.47589E-4,0.0,3.670377E-4,0.08250919,-0.9965903,0.0,2.2054723E-4,0.9965903,0.08250927,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.814  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.500143E-4,3.4701897E-4,0.0,3.6646507E-4,0.082512766,-0.9965901,0.0,2.2052819E-4,0.9965901,0.082512856,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.824  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4994355E-4,3.427079E-4,0.0,3.6216338E-4,0.08251521,-0.99658984,0.0,2.2081257E-4,0.99658984,0.0825153,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.835  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.5355307E-4,3.422169E-4,0.0,3.619727E-4,0.08251873,-0.9965895,0.0,2.2444899E-4,0.9965895,0.082518816,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.844  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4851126E-4,3.3921358E-4,0.0,3.585643E-4,0.08252213,-0.9965893,0.0,2.19671E-4,0.9965893,0.08252221,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.854  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4969914E-4,3.4002357E-4,0.0,3.59469E-4,0.08251956,-0.99658954,0.0,2.2078886E-4,0.99658954,0.08251965,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.864  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.5454367E-4,3.4457477E-4,0.0,3.644041E-4,0.08251825,-0.9965896,0.0,2.252418E-4,0.9965896,0.08251834,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.874  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.5805266E-4,3.415499E-4,0.0,3.6167825E-4,0.082514375,-0.99658996,0.0,2.2898984E-4,0.99658996,0.082514465,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.884  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.5781378E-4,3.3730784E-4,0.0,3.5743118E-4,0.08251551,-0.9965897,0.0,2.2910142E-4,0.9965897,0.0825156,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.894  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.551327E-4,3.3562514E-4,0.0,3.5553324E-4,0.08251646,-0.99658966,0.0,2.2656798E-4,0.99658966,0.08251655,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.904  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.5250332E-4,3.3272163E-4,0.0,3.5242265E-4,0.08251647,-0.99658966,0.0,2.2418717E-4,0.99658966,0.08251655,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.914  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.48709E-4,3.3486323E-4,0.0,3.5424303E-4,0.08251277,-0.99658996,0.0,2.202304E-4,0.99658996,0.082512856,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.924  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.523394E-4,3.3574045E-4,0.0,3.5541598E-4,0.08250908,-0.99659026,0.0,2.2377739E-4,0.99659026,0.08250916,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.935  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.497706E-4,3.3408712E-4,0.0,3.5355712E-4,0.082512595,-0.99659,0.0,2.2135246E-4,0.99659,0.08251268,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.944  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4847957E-4,3.3371444E-4,0.0,3.5307943E-4,0.08251373,-0.9965899,0.0,2.2009618E-4,0.9965899,0.08251381,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.956  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4720927E-4,3.2959884E-4,0.0,3.4887384E-4,0.0825173,-0.9965896,0.0,2.1916859E-4,0.9965896,0.082517385,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.964  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4352441E-4,3.3304296E-4,0.0,3.520016E-4,0.08251468,-0.99658984,0.0,2.1521297E-4,0.99658984,0.08251476,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.975  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4358594E-4,3.3269572E-4,0.0,3.5166115E-4,0.082516946,-0.9965897,0.0,2.1530209E-4,0.9965897,0.08251703,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.984  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4241536E-4,3.2860154E-4,0.0,3.4748507E-4,0.08252052,-0.99658936,0.0,2.144722E-4,0.99658936,0.082520604,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:45.994  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.3760264E-4,3.3081384E-4,0.0,3.4929288E-4,0.082521476,-0.99658924,0.0,2.0949297E-4,0.99658924,0.08252156,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.005  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4268402E-4,3.305156E-4,0.0,3.49416E-4,0.082526185,-0.9965889,0.0,2.1457998E-4,0.9965889,0.08252627,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.014  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4765686E-4,3.289662E-4,0.0,3.4828196E-4,0.082524695,-0.99658895,0.0,2.1966427E-4,0.99658895,0.08252478,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.024  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4517847E-4,3.261694E-4,0.0,3.452908E-4,0.08252797,-0.99658877,0.0,2.1742399E-4,0.99658877,0.082528055,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.035  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.476571E-4,3.284252E-4,0.0,3.4774453E-4,0.08253262,-0.99658835,0.0,2.1970633E-4,0.99658835,0.082532704,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.044  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.488502E-4,3.2439252E-4,0.0,3.438248E-4,0.08253584,-0.99658805,0.0,2.2122712E-4,0.99658805,0.08253592,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.055  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4879407E-4,3.216667E-4,0.0,3.4110414E-4,0.08253781,-0.996588,0.0,2.2139544E-4,0.996588,0.08253789,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.064  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.450685E-4,3.2272624E-4,0.0,3.418519E-4,0.08253489,-0.99658823,0.0,2.1759616E-4,0.99658823,0.08253497,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.074  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.4753442E-4,3.187863E-4,0.0,3.38128E-4,0.082530834,-0.9965885,0.0,2.203802E-4,0.9965885,0.082530916,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.084  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.499499E-4,3.1490054E-4,0.0,3.344553E-4,0.08253298,-0.99658835,0.0,2.2310748E-4,0.99658835,0.08253306,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.094  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.5231903E-4,3.135687E-4,0.0,3.333246E-4,0.08253745,-0.996588,0.0,2.2557692E-4,0.996588,0.08253753,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.106  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.5586953E-4,3.1600532E-4,0.0,3.3604668E-4,0.08254073,-0.9965877,0.0,2.289131E-4,0.9965877,0.08254081,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.114  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.5934682E-4,3.184015E-4,0.0,3.387213E-4,0.08253894,-0.99658793,0.0,2.3218132E-4,0.99658793,0.08253902,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.126  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.5417414E-4,3.157412E-4,0.0,3.3564385E-4,0.08254216,-0.9965875,0.0,2.2724479E-4,0.9965875,0.08254224,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.134  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.56455E-4,3.143918E-4,0.0,3.3448692E-4,0.08254037,-0.99658775,0.0,2.2962982E-4,0.99658775,0.08254045,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.144  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.586959E-4,3.1680788E-4,0.0,3.370802E-4,0.08254234,-0.99658763,0.0,2.3166301E-4,0.99658763,0.08254242,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.154  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.5965628E-4,3.1293338E-4,0.0,3.332983E-4,0.082542814,-0.9965876,0.0,2.3293975E-4,0.9965876,0.082542896,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.164  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.5814792E-4,3.1036136E-4,0.0,3.3061064E-4,0.08254329,-0.9965876,0.0,2.316487E-4,0.9965876,0.08254337,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.174  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.603413E-4,3.0658653E-4,0.0,3.2702988E-4,0.08254377,-0.9965875,0.0,2.3414599E-4,0.9965875,0.08254385,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.184  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.6495097E-4,3.1161928E-4,0.0,3.3242523E-4,0.08254085,-0.99658775,0.0,2.3832549E-4,0.99658775,0.08254093,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.194  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.6578832E-4,3.1281347E-4,0.0,3.3368412E-4,0.08253924,-0.9965878,0.0,2.3906196E-4,0.9965878,0.08253932,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.205  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.6415166E-4,3.089846E-4,0.0,3.2973313E-4,0.08253894,-0.9965878,0.0,2.3774705E-4,0.9965878,0.08253902,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.214  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.625585E-4,3.1146378E-4,0.0,3.3207305E-4,0.08254198,-0.99658763,0.0,2.3595366E-4,0.99658763,0.08254206,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.224  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.6590194E-4,3.1641574E-4,0.0,3.3728484E-4,0.08254508,-0.99658734,0.0,2.3887592E-4,0.99658734,0.08254516,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.234  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.6304685E-4,3.1627886E-4,0.0,3.369132E-4,0.08254687,-0.9965873,0.0,2.3604123E-4,0.9965873,0.08254695,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.244  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.5902851E-4,3.186464E-4,0.0,3.3894053E-4,0.08254508,-0.99658734,0.0,2.3184183E-4,0.99658734,0.08254516,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.254  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.575446E-4,3.209868E-4,0.0,3.411511E-4,0.08254812,-0.99658704,0.0,2.3016875E-4,0.99658704,0.0825482,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.264  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.6097748E-4,3.1580403E-4,0.0,3.3626956E-4,0.082548596,-0.99658704,0.0,2.3401756E-4,0.99658704,0.08254868,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.274  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.63115E-4,3.119421E-4,0.0,3.3259738E-4,0.08254913,-0.996587,0.0,2.3646644E-4,0.996587,0.082549214,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.284  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.621512E-4,3.118798E-4,0.0,3.3245553E-4,0.08254848,-0.99658704,0.0,2.3551128E-4,0.99658704,0.08254856,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.294  8028  8028 W ScreenFlashWrapper: completePendingScreenFlashClear: none pending!
+12-11 22:08:46.294  8028  8028 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@cd867c2
+12-11 22:08:46.298  8028  8272 D Camera2CameraImpl: {Camera@3ef78de[id=0]} Use cases [androidx.camera.core.ImageCapture-87a3c1c2-0f9d-4e78-abd2-030211b9b046208852164, androidx.camera.core.Preview-2be0fe50-2077-48ce-87ec-429275c2491a223379373] now DETACHED for camera
+12-11 22:08:46.298  8028  8272 D UseCaseAttachState: All use case: [] for camera: 0
+12-11 22:08:46.298  8028  8272 D Camera2CameraImpl: {Camera@3ef78de[id=0]} Resetting Capture Session
+12-11 22:08:46.298  8028  8272 D SyncCaptureSessionImpl: [androidx.camera.camera2.internal.SynchronizedCaptureSessionImpl@9bd1125] Session call close()
+12-11 22:08:46.298  8028  8272 D Camera2CameraImpl: {Camera@3ef78de[id=0]} Releasing session in state OPENED
+12-11 22:08:46.298  8028  8272 D Camera2CameraControlImp: setActive: isActive = false
+12-11 22:08:46.298  8028  8272 D UseCaseAttachState: Active and attached use case: [] for camera: 0
+12-11 22:08:46.299  8028  8028 D DeviceOrientation$OrientationEventListener: DeviceOrientation - Rotation Matrix [0.99999994,-2.6060184E-4,3.1556745E-4,0.0,3.3600317E-4,0.082550205,-0.9965869,0.0,2.3366218E-4,0.9965869,0.08255029,0.0,0.0,0.0,0.0,1.0]
+12-11 22:08:46.299  8028  8272 D UseCaseAttachState: Active and attached use case: [] for camera: 0
+12-11 22:08:46.299  8028  8272 D VideoUsageControl: resetDirectly: mVideoUsage reset!
+12-11 22:08:46.299  8028  8272 D Camera2CameraImpl: {Camera@3ef78de[id=0]} Closing camera.
+12-11 22:08:46.299  8028  8272 D Camera2CameraImpl: {Camera@3ef78de[id=0]} Transitioning camera internal state: OPENED --> CLOSING
+12-11 22:08:46.299  8028  8272 D CameraStateRegistry: Recalculating open cameras:
+12-11 22:08:46.299  8028  8272 D CameraStateRegistry: Camera                                       State                 
+12-11 22:08:46.299  8028  8272 D CameraStateRegistry: -------------------------------------------------------------------
+12-11 22:08:46.299  8028  8272 D CameraStateRegistry: Camera@3ef78de[id=0]                         CLOSING               
+12-11 22:08:46.299  8028  8272 D CameraStateRegistry: Camera@556d3db[id=1]                         CLOSED                
+12-11 22:08:46.299  8028  8272 D CameraStateRegistry: -------------------------------------------------------------------
+12-11 22:08:46.299  8028  8272 D CameraStateRegistry: Open count: 1 (Max allowed: 1)
+12-11 22:08:46.299  8028  8272 D CameraStateMachine: New public camera state CameraState{type=CLOSING, error=null} from CLOSING and null
+12-11 22:08:46.299  8028  8272 D CameraStateMachine: Publishing new public camera state CameraState{type=CLOSING, error=null}
+12-11 22:08:46.299  8028  8272 D Camera2CameraImpl: {Camera@3ef78de[id=0]} Resetting Capture Session
+12-11 22:08:46.299  8028  8028 D StreamStateObserver: Update Preview stream state to IDLE
+12-11 22:08:46.299  8028  8272 D Camera2CameraImpl: {Camera@3ef78de[id=0]} Skipping Capture Session state check due to current camera state: CLOSING and previous session status: false
+12-11 22:08:46.299  8028  8272 D Camera2CameraImpl: {Camera@3ef78de[id=0]} Releasing session in state CLOSING
+12-11 22:08:46.299  8028  8272 D SyncCaptureSessionImpl: [androidx.camera.camera2.internal.SynchronizedCaptureSessionImpl@9bd1125] Session call super.close()
+12-11 22:08:46.301  8028  8272 D UseCaseAttachState: Active and attached use case: [] for camera: 0
+12-11 22:08:46.301  8028  8072 D StepCounter: StepCounter: disable - unregister listener
+12-11 22:08:46.301  8028  8272 D CaptureSession: onSessionFinished()
+12-11 22:08:46.301  8028  8072 D DeviceOrientation: DeviceOrientation - unregistering rotation vector sensor
+12-11 22:08:46.305  8028  8272 D Camera2CameraImpl: {Camera@3ef78de[id=0]} closing camera
+12-11 22:08:46.334  8028  8028 D LocationUpdateManager: Request to stop location updates submitted
+12-11 22:08:46.334  8028  8028 D LocationUpdateManager: Request to stop location update honored
+12-11 22:08:46.335  8028  8028 D LocationDataCapturer: Convergence: Tree capture turned off
+12-11 22:08:46.346  8028  8028 W ScreenFlashWrapper: completePendingScreenFlashClear: none pending!
+12-11 22:08:46.346  8028  8028 D ImageCapture: clearPipeline
+12-11 22:08:46.346  8028  8028 D DeferrableSurface: surface closed,  useCount=1 closed=true androidx.camera.core.impl.ImmediateSurface@9bc50eb
+12-11 22:08:46.346  8028  8028 D DeferrableSurface: surface closed,  useCount=2 closed=true androidx.camera.core.SurfaceRequest$2@595b9b7
+12-11 22:08:46.347  8028  8028 D DeferrableSurface: surface closed,  useCount=0 closed=true androidx.camera.core.processing.SurfaceEdge$SettableSurface@e774adb
+12-11 22:08:46.347  8028  8028 D DeferrableSurface: Surface terminated[total_surfaces=2, used_surfaces=2](androidx.camera.core.processing.SurfaceEdge$SettableSurface@e774adb}
+12-11 22:08:46.347  8028  8028 D DeferrableSurface: use count-1,  useCount=1 closed=true androidx.camera.core.SurfaceRequest$2@595b9b7
+12-11 22:08:46.376  8028  8028 W LifecycleCameraRepository: Attempt to unbind use cases from an invalid camera.
+12-11 22:08:46.376  8028  8028 W LifecycleCameraRepository: Attempt to unbind use cases from an invalid camera.
+12-11 22:08:46.446  8028  8277 D Camera2PresenceSrc: System onCameraAvailable: 0
+12-11 22:08:46.446  8028  8277 D Camera2PresenceSrc: [FetchData] Refreshed camera list: CameraIdentifier{cameraIds=0}, CameraIdentifier{cameraIds=1}
+12-11 22:08:46.448  8028  8277 D DeferrableSurface: use count-1,  useCount=0 closed=true androidx.camera.core.SurfaceRequest$2@595b9b7
+12-11 22:08:46.448  8028  8277 D DeferrableSurface: Surface no longer in use[total_surfaces=2, used_surfaces=1](androidx.camera.core.SurfaceRequest$2@595b9b7}
+12-11 22:08:46.448  8028  8277 D DeferrableSurface: Surface terminated[total_surfaces=1, used_surfaces=1](androidx.camera.core.SurfaceRequest$2@595b9b7}
+12-11 22:08:46.448  8028  8277 D DeferrableSurface: use count-1,  useCount=0 closed=true androidx.camera.core.impl.ImmediateSurface@9bc50eb
+12-11 22:08:46.448  8028  8277 D DeferrableSurface: Surface no longer in use[total_surfaces=1, used_surfaces=0](androidx.camera.core.impl.ImmediateSurface@9bc50eb}
+12-11 22:08:46.448  8028  8277 D DeferrableSurface: Surface terminated[total_surfaces=0, used_surfaces=0](androidx.camera.core.impl.ImmediateSurface@9bc50eb}
+12-11 22:08:46.448  8028  8028 D TextureViewImpl: Safe to release surface.
+12-11 22:08:46.448  8028  8277 D Camera2CameraImpl: {Camera@3ef78de[id=0]} CameraDevice.onClosed()
+12-11 22:08:46.448  8028  8028 D TextureViewImpl: SurfaceTexture about to manually be destroyed
+12-11 22:08:46.448  8028  8277 D Camera2CameraImpl: {Camera@3ef78de[id=0]} Transitioning camera internal state: CLOSING --> INITIALIZED
+12-11 22:08:46.449  8028  8277 D CameraStateRegistry: Recalculating open cameras:
+12-11 22:08:46.449  8028  8277 D CameraStateRegistry: Camera                                       State                 
+12-11 22:08:46.449  8028  8277 D CameraStateRegistry: -------------------------------------------------------------------
+12-11 22:08:46.449  8028  8277 D CameraStateRegistry: Camera@3ef78de[id=0]                         CLOSED                
+12-11 22:08:46.449  8028  8277 D CameraStateRegistry: Camera@556d3db[id=1]                         CLOSED                
+12-11 22:08:46.449  8028  8277 D CameraStateRegistry: -------------------------------------------------------------------
+12-11 22:08:46.449  8028  8277 D CameraStateRegistry: Open count: 0 (Max allowed: 1)
+12-11 22:08:46.449  8028  8277 D CameraStateMachine: New public camera state CameraState{type=CLOSED, error=null} from CLOSED and null
+12-11 22:08:46.449  8028  8277 D CameraStateMachine: Publishing new public camera state CameraState{type=CLOSED, error=null}
+12-11 22:08:46.449  8028  8277 D SyncCaptureSessionImpl: [androidx.camera.camera2.internal.SynchronizedCaptureSessionImpl@9bd1125] onClosed()
