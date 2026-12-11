@@ -1,0 +1,228 @@
+1
+00:00:00,000 --> 00:00:02,024
+Launch app "org.greenstand.android.TreeTracker.debug"
+
+2
+00:00:02,024 --> 00:00:04,021
+Wait until id: LanguageOption_ENGLISH is visible
+
+3
+00:00:04,021 --> 00:00:05,218
+Tap on id: LanguageOption_ENGLISH
+
+4
+00:00:05,218 --> 00:00:06,347
+Tap on id: ArrowForwardButton
+
+5
+00:00:06,347 --> 00:00:07,490
+Tap on id: PrivacyPolicyCloseButton
+
+6
+00:00:07,490 --> 00:00:08,575
+Tap on id: PhoneCredentialButton
+
+7
+00:00:08,575 --> 00:00:09,644
+Tap on id: PhoneField
+
+8
+00:00:09,644 --> 00:00:10,644
+Input text 5551230001
+
+9
+00:00:10,644 --> 00:00:11,645
+Hide keyboard
+
+10
+00:00:11,645 --> 00:00:12,702
+Tap on id: ArrowForwardButton
+
+11
+00:00:12,702 --> 00:00:13,820
+Tap on id: FirstNameField
+
+12
+00:00:13,820 --> 00:00:14,820
+Input text Ada
+
+13
+00:00:14,820 --> 00:00:14,862
+Assert that "Ada", id: FirstNameField is visible
+
+14
+00:00:14,862 --> 00:00:16,008
+Tap on id: LastNameField
+
+15
+00:00:16,008 --> 00:00:17,009
+Input text Admin
+
+16
+00:00:17,009 --> 00:00:17,048
+Assert that "Admin", id: LastNameField is visible
+
+17
+00:00:17,048 --> 00:00:18,049
+Hide keyboard
+
+18
+00:00:18,049 --> 00:00:19,104
+Tap on id: ArrowForwardButton
+
+19
+00:00:19,104 --> 00:00:20,962
+Tap on id: TutorialDoneButton
+
+20
+00:00:20,962 --> 00:00:22,137
+Tap on id: CaptureButton
+
+21
+00:00:22,137 --> 00:00:22,148
+Wait until id: ApproveButton is visible
+
+22
+00:00:22,148 --> 00:00:23,255
+Tap on id: ApproveButton
+
+23
+00:00:23,255 --> 00:00:23,273
+Wait until id: TrackButton is visible
+
+24
+00:00:23,273 --> 00:00:24,378
+Tap on id: SettingsButton
+
+25
+00:00:24,378 --> 00:00:25,496
+Tap on id: SettingsProfile
+
+26
+00:00:25,496 --> 00:00:26,610
+Tap on id: UserButton_5551230001
+
+27
+00:00:26,610 --> 00:00:27,728
+Tap on id: ArrowForwardButton
+
+28
+00:00:27,728 --> 00:00:27,739
+Assert that "Ada", id: ProfileFirstName is visible
+
+29
+00:00:27,739 --> 00:00:28,842
+Tap on id: EditProfileButton
+
+30
+00:00:28,842 --> 00:00:29,855
+Scroll DOWN until id: ProfileFirstName is visible
+
+31
+00:00:29,855 --> 00:00:30,919
+Tap on id: ProfileFirstName
+
+32
+00:00:30,919 --> 00:00:31,920
+Erase 50 characters
+
+33
+00:00:31,920 --> 00:00:32,921
+Input text Grace
+
+34
+00:00:32,921 --> 00:00:32,963
+Assert that "Grace", id: ProfileFirstName is visible
+
+35
+00:00:32,963 --> 00:00:33,964
+Scroll DOWN until id: ProfileLastName is visible
+
+36
+00:00:33,964 --> 00:00:35,085
+Tap on id: ProfileLastName
+
+37
+00:00:35,085 --> 00:00:36,086
+Erase 50 characters
+
+38
+00:00:36,086 --> 00:00:37,087
+Input text Hopper
+
+39
+00:00:37,087 --> 00:00:37,135
+Assert that "Hopper", id: ProfileLastName is visible
+
+40
+00:00:37,135 --> 00:00:38,135
+Hide keyboard
+
+41
+00:00:38,135 --> 00:00:39,151
+Scroll DOWN until id: SaveProfileButton is visible
+
+42
+00:00:39,151 --> 00:00:40,215
+Tap on id: SaveProfileButton
+
+43
+00:00:40,215 --> 00:00:40,229
+Assert that id: SaveProfileButton is not visible
+
+44
+00:00:40,229 --> 00:00:41,230
+Scroll UP until "Grace", id: ProfileFirstName is visible
+
+45
+00:00:41,230 --> 00:00:42,231
+Stop app "org.greenstand.android.TreeTracker.debug"
+
+46
+00:00:42,231 --> 00:00:44,117
+Launch app "org.greenstand.android.TreeTracker.debug"
+
+47
+00:00:44,117 --> 00:00:46,328
+Wait until id: TrackButton is visible
+
+48
+00:00:46,328 --> 00:00:47,462
+Tap on id: SettingsButton
+
+49
+00:00:47,462 --> 00:00:48,591
+Tap on id: SettingsProfile
+
+50
+00:00:48,591 --> 00:00:49,708
+Tap on id: UserButton_5551230001
+
+51
+00:00:49,708 --> 00:00:50,821
+Tap on id: ArrowForwardButton
+
+52
+00:00:50,821 --> 00:00:51,833
+Scroll DOWN until "Grace", id: ProfileFirstName is visible
+
+53
+00:00:51,833 --> 00:00:52,834
+Scroll DOWN until id: ProfileLastName is visible
+
+54
+00:00:52,834 --> 00:00:52,858
+Assert that "Hopper", id: ProfileLastName is visible
+
+55
+00:00:52,858 --> 00:00:53,858
+Scroll DOWN until id: ProfileWallet is visible
+
+56
+00:00:53,858 --> 00:00:53,869
+Assert that "5551230001", id: ProfileWallet is visible
+
+57
+00:00:53,869 --> 00:00:53,998
+Take screenshot step-35-end-assertVisible-ProfileWallet
+
