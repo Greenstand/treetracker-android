@@ -111,6 +111,8 @@ object TestTags {
     const val SYNC_OVERLAY_ERROR = "SyncOverlayError"
     const val SENSOR_OVERLAY = "SensorOverlay"
     const val ORG_OVERRIDES_SWITCH = "OrgOverridesSwitch"
+    const val CURRENT_ORG_ID = "CurrentOrgId"
+    const val CURRENT_ORG_NAME = "CurrentOrgName"
     const val ORG_OVERRIDES_RESET = "OrgOverridesReset"
     const val ORG_OVERRIDE_WALLET = "OrgOverrideWallet"
     const val ORG_OVERRIDES_SETUP_FLOW = "OrgOverridesSetupFlow"

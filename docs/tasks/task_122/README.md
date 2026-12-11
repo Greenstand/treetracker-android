@@ -217,6 +217,22 @@ The 4 are again the files this branch changes on purpose. `ktlintCheck`, `detekt
 comments is in `removed-in-merge-of-1471.tsv`; several say why a debug-only switch exists, which
 #1471's own notes (`docs/tasks/task_118`) are the place for.
 
+## Merge of master on 11 Dec
+
+Master gained #1475 (verified App Links for org links). It edited three files next to comments
+this branch had removed, so git reported conflicts in `InstallReferrerOrg.kt`, `OrgRepo.kt` and
+`OrgDeepLink.kt`. They were not resolved by hand: master's version of each was taken whole, then
+`strip --keep-headers` and `ktlintFormat` as before (12 comments went: 2, 9 and 1).
+
+```
+$ docs/tasks/task_122/tools/kotlin-comments.sh verify origin/master
+verified 515 files, 406295 significant tokens, 4 failures
+```
+
+The 4 are again the files this branch changes on purpose. `ktlintCheck`, `detekt` and the
+organization and navigation unit tests pass. The removed comments' text is in
+`removed-in-merge-of-1475.tsv`.
+
 ## Compiled code: master against this branch (3 Dec)
 
 The end-to-end job failed on its first attempt three times on this PR (E10 once, an H2 camera
