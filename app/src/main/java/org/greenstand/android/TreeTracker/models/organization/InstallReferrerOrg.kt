@@ -32,7 +32,7 @@ data class OrgLink(
 /**
  * The org a planter was invited to, from the Play install referrer.
  *
- * The app:// deep link cannot carry it: it never reaches a device without the app.
+ * The org App Link cannot carry it: it never reaches the app on a device without it.
  * Read once, so a later org switch is not overwritten.
  */
 class InstallReferrerOrgProvider(

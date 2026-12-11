@@ -25,5 +25,6 @@ tree-height org-tree-height.yaml
 force-note org-force-note.yaml
 wallet-select org-wallet-select.yaml
 session-note org-process-death-session-note.yaml
+app-link org-app-link.yaml
 EOF
 exit $FAILED
