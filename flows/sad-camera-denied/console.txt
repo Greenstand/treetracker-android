@@ -1,0 +1,43 @@
+▶ H2 Camera denied on capture on sdk gphone64 x86 64
+  ✓ Launch app "org.greenstand.android.TreeTracker.debug"  5.4s
+    ✓ Wait until id: LanguageOption_ENGLISH is visible  3.2s
+    ✓ Tap on id: LanguageOption_ENGLISH  569ms
+    ✓ Tap on id: ArrowForwardButton  793ms
+    ✓ Tap on id: PrivacyPolicyCloseButton  1.2s
+    ○ Run flow when "${CREDENTIAL == 'Email'}" is true  12ms
+      ✓ Tap on id: PhoneCredentialButton  1.2s
+      ✓ Tap on id: PhoneField  264ms
+    ✓ Run flow when "${CREDENTIAL != 'Email'}" is true  2.3s
+    ✓ Input text 5551230001  1.0s
+    ✓ Hide keyboard  139ms
+    ✓ Tap on id: ArrowForwardButton  166ms
+    ✓ Tap on id: FirstNameField  1.1s
+    ✓ Input text Ada  924ms
+    ✓ Tap on id: LastNameField  373ms
+    ✓ Input text Admin  543ms
+    ✓ Hide keyboard  72ms
+    ✓ Tap on id: ArrowForwardButton  184ms
+    ✓ Tap on id: TutorialDoneButton  2.1s
+    ✓ Tap on id: CaptureButton  672ms
+    ✓ Wait until id: ApproveButton is visible  20ms
+    ✓ Tap on id: ApproveButton  202ms
+    ✓ Wait until id: TrackButton is visible  14ms
+  ✓ Run Sign up  25.6s
+  ✓ Set permissions  2.6s
+  ✓ Launch app "org.greenstand.android.TreeTracker.debug"  3.3s
+  ✓ Wait until id: permission_deny_button is visible  1.1s
+  ✓ Tap on id: permission_deny_button  290ms
+  ✓ Wait until id: TrackButton is visible  986ms
+  ✓ Tap on id: TrackButton  419ms
+  ✓ Tap on id: UserButton_5551230001  339ms
+  ✓ Tap on id: ArrowForwardButton  298ms
+  ✓ Tap on id: ArrowForwardButton  208ms
+  ✓ Wait until id: permission_deny_and_dont_ask_again_button is visible  777ms
+  ✓ Press back  35ms
+  ✓ Tap on id: TutorialDoneButton  167ms
+  ✓ Assert that id: CameraRationaleDialog is visible  7ms
+  ✓ Take screenshot step-15-end-assertVisible-CameraRationaleDialog  165ms
+✓ H2 Camera denied on capture passed in 52.2s
+  video: build/flow-results/flows/sad-camera-denied/tb/H2_Camera_denied_on_capture/recording.mp4
+
+1 passed in 55.5s
