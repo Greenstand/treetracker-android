@@ -38,6 +38,7 @@ class SessionUploader(
                     originUserId = session.originUserId,
                     targetWallet = session.destinationWallet,
                     organization = session.organization ?: "",
+                    organizationId = session.organizationId,
                     deviceConfigId = dao.getDeviceConfigById(session.deviceConfigId!!)!!.uuid,
                 )
             }

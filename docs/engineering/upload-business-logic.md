@@ -22,3 +22,12 @@ The uploaders (`TreeUploader`, `PlanterUploader`, `SessionUploader`) follow a si
 5. Upload the JSON bundle to AWS S3 using `ObjectStorageClient`
 6. Update local data with bundle ID and mark it as uploaded
 7. Delete uploaded local image files (if applicable)
+
+## Session Org Id
+
+Each session bundle entry carries `organization_id`: the `org_id` of the org link the session was
+captured for, as a string exactly as it appears in the link (today a numeric legacy org id such as
+`"109288091"`). It's `null` when no org link was opened, or when the planter typed or picked an org
+name that differs from the link's org (interim rule for Greenstand/treetracker#21). The id is
+decided when the session starts and stored in `session.organization_id` (schema 10). See
+[task 120](../tasks/task_120/README.md).
