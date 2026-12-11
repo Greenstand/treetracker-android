@@ -26,12 +26,6 @@ internal object OrgAppLink {
     const val ORG_NAME_PARAM = "org_name"
 }
 
-/**
- * Parses an org link from the launching intent into the start route. The verified App Link
- * ([OrgAppLink]) is the only link the app accepts. Navigation 3 has no built-in deep
- * link support, so this replaces the Nav2 `navDeepLink` on the splash destination. Handled at
- * cold start only, matching the pre-migration behavior.
- */
 fun parseStartRoute(intent: Intent?): SplashRoute {
     val uri = intent?.data ?: return SplashRoute()
     if (!uri.isOrgAppLink()) return SplashRoute()
