@@ -1,6 +1,6 @@
 # A6: back from signup. System back on the credential step returns to the language picker, the
-# on-screen back arrow on the name step returns to the credential step, and system back on the
-# name step leaves signup for the language picker.
+# on-screen back arrow and system back on the name step both return to the credential step with the
+# number still filled in (#1412).
 appId: org.greenstand.android.TreeTracker.debug
 name: A6 Back from signup
 tags: [signup]
@@ -28,8 +28,9 @@ tags: [signup]
 - tapOn: {id: ArrowBackButton}
 - assertVisible: {id: PhoneField, text: "5551230001"}
 - assertNotVisible: {id: FirstNameField}
-# System back on the name step leaves signup.
+# System back on the name step does the same.
 - tapOn: {id: ArrowForwardButton}
 - assertVisible: {id: FirstNameField}
 - back
-- assertVisible: {id: LanguageOption_ENGLISH}
+- assertVisible: {id: PhoneField, text: "5551230001"}
+- assertNotVisible: {id: FirstNameField}
