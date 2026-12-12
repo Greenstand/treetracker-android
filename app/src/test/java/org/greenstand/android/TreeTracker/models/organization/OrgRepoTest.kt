@@ -30,12 +30,14 @@ import kotlinx.serialization.json.Json
 import org.greenstand.android.TreeTracker.MainCoroutineRule
 import org.greenstand.android.TreeTracker.database.TreeTrackerDAO
 import org.greenstand.android.TreeTracker.database.entity.OrganizationEntity
+import org.greenstand.android.TreeTracker.preferences.PrefKey
 import org.greenstand.android.TreeTracker.preferences.Preferences
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 @ExperimentalCoroutinesApi
@@ -357,5 +359,58 @@ class OrgRepoTest {
             val result = orgRepo.addMinimalOrg("err-id", "ErrOrg")
 
             assertFalse(result)
+        }
+
+    @Test
+    fun `WHEN the current org came from an install link THEN it binds`() =
+        runTest {
+            every { prefs.getString(match { it.path.endsWith("current-org") }, any()) } returns "42"
+            every { prefs.getString(match { it.path.endsWith("linked-org") }, any()) } returns "42"
+            coEvery { dao.getOrg("42") } returns createOrgEntity(id = "42", name = "Acme Trees")
+
+            orgRepo = createOrgRepo()
+            orgRepo.init()
+
+            assertEquals(42, orgRepo.bindableOrgId())
+        }
+
+    @Test
+    fun `WHEN the user picked an org other than the linked one THEN nothing binds`() =
+        runTest {
+            every { prefs.getString(match { it.path.endsWith("current-org") }, any()) } returns "7"
+            every { prefs.getString(match { it.path.endsWith("linked-org") }, any()) } returns "42"
+            coEvery { dao.getOrg("7") } returns createOrgEntity(id = "7", name = "Other Org")
+
+            orgRepo = createOrgRepo()
+            orgRepo.init()
+
+            assertNull(orgRepo.bindableOrgId())
+        }
+
+    @Test
+    fun `WHEN no install link brought an org in THEN nothing binds`() =
+        runTest {
+            every { prefs.getString(match { it.path.endsWith("current-org") }, any()) } returns "7"
+            every { prefs.getString(match { it.path.endsWith("linked-org") }, any()) } returns null
+            coEvery { dao.getOrg("7") } returns createOrgEntity(id = "7", name = "Other Org")
+
+            orgRepo = createOrgRepo()
+            orgRepo.init()
+
+            assertNull(orgRepo.bindableOrgId())
+        }
+
+    @Test
+    fun `WHEN an org arrives from an install link THEN it is recorded as linked`() =
+        runTest {
+            val writtenKeys = mutableListOf<PrefKey>()
+            every { mockEditor.putString(capture(writtenKeys), any()) } returns mockEditor
+            coEvery { dao.getOrg("42") } returns createOrgEntity(id = "42", name = "Acme Trees")
+
+            orgRepo = createOrgRepo()
+            val added = orgRepo.addMinimalOrg("42", "Acme Trees")
+
+            assertTrue(added)
+            assertTrue(writtenKeys.any { it.path.endsWith("linked-org") })
         }
 }
