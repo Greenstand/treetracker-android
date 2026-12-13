@@ -1,0 +1,50 @@
+▶ E10 Edit profile name on sdk gphone64 x86 64
+  ✓ Launch app "org.greenstand.android.TreeTracker.debug"  6.1s
+    log: the screen changed without the device reporting it (found by a re-read after 1.5s of silence); waits on this app may be slower
+    ✓ Wait until id: LanguageOption_ENGLISH is visible  3.0s
+    ✓ Tap on id: LanguageOption_ENGLISH  1.2s
+    ✓ Tap on id: ArrowForwardButton  419ms
+    ✓ Tap on id: PrivacyPolicyCloseButton  2.6s
+    ○ Run flow when "${CREDENTIAL == 'Email'}" is true  17ms
+      ✓ Tap on id: PhoneCredentialButton  1.1s
+      ✓ Tap on id: PhoneField  899ms
+    ✓ Run flow when "${CREDENTIAL != 'Email'}" is true  2.0s
+    ✓ Input text 5551230001  1.0s
+    ✓ Hide keyboard  114ms
+    ✓ Tap on id: ArrowForwardButton  243ms
+    ✓ Tap on id: FirstNameField  821ms
+    ✓ Input text Ada  655ms
+    ✓ Tap on id: LastNameField  1.2s
+    ✓ Input text Admin  422ms
+    ✓ Hide keyboard  74ms
+    ✓ Tap on id: ArrowForwardButton  302ms
+    ✓ Tap on id: TutorialDoneButton  2.3s
+    ✓ Tap on id: CaptureButton  878ms
+    ✓ Wait until id: ApproveButton is visible  52ms
+    ✓ Tap on id: ApproveButton  326ms
+    ✓ Wait until id: TrackButton is visible  258ms
+  ✓ Run Sign up  18.1s
+  ✓ Tap on id: SettingsButton  449ms
+  ✓ Tap on id: SettingsProfile  989ms
+  ✓ Tap on id: UserButton_5551230001  1.2s
+  ✓ Tap on id: ArrowForwardButton  1.3s
+  ✓ Assert that "Ada", id: ProfileFirstName is visible  14ms
+  ✓ Tap on id: EditProfileButton  1.1s
+  ✓ Scroll DOWN until id: ProfileFirstName is visible  186ms
+  ✓ Tap on id: ProfileFirstName  338ms
+  ✓ Erase 50 characters  347ms
+  ✓ Input text Grace  467ms
+  ✓ Scroll DOWN until id: ProfileLastName is visible  53ms
+  ✓ Tap on id: ProfileLastName  223ms
+  ✓ Erase 50 characters  1.2s
+  ✓ Input text Hopper  432ms
+  ✓ Hide keyboard  68ms
+  ✓ Scroll DOWN until id: SaveProfileButton is visible  190ms
+  ✓ Tap on id: SaveProfileButton  1.1s
+  ✗ Assert that id: SaveProfileButton is not visible  17.0s
+      Assertion is false: id: SaveProfileButton is not visible
+✗ E10 Edit profile name failed in 50.8s on sdk gphone64 x86 64
+  Assertion is false: id: SaveProfileButton is not visible
+  debug: build/flow-results/flows/settings-profile-edit/tb/E10_Edit_profile_name (log.txt: what tb did, step by step)
+
+0 passed, 1 failed in 54.1s

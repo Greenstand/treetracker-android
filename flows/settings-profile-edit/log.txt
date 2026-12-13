@@ -1,0 +1,230 @@
+   0.000s tb 0.6.3: "E10 Edit profile name" (/home/runner/work/treetracker-android/treetracker-android/e2e/flows/settings-profile-edit.yaml)
+   0.001s device: android sdk gphone64 x86 64 (emulator-5554)
+   0.002s ▶ Launch app "org.greenstand.android.TreeTracker.debug"  (settings-profile-edit.yaml:9)
+   6.087s ✓ Launch app "org.greenstand.android.TreeTracker.debug"  6084 ms
+   6.087s ▶ Run Sign up  (settings-profile-edit.yaml:10)
+   6.087s   ▶ Wait until id: LanguageOption_ENGLISH is visible  (signup.yaml:6)
+   7.031s     snapshot history: screen context changed; discarding 1 snapshots
+   8.665s     no change reported by the device for 1.5s while looking for id: LanguageOption_ENGLISH: reading the screen again
+   9.127s     snapshot history: screen context changed; discarding 1 snapshots
+   9.127s     log: the screen changed without the device reporting it (found by a re-read after 1.5s of silence); waits on this app may be slower
+   9.127s     found id: LanguageOption_ENGLISH: View #LanguageOption_ENGLISH [82,224][238,304], after 3040 ms and 3 reads
+   9.127s   ✓ Wait until id: LanguageOption_ENGLISH is visible  3040 ms
+   9.127s   ▶ Tap on id: LanguageOption_ENGLISH  (signup.yaml:9)
+   9.127s     found id: LanguageOption_ENGLISH: View #LanguageOption_ENGLISH [82,224][238,304]
+   9.234s     found id: LanguageOption_ENGLISH: View #LanguageOption_ENGLISH [82,224][238,304]
+   9.234s     it was moving: at rest after 106 ms at [82,224][238,304]
+  10.317s     tap at (160, 264): nothing changed (sent in 69 ms, waited 1000 ms)
+  10.318s   ✓ Tap on id: LanguageOption_ENGLISH  1190 ms
+  10.318s   ▶ Tap on id: ArrowForwardButton  (signup.yaml:10)
+  10.377s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  10.457s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  10.737s     tap at (264, 572): the screen changed (sent in 68 ms, waited 200 ms)
+  10.737s   ✓ Tap on id: ArrowForwardButton  419 ms
+  10.737s   ▶ Tap on id: PrivacyPolicyCloseButton  (signup.yaml:11)
+  10.919s     waited 181 ms for the last action's change to settle
+  11.772s     snapshot history: screen context changed; discarding 2 snapshots
+  11.773s     found id: PrivacyPolicyCloseButton: View #PrivacyPolicyCloseButton [135,547][185,595]
+  11.959s     waited 186 ms for a still screen
+  12.334s     found id: PrivacyPolicyCloseButton: View #PrivacyPolicyCloseButton [135,547][185,595]
+  13.360s     tap at (160, 571): nothing changed (sent in 12 ms, waited 1000 ms)
+  13.360s   ✓ Tap on id: PrivacyPolicyCloseButton  2622 ms
+  13.360s   ▶ Run flow when "${CREDENTIAL == 'Email'}" is true  (signup.yaml:12)
+  13.378s     condition not met ("${CREDENTIAL == 'Email'}" is true): skipped
+  13.378s   ○ Run flow when "${CREDENTIAL == 'Email'}" is true  17 ms
+  13.378s   ▶ Run flow when "${CREDENTIAL != 'Email'}" is true  (signup.yaml:17)
+  13.378s     ▶ Tap on id: PhoneCredentialButton  (signup.yaml:20)
+  13.417s       snapshot history: screen context changed; discarding 1 snapshots
+  13.417s       found id: PhoneCredentialButton: View #PhoneCredentialButton [28,219][148,269]
+  13.493s       found id: PhoneCredentialButton: View #PhoneCredentialButton [28,219][148,269]
+  14.517s       tap at (88, 244): nothing changed (sent in 12 ms, waited 1002 ms)
+  14.517s     ✓ Tap on id: PhoneCredentialButton  1139 ms
+  14.517s     ▶ Tap on id: PhoneField  (signup.yaml:21)
+  14.550s       found id: PhoneField: EditText #PhoneField [24,285][296,341]
+  14.616s       found id: PhoneField: EditText #PhoneField [24,285][296,341]
+  15.417s       tap at (160, 313): the screen changed (sent in 79 ms, waited 709 ms)
+  15.417s     ✓ Tap on id: PhoneField  899 ms
+  15.417s   ✓ Run flow when "${CREDENTIAL != 'Email'}" is true  2039 ms
+  15.417s   ▶ Input text ${IDENTIFIER}  (signup.yaml:22)
+  15.538s     waited 120 ms for the last action's change to settle
+  15.538s     typing 10 characters
+  16.451s     typed with device verification: the screen changed (sent in 751 ms, waited 150 ms)
+  16.452s   ✓ Input text 5551230001  1034 ms
+  16.452s   ▶ Hide keyboard  (signup.yaml:23)
+  16.566s     snapshot history: screen context changed; discarding 1 snapshots
+  16.566s   ✓ Hide keyboard  114 ms
+  16.566s   ▶ Tap on id: ArrowForwardButton  (signup.yaml:24)
+  16.566s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  16.674s     waited 107 ms for a still screen
+  16.728s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  16.810s     tap at (264, 572): the screen changed (sent in 13 ms, waited 64 ms)
+  16.810s   ✓ Tap on id: ArrowForwardButton  243 ms
+  16.810s   ▶ Tap on id: FirstNameField  (signup.yaml:25)
+  16.948s     waited 137 ms for the last action's change to settle
+  16.989s     snapshot history: screen context changed; discarding 1 snapshots
+  16.989s     found id: FirstNameField: EditText #FirstNameField [12,199][308,255]
+  17.041s     found id: FirstNameField: EditText #FirstNameField [12,199][308,255]
+  17.099s     found id: FirstNameField: EditText #FirstNameField [12,199][308,255]
+  17.632s     tap at (160, 227): the screen changed (sent in 13 ms, waited 514 ms)
+  17.632s   ✓ Tap on id: FirstNameField  821 ms
+  17.632s   ▶ Input text ${FIRST_NAME}  (signup.yaml:26)
+  17.765s     waited 133 ms for the last action's change to settle
+  17.766s     typing 3 characters
+  18.287s     typed with device verification: nothing changed (sent in 103 ms, waited 300 ms)
+  18.287s   ✓ Input text Ada  655 ms
+  18.287s   ▶ Tap on id: LastNameField  (signup.yaml:27)
+  18.341s     snapshot history: screen context changed; discarding 1 snapshots
+  18.343s     found id: LastNameField: EditText #LastNameField [12,287][308,343]
+  18.378s     found id: LastNameField: EditText #LastNameField [12,287][308,343]
+  18.461s     found id: LastNameField: EditText #LastNameField [12,287][308,343]
+  18.461s     it was moving: at rest after 82 ms at [12,287][308,343]
+  19.528s     tap at (160, 315): nothing changed (sent in 11 ms, waited 1051 ms)
+  19.528s   ✓ Tap on id: LastNameField  1240 ms
+  19.528s   ▶ Input text ${LAST_NAME}  (signup.yaml:28)
+  19.578s     typing 5 characters
+  19.950s     typed with device verification: nothing changed (sent in 68 ms, waited 300 ms)
+  19.950s   ✓ Input text Admin  422 ms
+  19.950s   ▶ Hide keyboard  (signup.yaml:29)
+  20.025s     snapshot history: screen context changed; discarding 2 snapshots
+  20.025s   ✓ Hide keyboard  74 ms
+  20.025s   ▶ Tap on id: ArrowForwardButton  (signup.yaml:30)
+  20.025s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  20.132s     waited 107 ms for a still screen
+  20.187s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  20.327s     tap at (264, 572): the screen changed (sent in 23 ms, waited 111 ms)
+  20.327s   ✓ Tap on id: ArrowForwardButton  302 ms
+  20.327s   ▶ Tap on id: TutorialDoneButton  (signup.yaml:31)
+  20.454s     waited 127 ms for the last action's change to settle
+  20.859s     snapshot history: screen context changed; discarding 1 snapshots
+  22.383s     snapshot history: screen context changed; discarding 1 snapshots
+  22.383s     found id: TutorialDoneButton: View #TutorialDoneButton [136,450][184,498], after 1928 ms and 2 reads
+  22.452s     found id: TutorialDoneButton: View #TutorialDoneButton [136,450][184,498]
+  22.554s     found id: TutorialDoneButton: View #TutorialDoneButton [136,450][184,498]
+  22.650s     tap at (160, 474): the screen changed (sent in 18 ms, waited 47 ms)
+  22.651s     the device's read had no app window yet (the app's window being replaced, or not listed yet); waits for absence do not judge on it
+  22.651s     the device's window list lacked window 12, which had just opened, and held the screen before it; a read past the accessibility cache found it
+  22.651s   ✓ Tap on id: TutorialDoneButton  2323 ms
+  22.651s   ▶ Tap on id: CaptureButton  (signup.yaml:32)
+  22.786s     waited 135 ms for the last action's change to settle
+  22.845s     snapshot history: screen context changed; discarding 1 snapshots
+  22.845s     found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  22.939s     found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  23.530s     tap at (160, 572): the screen changed (sent in 18 ms, waited 473 ms, held 93 ms for its new window to take input)
+  23.530s   ✓ Tap on id: CaptureButton  879 ms
+  23.530s   ▶ Wait until id: ApproveButton is visible  (signup.yaml:33)
+  23.582s     snapshot history: screen context changed; discarding 1 snapshots
+  23.582s     found id: ApproveButton: View #ApproveButton [172,544][232,604]
+  23.583s   ✓ Wait until id: ApproveButton is visible  52 ms
+  23.583s   ▶ Tap on id: ApproveButton  (signup.yaml:36)
+  23.697s     waited 114 ms for the last action's change to settle
+  23.697s     found id: ApproveButton: View #ApproveButton [172,544][232,604]
+  23.786s     found id: ApproveButton: View #ApproveButton [172,544][232,604]
+  23.834s     found id: ApproveButton: View #ApproveButton [172,544][232,604]
+  23.909s     tap at (202, 574): the screen changed (sent in 6 ms, waited 35 ms)
+  23.909s   ✓ Tap on id: ApproveButton  326 ms
+  23.909s   ▶ Wait until id: TrackButton is visible  (signup.yaml:37)
+  24.167s     snapshot history: screen context changed; discarding 1 snapshots
+  24.167s     found id: TrackButton: View #TrackButton [20,473][300,606]
+  24.167s     the device's window list had no readable app window (0 windows without a root); a read past the accessibility cache found app window 10
+  24.167s   ✓ Wait until id: TrackButton is visible  258 ms
+  24.167s ✓ Run Sign up  18080 ms
+  24.167s ▶ Tap on id: SettingsButton  (settings-profile-edit.yaml:13)
+  24.326s   waited 158 ms for the last action's change to settle
+  24.335s   found id: SettingsButton: ImageView "SETTINGS" #SettingsButton [14,43][64,93]
+  24.387s   found id: SettingsButton: ImageView "SETTINGS" #SettingsButton [14,43][64,93]
+  24.437s   found id: SettingsButton: ImageView "SETTINGS" #SettingsButton [14,43][64,93]
+  24.617s   tap at (39, 68): the screen changed (sent in 6 ms, waited 166 ms)
+  24.617s ✓ Tap on id: SettingsButton  449 ms
+  24.617s ▶ Tap on id: SettingsProfile  (settings-profile-edit.yaml:14)
+  24.720s   snapshot history: screen context changed; discarding 1 snapshots
+  24.720s   found id: SettingsProfile: View #SettingsProfile [20,120][300,192]
+  24.848s   waited 128 ms for a still screen
+  24.858s   found id: SettingsProfile: View #SettingsProfile [20,120][300,192]
+  25.607s   tap at (160, 156): the screen changed (sent in 5 ms, waited 738 ms)
+  25.607s ✓ Tap on id: SettingsProfile  989 ms
+  25.607s ▶ Tap on id: UserButton_5551230001  (settings-profile-edit.yaml:15)
+  25.798s   waited 190 ms for the last action's change to settle
+  25.810s   snapshot history: screen context changed; discarding 1 snapshots
+  25.810s   found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  25.861s   found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  25.910s   found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  26.801s   tap at (84, 177): the screen changed (sent in 4 ms, waited 843 ms)
+  26.801s ✓ Tap on id: UserButton_5551230001  1193 ms
+  26.801s ▶ Tap on id: ArrowForwardButton  (settings-profile-edit.yaml:16)
+  26.968s   waited 167 ms for the last action's change to settle
+  26.980s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  27.030s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  27.081s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  28.088s   tap at (264, 572): nothing changed (sent in 3 ms, waited 1000 ms)
+  28.088s ✓ Tap on id: ArrowForwardButton  1287 ms
+  28.088s ▶ Assert that "Ada", id: ProfileFirstName is visible  (settings-profile-edit.yaml:17)
+  28.103s   snapshot history: screen context changed; discarding 2 snapshots
+  28.103s   found "Ada", id: ProfileFirstName: TextView "Ada" #ProfileFirstName [16,513][63,528]
+  28.103s ✓ Assert that "Ada", id: ProfileFirstName is visible  14 ms
+  28.103s ▶ Tap on id: EditProfileButton  (settings-profile-edit.yaml:18)
+  28.103s   found id: EditProfileButton: View #EditProfileButton [82,392][238,472]
+  28.154s   found id: EditProfileButton: View #EditProfileButton [82,392][238,472]
+  29.162s   tap at (160, 432): nothing changed (sent in 4 ms, waited 1000 ms)
+  29.162s ✓ Tap on id: EditProfileButton  1059 ms
+  29.162s ▶ Scroll DOWN until id: ProfileFirstName is visible  (settings-profile-edit.yaml:20)
+  29.256s   drag 1: (160, 487) -> (160, 174); target not on screen yet, 2 texts seen
+  29.349s   in view after 1 swipes, 186 ms: EditText "Ada" #ProfileFirstName [24,224][296,280]
+  29.349s ✓ Scroll DOWN until id: ProfileFirstName is visible  186 ms
+  29.349s ▶ Tap on id: ProfileFirstName  (settings-profile-edit.yaml:22)
+  29.349s   found id: ProfileFirstName: EditText "Ada" #ProfileFirstName [24,224][296,280]
+  29.404s   found id: ProfileFirstName: EditText "Ada" #ProfileFirstName [24,224][296,280]
+  29.688s   tap at (160, 252): the screen changed (sent in 12 ms, waited 225 ms)
+  29.688s ✓ Tap on id: ProfileFirstName  338 ms
+  29.688s ▶ Erase 50 characters  (settings-profile-edit.yaml:23)
+  29.850s   waited 161 ms for the last action's change to settle
+  30.035s   erased up to 50 characters: the screen changed (sent in 108 ms, waited 72 ms)
+  30.035s ✓ Erase 50 characters  347 ms
+  30.035s ▶ Input text Grace  (settings-profile-edit.yaml:24)
+  30.035s   typing 5 characters
+  30.503s   typed with device verification: nothing changed (sent in 157 ms, waited 300 ms)
+  30.503s ✓ Input text Grace  467 ms
+  30.503s ▶ Scroll DOWN until id: ProfileLastName is visible  (settings-profile-edit.yaml:25)
+  30.556s   snapshot history: screen context changed; discarding 3 snapshots
+  30.556s ✓ Scroll DOWN until id: ProfileLastName is visible  53 ms
+  30.556s ▶ Tap on id: ProfileLastName  (settings-profile-edit.yaml:27)
+  30.597s   found id: ProfileLastName: EditText "Admin" #ProfileLastName [24,343][296,399]
+  30.682s   found id: ProfileLastName: EditText "Admin" #ProfileLastName [24,343][296,399]
+  30.682s   it was moving: at rest after 81 ms at [24,343][296,399]
+  30.779s   tap at (160, 371): the screen changed (sent in 8 ms, waited 85 ms)
+  30.779s ✓ Tap on id: ProfileLastName  223 ms
+  30.779s ▶ Erase 50 characters  (settings-profile-edit.yaml:28)
+  30.901s   waited 121 ms for the last action's change to settle
+  32.016s   erased up to 50 characters: the screen changed (sent in 1111 ms, waited 0 ms)
+  32.016s ✓ Erase 50 characters  1237 ms
+  32.016s ▶ Input text Hopper  (settings-profile-edit.yaml:29)
+  32.016s   typing 6 characters
+  32.449s   typed with device verification: nothing changed (sent in 119 ms, waited 300 ms)
+  32.449s ✓ Input text Hopper  432 ms
+  32.449s ▶ Hide keyboard  (settings-profile-edit.yaml:30)
+  32.518s   snapshot history: screen context changed; discarding 1 snapshots
+  32.518s ✓ Hide keyboard  68 ms
+  32.518s ▶ Scroll DOWN until id: SaveProfileButton is visible  (settings-profile-edit.yaml:31)
+  32.605s   drag 1: (160, 487) -> (160, 193); target not on screen yet, 7 texts seen
+  32.708s   in view after 1 swipes, 190 ms: View #SaveProfileButton [85,452][235,512]
+  32.708s ✓ Scroll DOWN until id: SaveProfileButton is visible  190 ms
+  32.708s ▶ Tap on id: SaveProfileButton  (settings-profile-edit.yaml:33)
+  32.708s   found id: SaveProfileButton: View #SaveProfileButton [85,452][235,512]
+  32.760s   found id: SaveProfileButton: View #SaveProfileButton [85,452][235,512]
+  33.768s   tap at (160, 482): nothing changed (sent in 4 ms, waited 1000 ms)
+  33.768s ✓ Tap on id: SaveProfileButton  1059 ms
+  33.768s ▶ Assert that id: SaveProfileButton is not visible  (settings-profile-edit.yaml:34)
+  35.280s   no change reported by the device for 1.5s while waiting for id: SaveProfileButton to go: reading the screen again
+  36.790s   no change reported by the device for 1.5s while waiting for id: SaveProfileButton to go: reading the screen again
+  38.300s   no change reported by the device for 1.5s while waiting for id: SaveProfileButton to go: reading the screen again
+  39.810s   no change reported by the device for 1.5s while waiting for id: SaveProfileButton to go: reading the screen again
+  41.322s   no change reported by the device for 1.5s while waiting for id: SaveProfileButton to go: reading the screen again
+  42.832s   no change reported by the device for 1.5s while waiting for id: SaveProfileButton to go: reading the screen again
+  44.342s   no change reported by the device for 1.5s while waiting for id: SaveProfileButton to go: reading the screen again
+  45.854s   no change reported by the device for 1.5s while waiting for id: SaveProfileButton to go: reading the screen again
+  47.365s   no change reported by the device for 1.5s while waiting for id: SaveProfileButton to go: reading the screen again
+  48.875s   no change reported by the device for 1.5s while waiting for id: SaveProfileButton to go: reading the screen again
+  50.386s   no change reported by the device for 1.5s while waiting for id: SaveProfileButton to go: reading the screen again
+  50.769s   still there after 17000 ms: View #SaveProfileButton [85,452][235,512]
+  50.769s ✗ Assert that id: SaveProfileButton is not visible  17001 ms: Assertion is false: id: SaveProfileButton is not visible
+  50.945s FAILED in 50.769s: Assertion is false: id: SaveProfileButton is not visible
+  50.945s the screen at the failure: screen*.txt, screenshot*.png, hierarchy*.json in this folder
