@@ -26,6 +26,8 @@ data class UserEntity(
     var uuid: String,
     @ColumnInfo(name = "wallet", index = true)
     var wallet: String,
+    @ColumnInfo(name = "organization_id")
+    var organizationId: Int? = null,
     @ColumnInfo(name = "first_name")
     var firstName: String,
     @ColumnInfo(name = "last_name")

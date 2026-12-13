@@ -38,6 +38,7 @@ import org.greenstand.android.TreeTracker.database.entity.SessionEntity
 import org.greenstand.android.TreeTracker.database.entity.UserEntity
 import org.greenstand.android.TreeTracker.models.location.LocationUpdateManager
 import org.greenstand.android.TreeTracker.models.messages.database.MessagesDAO
+import org.greenstand.android.TreeTracker.models.organization.OrgRepo
 import org.greenstand.android.TreeTracker.models.user.User
 import org.greenstand.android.TreeTracker.utilities.TimeProvider
 import org.greenstand.android.TreeTracker.utils.FakeFileGenerator
@@ -77,6 +78,9 @@ class UserRepoTest {
     @MockK(relaxed = true)
     private lateinit var exceptionDataCollector: ExceptionDataCollector
 
+    @MockK(relaxed = true)
+    private lateinit var orgRepo: OrgRepo
+
     private lateinit var userRepo: UserRepo
 
     @Before
@@ -90,6 +94,7 @@ class UserRepoTest {
                 timeProvider = timeProvider,
                 messagesDao = messagesDao,
                 exceptionDataCollector = exceptionDataCollector,
+                orgRepo = orgRepo,
             )
     }
 
@@ -492,6 +497,44 @@ class UserRepoTest {
             userRepo.setPowerUserStatus(userId = 5L, isPowerUser = true)
 
             coVerify(exactly = 0) { dao.updatePowerUserStatus(any(), any()) }
+        }
+
+    @Test
+    fun `WHEN an org binds THEN records its id on the user`() =
+        runTest {
+            every { orgRepo.bindableOrgId() } returns 42
+            val entity = slot<UserEntity>()
+            coEvery { dao.insertUser(capture(entity)) } returns 1L
+
+            userRepo.createUser(
+                firstName = "Test",
+                lastName = "User",
+                phone = "123",
+                email = "test@test.com",
+                wallet = "test-wallet",
+                photoPath = "path",
+            )
+
+            assertEquals(42, entity.captured.organizationId)
+        }
+
+    @Test
+    fun `WHEN no org binds THEN records no org id on the user`() =
+        runTest {
+            every { orgRepo.bindableOrgId() } returns null
+            val entity = slot<UserEntity>()
+            coEvery { dao.insertUser(capture(entity)) } returns 1L
+
+            userRepo.createUser(
+                firstName = "Test",
+                lastName = "User",
+                phone = "123",
+                email = "test@test.com",
+                wallet = "test-wallet",
+                photoPath = "path",
+            )
+
+            assertNull(entity.captured.organizationId)
         }
 
     @Test
