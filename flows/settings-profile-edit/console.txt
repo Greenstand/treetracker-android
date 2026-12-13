@@ -1,0 +1,59 @@
+▶ E10 Edit profile name on sdk gphone64 x86 64
+  ✓ Launch app "org.greenstand.android.TreeTracker.debug"  3.5s
+    ✓ Wait until id: LanguageOption_ENGLISH is visible  2.2s
+    ✓ Tap on id: LanguageOption_ENGLISH  317ms
+    ✓ Tap on id: ArrowForwardButton  508ms
+    ✓ Tap on id: PrivacyPolicyCloseButton  623ms
+    ○ Run flow when "${CREDENTIAL == 'Email'}" is true  233ms
+      ✓ Tap on id: PhoneCredentialButton  1.1s
+      ✓ Tap on id: PhoneField  295ms
+    ✓ Run flow when "${CREDENTIAL != 'Email'}" is true  1.4s
+    ✓ Input text 5551230001  1.5s
+    ✓ Hide keyboard  111ms
+    ✓ Tap on id: ArrowForwardButton  220ms
+    ✓ Tap on id: FirstNameField  488ms
+    ✓ Input text Ada  565ms
+    ✓ Tap on id: LastNameField  197ms
+    ✓ Input text Admin  420ms
+    ✓ Hide keyboard  61ms
+    ✓ Tap on id: ArrowForwardButton  335ms
+    ✓ Tap on id: TutorialDoneButton  1.5s
+    ✓ Tap on id: CaptureButton  913ms
+    ✓ Wait until id: ApproveButton is visible  11ms
+    ✓ Tap on id: ApproveButton  305ms
+    ✓ Wait until id: TrackButton is visible  276ms
+  ✓ Run Sign up  12.2s
+  ✓ Tap on id: SettingsButton  340ms
+  ✓ Tap on id: SettingsProfile  437ms
+  ✓ Tap on id: UserButton_5551230001  496ms
+  ✓ Tap on id: ArrowForwardButton  378ms
+  ✓ Assert that "Ada", id: ProfileFirstName is visible  86ms
+  ✓ Tap on id: EditProfileButton  382ms
+  ✓ Scroll DOWN until id: ProfileFirstName is visible  401ms
+  ✓ Tap on id: ProfileFirstName  149ms
+  ✓ Erase 50 characters  540ms
+  ✓ Input text Grace  247ms
+  ✓ Scroll DOWN until id: ProfileLastName is visible  49ms
+  ✓ Tap on id: ProfileLastName  171ms
+  ✓ Erase 50 characters  399ms
+  ✓ Input text Hopper  199ms
+  ✓ Hide keyboard  90ms
+  ✓ Scroll DOWN until id: SaveProfileButton is visible  199ms
+  ✓ Tap on id: SaveProfileButton  106ms
+  ✓ Assert that id: SaveProfileButton is not visible  163ms
+  ✓ Scroll UP until "Grace", id: ProfileFirstName is visible  17ms
+  ✓ Stop app "org.greenstand.android.TreeTracker.debug"  274ms
+  ✓ Launch app "org.greenstand.android.TreeTracker.debug"  1.5s
+  ✓ Wait until id: TrackButton is visible  1.9s
+  ✓ Tap on id: SettingsButton  152ms
+  ✓ Tap on id: SettingsProfile  629ms
+  ✓ Tap on id: UserButton_5551230001  737ms
+  ✓ Tap on id: ArrowForwardButton  363ms
+  ✓ Scroll DOWN until "Grace", id: ProfileFirstName is visible  482ms
+  ✓ Scroll DOWN until id: ProfileLastName is visible  17ms
+  ✓ Assert that "Hopper", id: ProfileLastName is visible  52ms
+  ✓ Scroll DOWN until id: ProfileWallet is visible  17ms
+  ✓ Assert that "5551230001", id: ProfileWallet is visible  6ms
+✓ E10 Edit profile name passed in 26.7s
+
+1 passed in 28.8s
