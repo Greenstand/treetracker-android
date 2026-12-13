@@ -1,0 +1,42 @@
+{
+  "name": "flow-results-49055705117",
+  "ref": "refs/heads/master",
+  "sha": "88af9123c3fe07880390583e317f633ecc2b501e",
+  "pr": null,
+  "apiLevel": "35",
+  "runId": "49055705117",
+  "runUrl": "https://github.com/Greenstand/treetracker-android/actions/runs/49055705117",
+  "passed": 0,
+  "failed": 1,
+  "recordingsLost": 0,
+  "flows": [
+    {
+      "name": "settings-profile-edit",
+      "file": "e2e/flows/settings-profile-edit.yaml",
+      "status": "failed",
+      "seconds": 36,
+      "steps": null,
+      "error": "type: the field did not show the first key (\"H\") within 3000 ms, and its app sent no accessibility event meanwhile that would prove its UI was running (it may be stalled, and show the key later), so the key was not typed again: a key typed again could go in twice",
+      "screenshots": [
+        "screens/settings-profile-edit/failure.png"
+      ],
+      "video": null,
+      "captions": null,
+      "videoParts": [],
+      "recording": null,
+      "recordingError": null,
+      "tries": 1,
+      "files": [
+        "flows/settings-profile-edit/commands.json",
+        "flows/settings-profile-edit/console.txt",
+        "flows/settings-profile-edit/error.txt",
+        "flows/settings-profile-edit/hierarchy.json",
+        "flows/settings-profile-edit/log.txt",
+        "flows/settings-profile-edit/logcat-app.txt",
+        "flows/settings-profile-edit/logcat.txt",
+        "flows/settings-profile-edit/report.xml",
+        "flows/settings-profile-edit/screen.txt"
+      ]
+    }
+  ]
+}

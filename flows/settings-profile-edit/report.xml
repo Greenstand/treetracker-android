@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<testsuites>
+  <testsuite name="Test Suite" device="sdk gphone64 x86 64" tests="1" failures="1" skipped="0" time="33.043" timestamp="2026-12-13T02:24:58">
+    <testcase id="E10 Edit profile name" name="E10 Edit profile name" classname="E10 Edit profile name" file="e2e/flows/settings-profile-edit.yaml" time="33.043" timestamp="2026-12-13T02:24:22" status="ERROR">
+      <properties>
+        <property name="tags" value="settings"></property>
+      </properties>
+      <failure>type: the field did not show the first key (&#34;H&#34;) within 3000 ms, and its app sent no accessibility event meanwhile that would prove its UI was running (it may be stalled, and show the key later), so the key was not typed again: a key typed again could go in twice</failure>
+    </testcase>
+  </testsuite>
+</testsuites>
