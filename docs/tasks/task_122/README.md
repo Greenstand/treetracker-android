@@ -233,6 +233,21 @@ The 4 are again the files this branch changes on purpose. `ktlintCheck`, `detekt
 organization and navigation unit tests pass. The removed comments' text is in
 `removed-in-merge-of-1475.tsv`.
 
+## Merge of master on 13 Dec
+
+Master gained #1472 (the organization recorded on a planter; database version 10). No conflict.
+It brought 4 comments in `AppDatabase.kt`, `PlanterUploader.kt` and `OrgRepo.kt`, removed with
+the tool as before.
+
+```
+$ docs/tasks/task_122/tools/kotlin-comments.sh verify origin/master
+verified 515 files, 407498 significant tokens, 4 failures
+```
+
+The 4 are again the files this branch changes on purpose. `ktlintCheck`, `detekt`, the database
+tests and the uploader and repository tests #1472 touched pass. The removed comments' text is in
+`removed-in-merge-of-1472.tsv`.
+
 ## Compiled code: master against this branch (3 Dec)
 
 The end-to-end job failed on its first attempt three times on this PR (E10 once, an H2 camera

@@ -99,6 +99,16 @@ class OrgRepo(
             "OrgRepo not initialized. Call init() before accessing currentOrg().",
         )
 
+    fun bindableOrgId(): Int? {
+        val linkedOrgId = prefs.getString(LINKED_ORG_ID_KEY) ?: return null
+        if (baseCurrentOrg().id != linkedOrgId) return null
+        return linkedOrgId.toIntOrNull()
+    }
+
+    private fun rememberLinkedOrg(orgId: String) {
+        prefs.edit().putString(LINKED_ORG_ID_KEY, orgId).commit()
+    }
+
     suspend fun addOrgFromRemoteConfig(
         orgId: String,
         orgName: String,
@@ -125,6 +135,7 @@ class OrgRepo(
             val validatedEntity = validateOrgRoutes(orgEntity)
             dao.insertOrg(validatedEntity)
             setOrg(validatedEntity.id)
+            rememberLinkedOrg(validatedEntity.id)
             Timber.tag(ORG_LINK_TAG).i("Org '$orgName' ($orgId) loaded from Remote Config")
             true
         } catch (e: Exception) {
@@ -160,6 +171,7 @@ class OrgRepo(
                 )
             dao.insertOrg(orgEntity)
             setOrg(orgEntity.id)
+            rememberLinkedOrg(orgEntity.id)
             Timber.tag(ORG_LINK_TAG).i("Minimal org '$orgName' ($orgId) created with default flows")
             true
         } catch (e: Exception) {
@@ -206,5 +218,6 @@ class OrgRepo(
         const val DEFAULT_ORG_ID = "-1"
         private const val ORG_LINK_TAG = "OrgLink"
         private val CURRENT_ORG_ID_KEY = PrefKeys.SYSTEM_SETTINGS + PrefKey("current-org")
+        private val LINKED_ORG_ID_KEY = PrefKeys.SYSTEM_SETTINGS + PrefKey("linked-org")
     }
 }

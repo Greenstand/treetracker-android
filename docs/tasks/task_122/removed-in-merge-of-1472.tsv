@@ -1,0 +1,4 @@
+app/src/main/java/org/greenstand/android/TreeTracker/database/AppDatabase.kt	62	line	plain	// 9 -> 10: user.organization_id, the org id the install link carried
+app/src/main/java/org/greenstand/android/TreeTracker/models/PlanterUploader.kt	158	line	plain	// The sync worker can run on a cold process, where init() has not happened.
+app/src/main/java/org/greenstand/android/TreeTracker/models/organization/OrgRepo.kt	102	kdoc	kdoc	/**\n     * The org id a planter binds to at signup, or null when nothing should bind.\n     *\n     * Only an org an install link brought in binds. Picking a different org in the\n     * picker drops the id, so the planter arrives unbound and is bound by hand.\n     * Whether the id names a real organization is the transformer's call, not ours.\n     */
+app/src/main/java/org/greenstand/android/TreeTracker/models/organization/OrgRepo.kt	115	kdoc	kdoc	/** Records that this org arrived from an install link, not from the picker. */
