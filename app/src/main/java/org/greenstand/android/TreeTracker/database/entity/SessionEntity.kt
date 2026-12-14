@@ -55,6 +55,8 @@ data class SessionEntity(
     var deviceConfigId: Long? = null,
     @ColumnInfo(name = "note")
     var note: String? = null,
+    @ColumnInfo(name = "organization_id")
+    var organizationId: String? = null,
 ) {
     @PrimaryKey(autoGenerate = true)
     @ColumnInfo(name = "_id")

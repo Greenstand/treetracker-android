@@ -29,4 +29,6 @@ data class SessionRequest(
     val organization: String,
     @SerialName("device_configuration_id")
     val deviceConfigId: String,
+    @SerialName("organization_id")
+    val organizationId: String? = null,
 )

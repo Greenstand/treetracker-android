@@ -73,6 +73,7 @@ class SessionTracker(
     ): SessionEntity =
         withContext(Dispatchers.IO) {
             val userEntity = dao.getUserById(userId) ?: error("Could not find user of id $userId")
+            val organization = organizationName ?: orgRepo.currentOrg().name
 
             SessionEntity(
                 uuid = UUID.randomUUID().toString(),
@@ -81,11 +82,18 @@ class SessionTracker(
                 destinationWallet = userEntity.wallet ?: orgRepo.currentOrg().walletId,
                 startTime = timeProvider.currentTime(),
                 isUploaded = false,
-                organization = organizationName ?: orgRepo.currentOrg().name,
+                organization = organization,
+                organizationId = linkedOrgIdFor(organization),
                 deviceConfigId = dao.getLatestDeviceConfig()!!.id,
                 note = sessionNote,
             ).also { it.id = dao.insertSession(it) }
         }
+
+    private fun linkedOrgIdFor(organization: String?): String? {
+        val linkedOrg = orgRepo.baseCurrentOrg()
+        if (linkedOrg.id == OrgRepo.DEFAULT_ORG_ID) return null
+        return linkedOrg.id.takeIf { organization?.trim() == linkedOrg.name.trim() }
+    }
 
     suspend fun closeSession(sessionId: Long) {
         val session = dao.getSessionById(sessionId)

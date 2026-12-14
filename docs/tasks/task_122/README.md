@@ -248,6 +248,22 @@ The 4 are again the files this branch changes on purpose. `ktlintCheck`, `detekt
 tests and the uploader and repository tests #1472 touched pass. The removed comments' text is in
 `removed-in-merge-of-1472.tsv`.
 
+## Merge of master on 14 Dec
+
+Master gained #1477 (the org link's id sent with session bundles). It conflicted in
+`AppDatabase.kt` and `SessionTracker.kt`, again because it edited next to removed comments.
+Master's version of each was taken whole, then `strip --keep-headers` and `ktlintFormat`
+(15 comments went, in those two files plus `SessionRequest.kt` and `SessionEntity.kt`).
+
+```
+$ docs/tasks/task_122/tools/kotlin-comments.sh verify origin/master
+verified 515 files, 408264 significant tokens, 4 failures
+```
+
+The 4 are again the files this branch changes on purpose. `ktlintCheck`, `detekt`, the database
+tests and the session tracker, uploader and serialization tests pass. The removed comments' text
+is in `removed-in-merge-of-1477.tsv`.
+
 ## Compiled code: master against this branch (3 Dec)
 
 The end-to-end job failed on its first attempt three times on this PR (E10 once, an H2 camera
