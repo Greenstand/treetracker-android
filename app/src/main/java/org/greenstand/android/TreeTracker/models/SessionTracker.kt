@@ -78,6 +78,7 @@ class SessionTracker(
     ): SessionEntity =
         withContext(Dispatchers.IO) {
             val userEntity = dao.getUserById(userId) ?: error("Could not find user of id $userId")
+            val organization = organizationName ?: orgRepo.currentOrg().name
 
             SessionEntity(
                 uuid = UUID.randomUUID().toString(),
@@ -86,11 +87,23 @@ class SessionTracker(
                 destinationWallet = userEntity.wallet ?: orgRepo.currentOrg().walletId,
                 startTime = timeProvider.currentTime(),
                 isUploaded = false,
-                organization = organizationName ?: orgRepo.currentOrg().name,
+                organization = organization,
+                organizationId = linkedOrgIdFor(organization),
                 deviceConfigId = dao.getLatestDeviceConfig()!!.id,
                 note = sessionNote,
             ).also { it.id = dao.insertSession(it) }
         }
+
+    /**
+     * The current org link's id, when the session is for that org. Interim rule (Greenstand/treetracker#21):
+     * send the link's org id, and drop it when the planter typed or picked a different org name.
+     * Null when no org link was opened (the default org).
+     */
+    private fun linkedOrgIdFor(organization: String?): String? {
+        val linkedOrg = orgRepo.baseCurrentOrg()
+        if (linkedOrg.id == OrgRepo.DEFAULT_ORG_ID) return null
+        return linkedOrg.id.takeIf { organization?.trim() == linkedOrg.name.trim() }
+    }
 
     /** Sets the end time of session [sessionId], leaving the current session alone. */
     suspend fun closeSession(sessionId: Long) {
