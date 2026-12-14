@@ -1,0 +1,350 @@
+   0.000s tb 0.6.3: "B4 Add a note on review" (/home/runner/work/treetracker-android/treetracker-android/e2e/flows/.ci-capture-note.yaml)
+   0.000s device: android sdk gphone64 x86 64 (emulator-5554)
+   0.002s ▶ Launch app "org.greenstand.android.TreeTracker.debug"  (.ci-capture-note.yaml:5)
+   5.994s ✓ Launch app "org.greenstand.android.TreeTracker.debug"  5992 ms
+   5.994s ▶ Take screenshot step-01-launchApp  (.ci-capture-note.yaml:6)
+   6.510s ✓ Take screenshot step-01-launchApp  515 ms
+   6.510s ▶ Run Sign up  (.ci-capture-note.yaml:7)
+   6.510s   ▶ Wait until id: LanguageOption_ENGLISH is visible  (signup.yaml:6)
+   7.033s     snapshot history: screen context changed; discarding 1 snapshots
+   9.104s     snapshot history: screen context changed; discarding 1 snapshots
+   9.107s     found id: LanguageOption_ENGLISH: View #LanguageOption_ENGLISH [82,224][238,304], after 2597 ms and 3 reads
+   9.107s   ✓ Wait until id: LanguageOption_ENGLISH is visible  2597 ms
+   9.107s   ▶ Tap on id: LanguageOption_ENGLISH  (signup.yaml:9)
+   9.133s     found id: LanguageOption_ENGLISH: View #LanguageOption_ENGLISH [82,224][238,304]
+   9.281s     waited 147 ms for a still screen
+   9.333s     found id: LanguageOption_ENGLISH: View #LanguageOption_ENGLISH [82,224][238,304]
+   9.472s     tap at (160, 264): the screen changed (sent in 41 ms, waited 57 ms)
+   9.472s   ✓ Tap on id: LanguageOption_ENGLISH  365 ms
+   9.473s   ▶ Tap on id: ArrowForwardButton  (signup.yaml:10)
+   9.621s     waited 148 ms for the last action's change to settle
+   9.664s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+   9.730s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+   9.795s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  10.007s     tap at (264, 572): the screen changed (sent in 27 ms, waited 141 ms)
+  10.007s   ✓ Tap on id: ArrowForwardButton  534 ms
+  10.007s   ▶ Tap on id: PrivacyPolicyCloseButton  (signup.yaml:11)
+  10.161s     waited 153 ms for the last action's change to settle
+  10.798s     snapshot history: screen context changed; discarding 2 snapshots
+  10.798s     found id: PrivacyPolicyCloseButton: View #PrivacyPolicyCloseButton [135,547][185,595]
+  10.914s     waited 116 ms for a still screen
+  10.961s     found id: PrivacyPolicyCloseButton: View #PrivacyPolicyCloseButton [135,547][185,595]
+  11.058s     tap at (160, 571): the screen changed (sent in 9 ms, waited 71 ms)
+  11.058s   ✓ Tap on id: PrivacyPolicyCloseButton  1050 ms
+  11.058s   ▶ Run flow when "${CREDENTIAL == 'Email'}" is true  (signup.yaml:12)
+  11.280s     waited 221 ms for the last action's change to settle
+  11.289s     condition not met ("${CREDENTIAL == 'Email'}" is true): skipped
+  11.289s   ○ Run flow when "${CREDENTIAL == 'Email'}" is true  231 ms
+  11.289s   ▶ Run flow when "${CREDENTIAL != 'Email'}" is true  (signup.yaml:17)
+  11.290s     ▶ Tap on id: PhoneCredentialButton  (signup.yaml:20)
+  11.313s       snapshot history: screen context changed; discarding 1 snapshots
+  11.314s       found id: PhoneCredentialButton: View #PhoneCredentialButton [28,219][148,269]
+  11.372s       found id: PhoneCredentialButton: View #PhoneCredentialButton [28,219][148,269]
+  12.411s       tap at (88, 244): nothing changed (sent in 11 ms, waited 1019 ms)
+  12.411s     ✓ Tap on id: PhoneCredentialButton  1121 ms
+  12.411s     ▶ Tap on id: PhoneField  (signup.yaml:21)
+  12.426s       found id: PhoneField: EditText #PhoneField [24,285][296,341]
+  12.490s       found id: PhoneField: EditText #PhoneField [24,285][296,341]
+  12.635s       tap at (160, 313): the screen changed (sent in 30 ms, waited 113 ms)
+  12.635s     ✓ Tap on id: PhoneField  224 ms
+  12.635s   ✓ Run flow when "${CREDENTIAL != 'Email'}" is true  1345 ms
+  12.635s   ▶ Input text ${IDENTIFIER}  (signup.yaml:22)
+  12.773s     waited 137 ms for the last action's change to settle
+  12.773s     typing 10 characters
+  14.171s     typed with device verification: the screen changed (sent in 1250 ms, waited 136 ms)
+  14.171s   ✓ Input text 5551230001  1535 ms
+  14.171s   ▶ Hide keyboard  (signup.yaml:23)
+  14.281s     snapshot history: screen context changed; discarding 1 snapshots
+  14.281s   ✓ Hide keyboard  110 ms
+  14.281s   ▶ Tap on id: ArrowForwardButton  (signup.yaml:24)
+  14.282s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  14.351s     waited 68 ms for a still screen
+  14.405s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  14.479s     tap at (264, 572): the screen changed (sent in 10 ms, waited 61 ms)
+  14.480s   ✓ Tap on id: ArrowForwardButton  198 ms
+  14.480s   ▶ Tap on id: FirstNameField  (signup.yaml:25)
+  14.796s     waited 316 ms for the last action's change to settle
+  14.807s     snapshot history: screen context changed; discarding 1 snapshots
+  14.807s     found id: FirstNameField: EditText #FirstNameField [12,199][308,255]
+  14.857s     found id: FirstNameField: EditText #FirstNameField [12,199][308,255]
+  14.906s     found id: FirstNameField: EditText #FirstNameField [12,199][308,255]
+  14.961s     tap at (160, 227): the screen changed (sent in 14 ms, waited 37 ms)
+  14.961s   ✓ Tap on id: FirstNameField  481 ms
+  14.961s   ▶ Input text ${FIRST_NAME}  (signup.yaml:26)
+  15.170s     waited 208 ms for the last action's change to settle
+  15.170s     typing 3 characters
+  15.646s     typed with device verification: the screen changed (sent in 312 ms, waited 157 ms)
+  15.647s   ✓ Input text Ada  685 ms
+  15.647s   ▶ Tap on id: LastNameField  (signup.yaml:27)
+  15.748s     snapshot history: screen context changed; discarding 1 snapshots
+  15.748s     found id: LastNameField: EditText #LastNameField [12,287][308,343]
+  15.802s     waited 54 ms for a still screen
+  15.852s     found id: LastNameField: EditText #LastNameField [12,287][308,343]
+  15.908s     tap at (160, 315): the screen changed (sent in 12 ms, waited 39 ms)
+  15.908s   ✓ Tap on id: LastNameField  261 ms
+  15.908s   ▶ Input text ${LAST_NAME}  (signup.yaml:28)
+  16.083s     waited 174 ms for the last action's change to settle
+  16.133s     typing 5 characters
+  16.387s     typed with device verification: the screen changed (sent in 71 ms, waited 180 ms)
+  16.388s   ✓ Input text Admin  479 ms
+  16.388s   ▶ Hide keyboard  (signup.yaml:29)
+  16.487s     snapshot history: screen context changed; discarding 3 snapshots
+  16.487s   ✓ Hide keyboard  99 ms
+  16.487s   ▶ Tap on id: ArrowForwardButton  (signup.yaml:30)
+  16.487s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  16.586s     waited 99 ms for a still screen
+  16.646s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  16.805s     tap at (264, 572): the screen changed (sent in 30 ms, waited 121 ms)
+  16.805s   ✓ Tap on id: ArrowForwardButton  317 ms
+  16.805s   ▶ Tap on id: TutorialDoneButton  (signup.yaml:31)
+  16.961s     waited 155 ms for the last action's change to settle
+  17.468s     snapshot history: screen context changed; discarding 1 snapshots
+  18.937s     snapshot history: screen context changed; discarding 1 snapshots
+  18.938s     not found: id: TutorialDoneButton, after 1976 ms and 2 reads (screen: org.greenstand.android.TreeTracker.debug, 14 elements, allowed 1.5s)
+  18.938s     snapshot history: recovery skipped with 0 scroll containers
+  19.014s     snapshot history: screen context changed; discarding 1 snapshots
+  19.014s     found id: TutorialDoneButton: View #TutorialDoneButton [136,450][184,498]
+  19.066s     found id: TutorialDoneButton: View #TutorialDoneButton [136,450][184,498]
+  19.103s     tap at (160, 474): the screen changed (sent in 6 ms, waited 25 ms)
+  19.103s     the device's read had no app window yet (the app's window being replaced, or not listed yet); waits for absence do not judge on it
+  19.103s   ✓ Tap on id: TutorialDoneButton  2297 ms
+  19.103s   ▶ Tap on id: CaptureButton  (signup.yaml:32)
+  19.286s     waited 182 ms for the last action's change to settle
+  19.345s     snapshot history: screen context changed; discarding 1 snapshots
+  19.346s     found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  19.414s     found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  19.488s     found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  19.964s     tap at (160, 572): the screen changed (sent in 26 ms, waited 390 ms, held 43 ms for its new window to take input)
+  19.964s   ✓ Tap on id: CaptureButton  860 ms
+  19.964s   ▶ Wait until id: ApproveButton is visible  (signup.yaml:33)
+  20.034s     snapshot history: screen context changed; discarding 1 snapshots
+  20.034s     found id: ApproveButton: View #ApproveButton [172,544][232,604]
+  20.034s   ✓ Wait until id: ApproveButton is visible  70 ms
+  20.034s   ▶ Tap on id: ApproveButton  (signup.yaml:36)
+  20.187s     waited 152 ms for the last action's change to settle
+  20.195s     found id: ApproveButton: View #ApproveButton [172,544][232,604]
+  20.242s     found id: ApproveButton: View #ApproveButton [172,544][232,604]
+  20.289s     found id: ApproveButton: View #ApproveButton [172,544][232,604]
+  20.320s     tap at (202, 574): the screen changed (sent in 4 ms, waited 24 ms)
+  20.320s   ✓ Tap on id: ApproveButton  285 ms
+  20.320s   ▶ Wait until id: TrackButton is visible  (signup.yaml:37)
+  20.349s     snapshot history: screen context changed; discarding 1 snapshots
+  20.652s     snapshot history: screen context changed; discarding 1 snapshots
+  20.652s     found id: TrackButton: View #TrackButton [20,473][300,606], after 331 ms and 2 reads
+  20.652s   ✓ Wait until id: TrackButton is visible  331 ms
+  20.652s ✓ Run Sign up  14142 ms
+  20.652s ▶ Take screenshot step-02-runFlow-signup  (.ci-capture-note.yaml:10)
+  20.806s   waited 154 ms for the last action's change to settle
+  20.832s ✓ Take screenshot step-02-runFlow-signup  179 ms
+  20.832s ▶ Run Start capture  (.ci-capture-note.yaml:11)
+  20.832s   ▶ Tap on id: TrackButton  (start-capture.yaml:6)
+  20.846s     found id: TrackButton: View #TrackButton [20,473][300,606]
+  20.896s     found id: TrackButton: View #TrackButton [20,473][300,606]
+  20.979s     tap at (160, 539): the screen changed (sent in 5 ms, waited 75 ms)
+  20.979s   ✓ Tap on id: TrackButton  147 ms
+  20.979s   ▶ Wait until id: UserButton_${WALLET} is visible  (start-capture.yaml:7)
+  21.399s     snapshot history: screen context changed; discarding 1 snapshots
+  21.399s     found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  21.399s   ✓ Wait until id: UserButton_${WALLET} is visible  419 ms
+  21.399s   ▶ Tap on id: UserButton_${WALLET}  (start-capture.yaml:10)
+  21.552s     waited 152 ms for the last action's change to settle
+  21.562s     found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  21.611s     found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  21.663s     found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  21.689s     tap at (84, 177): the screen changed (sent in 5 ms, waited 16 ms)
+  21.689s   ✓ Tap on id: UserButton_5551230001  289 ms
+  21.689s   ▶ Tap on id: ArrowForwardButton  (start-capture.yaml:11)
+  21.983s     waited 294 ms for the last action's change to settle
+  22.137s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  22.306s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  22.306s     it was moving: at rest after 168 ms at [233,541][295,603]
+  22.412s     tap at (264, 572): the screen changed (sent in 3 ms, waited 59 ms)
+  22.412s   ✓ Tap on id: ArrowForwardButton  723 ms
+  22.412s   ▶ Wait until id: OrgNameField is visible  (start-capture.yaml:12)
+  22.422s     snapshot history: screen context changed; discarding 3 snapshots
+  22.422s     found id: OrgNameField: EditText #OrgNameField [12,132][308,188]
+  22.422s   ✓ Wait until id: OrgNameField is visible  9 ms
+  22.422s   ▶ Tap on id: ArrowForwardButton  (start-capture.yaml:15)
+  22.609s     waited 186 ms for the last action's change to settle
+  22.617s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  22.666s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  22.715s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  22.785s     tap at (264, 572): the screen changed (sent in 4 ms, waited 59 ms)
+  22.785s   ✓ Tap on id: ArrowForwardButton  363 ms
+  22.785s   ▶ Run flow when id: TutorialDoneButton is visible  (start-capture.yaml:16)
+  22.936s     waited 150 ms for the last action's change to settle
+  23.828s     snapshot history: screen context changed; discarding 1 snapshots
+  23.915s     snapshot history: screen context changed; discarding 1 snapshots
+  23.915s     found id: TutorialDoneButton: View #TutorialDoneButton [136,445][184,493], after 979 ms and 2 reads
+  23.915s     ▶ Tap on id: TutorialDoneButton  (start-capture.yaml:19)
+  23.919s       found id: TutorialDoneButton: View #TutorialDoneButton [136,445][184,493]
+  24.064s       waited 145 ms for a still screen
+  24.072s       found id: TutorialDoneButton: View #TutorialDoneButton [136,445][184,493]
+  24.279s       tap at (160, 469): the screen changed (sent in 5 ms, waited 21 ms, held 128 ms for its new window to take input)
+  24.280s     ✓ Tap on id: TutorialDoneButton  364 ms
+  24.280s   ✓ Run flow when id: TutorialDoneButton is visible  1494 ms
+  24.280s   ▶ Wait until id: CaptureButton is visible  (start-capture.yaml:20)
+  24.341s     snapshot history: screen context changed; discarding 1 snapshots
+  24.341s     found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  24.341s   ✓ Wait until id: CaptureButton is visible  61 ms
+  24.341s ✓ Run Start capture  3509 ms
+  24.341s ▶ Take screenshot step-03-runFlow-start-capture  (.ci-capture-note.yaml:14)
+  24.405s   waited 64 ms for the last action's change to settle
+  24.436s ✓ Take screenshot step-03-runFlow-start-capture  95 ms
+  24.436s ▶ Tap on id: CaptureButton  (.ci-capture-note.yaml:15)
+  24.467s   found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  24.525s   found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  24.968s   tap at (160, 572): the screen changed (sent in 5 ms, waited 304 ms, held 125 ms for its new window to take input)
+  24.968s ✓ Tap on id: CaptureButton  531 ms
+  24.968s ▶ Take screenshot step-04-tapOn-CaptureButton  (.ci-capture-note.yaml:16)
+  25.585s   waited 616 ms for the last action's change to settle
+  25.604s ✓ Take screenshot step-04-tapOn-CaptureButton  636 ms
+  25.604s ▶ Wait until id: TutorialDoneButton is visible  (.ci-capture-note.yaml:17)
+  25.662s   snapshot history: screen context changed; discarding 1 snapshots
+  27.163s   no change reported by the device for 1.5s while looking for id: TutorialDoneButton: reading the screen again
+  30.188s   no change reported by the device for 3s while looking for id: TutorialDoneButton: reading the screen again
+  33.020s   snapshot history: screen context changed; discarding 1 snapshots
+  33.020s   found id: TutorialDoneButton: View #TutorialDoneButton [136,439][184,487], after 7415 ms and 4 reads
+  33.020s ✓ Wait until id: TutorialDoneButton is visible  7415 ms
+  33.020s ▶ Take screenshot step-05-extendedWaitUntil-TutorialDoneButton  (.ci-capture-note.yaml:20)
+  33.044s ✓ Take screenshot step-05-extendedWaitUntil-TutorialDoneButton  24 ms
+  33.044s ▶ Tap on id: TutorialDoneButton  (.ci-capture-note.yaml:21)
+  33.044s   found id: TutorialDoneButton: View #TutorialDoneButton [136,439][184,487]
+  33.093s   found id: TutorialDoneButton: View #TutorialDoneButton [136,439][184,487]
+  33.295s   tap at (160, 463): the screen changed (sent in 5 ms, waited 16 ms, held 178 ms for its new window to take input)
+  33.295s ✓ Tap on id: TutorialDoneButton  250 ms
+  33.295s ▶ Take screenshot step-06-tapOn-TutorialDoneButton  (.ci-capture-note.yaml:22)
+  33.452s   waited 156 ms for the last action's change to settle
+  33.469s ✓ Take screenshot step-06-tapOn-TutorialDoneButton  173 ms
+  33.469s ▶ Tap on id: NoteButton  (.ci-capture-note.yaml:23)
+  33.477s   snapshot history: screen context changed; discarding 1 snapshots
+  33.477s   found id: NoteButton: View #NoteButton [110,38][210,98]
+  33.527s   found id: NoteButton: View #NoteButton [110,38][210,98]
+  33.719s   tap at (160, 68): the screen changed (sent in 3 ms, waited 12 ms, held 172 ms for its new window to take input)
+  33.719s ✓ Tap on id: NoteButton  249 ms
+  33.719s ▶ Take screenshot step-07-tapOn-NoteButton  (.ci-capture-note.yaml:24)
+  33.900s   waited 181 ms for the last action's change to settle
+  33.917s ✓ Take screenshot step-07-tapOn-NoteButton  198 ms
+  33.917s ▶ Tap on id: DialogTextField  (.ci-capture-note.yaml:25)
+  33.925s   snapshot history: screen context changed; discarding 1 snapshots
+  33.925s   found id: DialogTextField: EditText #DialogTextField [26,274][294,330]
+  33.978s   found id: DialogTextField: EditText #DialogTextField [26,274][294,330]
+  34.279s   tap at (160, 302): the screen changed (sent in 13 ms, waited 46 ms, held 200 ms for its new window to take input)
+  34.280s ✓ Tap on id: DialogTextField  362 ms
+  34.280s ▶ Take screenshot step-08-tapOn-DialogTextField  (.ci-capture-note.yaml:26)
+  34.471s   waited 191 ms for the last action's change to settle
+  34.490s ✓ Take screenshot step-08-tapOn-DialogTextField  210 ms
+  34.490s ▶ Input text Oak by the gate  (.ci-capture-note.yaml:27)
+  34.490s   typing 15 characters
+  34.873s   typed with device verification: the screen changed (sent in 361 ms, waited 18 ms)
+  34.873s ✓ Input text Oak by the gate  383 ms
+  34.873s ▶ Take screenshot step-09-inputText-Oak  (.ci-capture-note.yaml:28)
+  34.925s ✓ Take screenshot step-09-inputText-Oak  51 ms
+  34.925s ▶ Hide keyboard  (.ci-capture-note.yaml:29)
+  35.001s   snapshot history: screen context changed; discarding 1 snapshots
+  35.001s ✓ Hide keyboard  76 ms
+  35.001s ▶ Take screenshot step-10-hideKeyboard  (.ci-capture-note.yaml:30)
+  35.054s ✓ Take screenshot step-10-hideKeyboard  52 ms
+  35.054s ▶ Tap on id: DialogPositiveButton  (.ci-capture-note.yaml:31)
+  35.054s   found id: DialogPositiveButton: View #DialogPositiveButton [168,354][216,402]
+  35.151s   found id: DialogPositiveButton: View #DialogPositiveButton [168,354][216,402]
+  35.213s   tap at (192, 378): the screen changed (sent in 12 ms, waited 20 ms)
+  35.213s ✓ Tap on id: DialogPositiveButton  159 ms
+  35.213s ▶ Take screenshot step-11-tapOn-DialogPositiveButton  (.ci-capture-note.yaml:32)
+  35.320s   waited 106 ms for the last action's change to settle
+  35.338s ✓ Take screenshot step-11-tapOn-DialogPositiveButton  124 ms
+  35.338s ▶ Tap on id: ApproveButton  (.ci-capture-note.yaml:33)
+  35.345s   snapshot history: screen context changed; discarding 1 snapshots
+  35.345s   found id: ApproveButton: View #ApproveButton [130,544][190,604]
+  35.395s   found id: ApproveButton: View #ApproveButton [130,544][190,604]
+  35.625s   tap at (160, 574): the screen changed (sent in 4 ms, waited 44 ms, held 178 ms for its new window to take input)
+  35.625s ✓ Tap on id: ApproveButton  286 ms
+  35.625s ▶ Take screenshot step-12-tapOn-ApproveButton  (.ci-capture-note.yaml:34)
+  35.865s   waited 240 ms for the last action's change to settle
+  36.005s ✓ Take screenshot step-12-tapOn-ApproveButton  380 ms
+  36.005s ▶ Wait until id: CaptureButton is visible  (.ci-capture-note.yaml:35)
+  36.495s   snapshot history: screen context changed; discarding 1 snapshots
+  36.495s   found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  36.495s ✓ Wait until id: CaptureButton is visible  489 ms
+  36.495s ▶ Take screenshot step-13-extendedWaitUntil-CaptureButton  (.ci-capture-note.yaml:38)
+  36.515s ✓ Take screenshot step-13-extendedWaitUntil-CaptureButton  20 ms
+  36.515s ▶ Tap on id: ArrowBackButton  (.ci-capture-note.yaml:39)
+  36.534s   found id: ArrowBackButton: View #ArrowBackButton [25,541][87,603]
+  37.176s   waited 641 ms for a still screen
+  37.238s   found id: ArrowBackButton: View #ArrowBackButton [25,541][87,603]
+  37.321s   tap at (56, 572): the screen changed (sent in 8 ms, waited 30 ms)
+  37.321s ✓ Tap on id: ArrowBackButton  805 ms
+  37.321s ▶ Take screenshot step-14-tapOn-ArrowBackButton  (.ci-capture-note.yaml:40)
+  37.533s   waited 211 ms for the last action's change to settle
+  37.550s ✓ Take screenshot step-14-tapOn-ArrowBackButton  229 ms
+  37.550s ▶ Wait until id: SettingsButton is visible  (.ci-capture-note.yaml:41)
+  37.560s   snapshot history: screen context changed; discarding 1 snapshots
+  37.560s   found id: SettingsButton: ImageView "SETTINGS" #SettingsButton [14,43][64,93]
+  37.560s ✓ Wait until id: SettingsButton is visible  9 ms
+  37.560s ▶ Take screenshot step-15-extendedWaitUntil-SettingsButton  (.ci-capture-note.yaml:44)
+  37.576s ✓ Take screenshot step-15-extendedWaitUntil-SettingsButton  15 ms
+  37.576s ▶ Tap on id: SettingsButton  (.ci-capture-note.yaml:45)
+  37.576s   found id: SettingsButton: ImageView "SETTINGS" #SettingsButton [14,43][64,93]
+  37.627s   found id: SettingsButton: ImageView "SETTINGS" #SettingsButton [14,43][64,93]
+  37.641s   tap at (39, 68): the screen changed (sent in 4 ms, waited 5 ms)
+  37.641s ✓ Tap on id: SettingsButton  64 ms
+  37.641s ▶ Take screenshot step-16-tapOn-SettingsButton  (.ci-capture-note.yaml:46)
+  37.802s   waited 161 ms for the last action's change to settle
+  37.834s ✓ Take screenshot step-16-tapOn-SettingsButton  193 ms
+  37.834s ▶ Tap on id: SettingsEditTrees  (.ci-capture-note.yaml:47)
+  37.886s   snapshot history: screen context changed; discarding 1 snapshots
+  37.886s   found id: SettingsEditTrees: View #SettingsEditTrees [20,209][300,257]
+  38.066s   waited 180 ms for a still screen
+  38.080s   found id: SettingsEditTrees: View #SettingsEditTrees [20,209][300,257]
+  38.162s   tap at (160, 233): the screen changed (sent in 5 ms, waited 30 ms)
+  38.162s ✓ Tap on id: SettingsEditTrees  328 ms
+  38.162s ▶ Take screenshot step-17-tapOn-SettingsEditTrees  (.ci-capture-note.yaml:48)
+  38.363s   waited 200 ms for the last action's change to settle
+  38.379s ✓ Take screenshot step-17-tapOn-SettingsEditTrees  216 ms
+  38.379s ▶ Tap on id: UserButton_5551230001  (.ci-capture-note.yaml:49)
+  38.388s   snapshot history: screen context changed; discarding 1 snapshots
+  38.388s   found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  38.441s   found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  38.471s   tap at (84, 177): the screen changed (sent in 3 ms, waited 23 ms)
+  38.471s ✓ Tap on id: UserButton_5551230001  92 ms
+  38.471s ▶ Take screenshot step-18-tapOn-UserButton_5551230001  (.ci-capture-note.yaml:50)
+  38.634s   waited 162 ms for the last action's change to settle
+  38.649s ✓ Take screenshot step-18-tapOn-UserButton_5551230001  177 ms
+  38.649s ▶ Tap on id: ArrowForwardButton  (.ci-capture-note.yaml:51)
+  38.657s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  38.707s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  38.808s   tap at (264, 572): the screen changed (sent in 4 ms, waited 54 ms)
+  38.808s ✓ Tap on id: ArrowForwardButton  159 ms
+  38.808s ▶ Take screenshot step-19-tapOn-ArrowForwardButton  (.ci-capture-note.yaml:52)
+  38.990s   waited 181 ms for the last action's change to settle
+  39.030s ✓ Take screenshot step-19-tapOn-ArrowForwardButton  221 ms
+  39.030s ▶ Tap on id: TreeButton_0  (.ci-capture-note.yaml:53)
+  39.040s   snapshot history: screen context changed; discarding 2 snapshots
+  39.040s   found id: TreeButton_0: View #TreeButton_0 [16,130][152,400]
+  39.089s   found id: TreeButton_0: View #TreeButton_0 [16,130][152,400]
+  39.117s   tap at (84, 265): the screen changed (sent in 3 ms, waited 20 ms)
+  39.117s ✓ Tap on id: TreeButton_0  86 ms
+  39.117s ▶ Take screenshot step-20-tapOn-TreeButton_0  (.ci-capture-note.yaml:54)
+  39.285s   waited 168 ms for the last action's change to settle
+  39.301s ✓ Take screenshot step-20-tapOn-TreeButton_0  184 ms
+  39.301s ▶ Tap on id: ArrowForwardButton  (.ci-capture-note.yaml:55)
+  39.309s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  39.358s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  39.410s   tap at (264, 572): the screen changed (sent in 4 ms, waited 43 ms)
+  39.410s ✓ Tap on id: ArrowForwardButton  109 ms
+  39.410s ▶ Take screenshot step-21-tapOn-ArrowForwardButton  (.ci-capture-note.yaml:56)
+  39.762s   waited 352 ms for the last action's change to settle
+  39.779s ✓ Take screenshot step-21-tapOn-ArrowForwardButton  368 ms
+  39.779s ▶ Scroll DOWN until id: TreeNoteField is visible  (.ci-capture-note.yaml:57)
+  39.786s   snapshot history: screen context changed; discarding 2 snapshots
+  39.856s   drag 1: (160, 487) -> (160, 153); target not on screen yet, 6 texts seen
+  39.967s   in view after 1 swipes, 187 ms: EditText "Oak by the gate" #TreeNoteField [20,339][300,459]
+  39.967s ✓ Scroll DOWN until id: TreeNoteField is visible  187 ms
+  39.967s ▶ Take screenshot step-22-scrollUntilVisible-TreeNoteField  (.ci-capture-note.yaml:59)
+  39.982s ✓ Take screenshot step-22-scrollUntilVisible-TreeNoteField  15 ms
+  39.982s ▶ Assert that "Oak by the gate", id: TreeNoteField is visible  (.ci-capture-note.yaml:60)
+  40.038s   found "Oak by the gate", id: TreeNoteField: EditText "Oak by the gate" #TreeNoteField [20,339][300,459]
+  40.038s ✓ Assert that "Oak by the gate", id: TreeNoteField is visible  55 ms
+  40.038s ▶ Take screenshot step-23-end-assertVisible-TreeNoteField  (.ci-capture-note.yaml:61)
+  40.054s ✓ Take screenshot step-23-end-assertVisible-TreeNoteField  15 ms
+  40.054s PASSED in 40.053s
