@@ -205,6 +205,32 @@ class AppDatabaseMigrationTest {
         }
 
     @Test
+    fun `sessions migrated from schema 9 keep their data and accept an org id`() =
+        runTest {
+            createDatabase(version = 9) { db ->
+                db.execSQL(
+                    "INSERT INTO session (_id, uuid, origin_user_id, origin_wallet, destination_wallet, start_time, end_time, " +
+                        "organization, uploaded, bundle_id, device_config_id, note) VALUES (1, 'session-uuid', 'user-uuid', " +
+                        "'wallet', 'wallet', '2023-06-15T10:30:00Z', NULL, 'Kasiki Hai', 0, NULL, NULL, 'a note')",
+                )
+            }
+
+            val database = openLatest()
+            try {
+                val sessionDao = database.sessionDao()
+                val migrated = sessionDao.getSessionById(1L)
+                assertEquals("Kasiki Hai", migrated.organization)
+                assertEquals("a note", migrated.note)
+                assertNull(migrated.organizationId)
+
+                sessionDao.updateSession(migrated.copy(organizationId = "109288091").apply { id = 1L })
+                assertEquals("109288091", sessionDao.getSessionById(1L).organizationId)
+            } finally {
+                database.close()
+            }
+        }
+
+    @Test
     fun `every exported schema from version 6 upgrades to latest`() {
         val exported = exportedSchemaVersions()
         assertTrue("No exported schemas found in $SCHEMA_DIR", exported.isNotEmpty())
