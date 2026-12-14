@@ -1,0 +1,73 @@
+▶ E4 E5 Edit trees and map on sdk gphone64 x86 64
+  ✓ Launch app "org.greenstand.android.TreeTracker.debug"  1.9s
+    ✓ Wait until id: LanguageOption_ENGLISH is visible  1.9s
+    ✓ Tap on id: LanguageOption_ENGLISH  259ms
+    ✓ Tap on id: ArrowForwardButton  275ms
+    ✓ Tap on id: PrivacyPolicyCloseButton  197ms
+    ○ Run flow when "${CREDENTIAL == 'Email'}" is true  5ms
+      ✓ Tap on id: PhoneCredentialButton  1.1s
+      ✓ Tap on id: PhoneField  171ms
+    ✓ Run flow when "${CREDENTIAL != 'Email'}" is true  2.1s
+    ✓ Input text 5551230001  542ms
+    ✓ Hide keyboard  59ms
+    ✓ Tap on id: ArrowForwardButton  105ms
+    ✓ Tap on id: FirstNameField  155ms
+    ✓ Input text Ada  251ms
+    ✓ Tap on id: LastNameField  190ms
+    ✓ Input text Admin  315ms
+    ✓ Hide keyboard  59ms
+    ✓ Tap on id: ArrowForwardButton  168ms
+    ✓ Tap on id: TutorialDoneButton  403ms
+    ✓ Tap on id: CaptureButton  682ms
+    ✓ Wait until id: ApproveButton is visible  8ms
+    ✓ Tap on id: ApproveButton  130ms
+    ✓ Wait until id: TrackButton is visible  14ms
+  ✓ Run Sign up  20.4s
+    ✓ Tap on id: TrackButton  129ms
+    ✓ Wait until id: UserButton_${WALLET} is visible  17ms
+    ✓ Tap on id: UserButton_5551230001  168ms
+    ✓ Tap on id: ArrowForwardButton  170ms
+    ✓ Wait until id: OrgNameField is visible  8ms
+    ✓ Tap on id: ArrowForwardButton  173ms
+      ✓ Tap on id: TutorialDoneButton  154ms
+    ✓ Run flow when id: TutorialDoneButton is visible  1.1s
+    ✓ Wait until id: CaptureButton is visible  23ms
+  ✓ Run Start capture  5.5s
+  ✓ Tap on id: CaptureButton  356ms
+  ✓ Wait until id: TutorialDoneButton is visible  6.3s
+  ✓ Tap on id: TutorialDoneButton  298ms
+  ✓ Tap on id: ApproveButton  155ms
+  ✓ Wait until id: CaptureButton is visible  24ms
+  ✓ Tap on id: ArrowBackButton  738ms
+  ✓ Wait until id: SettingsButton is visible  9ms
+  ✓ Tap on id: SettingsButton  110ms
+  ✓ Tap on id: SettingsMap  172ms
+  ✓ Wait until id: MapTreeCard_0 is visible  13ms
+  ✓ Assert that id: MapBackButton is visible  9ms
+  ✓ Tap on id: MapBackButton  113ms
+  ✓ Tap on id: SettingsEditTrees  111ms
+  ✓ Tap on id: UserButton_5551230001  129ms
+  ✓ Tap on id: ArrowForwardButton  160ms
+  ✓ Tap on id: TreeButton_0  124ms
+  ✓ Tap on id: ArrowForwardButton  199ms
+  ✓ Scroll DOWN until id: TreeNoteField is visible  196ms
+  ✓ Tap on id: TreeNoteField  144ms
+  ✓ Input text Edited note  317ms
+  ✓ Hide keyboard  63ms
+  ✓ Scroll DOWN until id: SaveNoteButton is visible  9ms
+  ✓ Tap on id: SaveNoteButton  71ms
+  ✓ Assert that id: Snackbar is visible  9ms
+  ✓ Tap on id: ArrowBackButton  168ms
+  ✓ Tap on id: TreeButton_0  1.1s
+  ✓ Tap on id: ArrowForwardButton  96ms
+  ✓ Scroll DOWN until id: TreeNoteField is visible  198ms
+  ✓ Assert that "Edited note", id: TreeNoteField is visible  9ms
+  ✓ Scroll DOWN until id: DeleteTreeButton is visible  196ms
+  ✓ Tap on id: DeleteTreeButton  75ms
+  ✓ Assert that id: DialogTitle is visible  7ms
+  ✓ Tap on id: DialogNegativeButton  116ms
+  ✓ Take screenshot step-36-end-tapOn-DialogNegativeButton  142ms
+✓ E4 E5 Edit trees and map passed in 1m7s
+  video: build/flow-results/flows/settings-trees-map/tb/E4_E5_Edit_trees_and_map/recording.mp4
+
+1 passed in 1m8s

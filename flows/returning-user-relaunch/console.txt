@@ -1,0 +1,36 @@
+▶ E1-E2 Returning user and language on sdk gphone64 x86 64
+  ✓ Launch app "org.greenstand.android.TreeTracker.debug"  2.0s
+    ✓ Wait until id: LanguageOption_ENGLISH is visible  1.8s
+    ✓ Tap on id: LanguageOption_ENGLISH  292ms
+    ✓ Tap on id: ArrowForwardButton  215ms
+    ✓ Tap on id: PrivacyPolicyCloseButton  231ms
+    ○ Run flow when "${CREDENTIAL == 'Email'}" is true  1ms
+      ✓ Tap on id: PhoneCredentialButton  1.1s
+      ✓ Tap on id: PhoneField  144ms
+    ✓ Run flow when "${CREDENTIAL != 'Email'}" is true  2.1s
+    ✓ Input text 5551230001  533ms
+    ✓ Hide keyboard  66ms
+    ✓ Tap on id: ArrowForwardButton  112ms
+    ✓ Tap on id: FirstNameField  151ms
+    ✓ Input text Ada  264ms
+    ✓ Tap on id: LastNameField  177ms
+    ✓ Input text Admin  309ms
+    ✓ Hide keyboard  66ms
+    ✓ Tap on id: ArrowForwardButton  143ms
+    ✓ Tap on id: TutorialDoneButton  498ms
+    ✓ Tap on id: CaptureButton  564ms
+    ✓ Wait until id: ApproveButton is visible  8ms
+    ✓ Tap on id: ApproveButton  126ms
+    ✓ Wait until id: TrackButton is visible  9ms
+  ✓ Run Sign up  20.4s
+  ✓ Stop app "org.greenstand.android.TreeTracker.debug"  230ms
+  ✓ Launch app "org.greenstand.android.TreeTracker.debug"  1.7s
+  ✓ Wait until id: TrackButton is visible  2.0s
+  ✓ Assert that id: LanguageOption_ENGLISH is not visible  80ms
+  ✓ Assert that id: PhoneField is not visible  20ms
+  ✓ Tap on id: TopBarLanguageButton  194ms
+  ✓ Take screenshot step-08-end-tapOn-TopBarLanguageButton  138ms
+✓ E1-E2 Returning user and language passed in 29.6s
+  video: build/flow-results/flows/returning-user-relaunch/tb/E1-E2_Returning_user_and_language/recording.mp4
+
+1 passed in 30.9s

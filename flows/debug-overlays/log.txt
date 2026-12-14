@@ -1,0 +1,49 @@
+   0.000s tb 0.6.3: "I2 Debug overlays" (/home/runner/work/treetracker-android/treetracker-android/e2e/flows/.ci-debug-overlays.yaml)
+   0.000s device: android sdk gphone64 x86 64 (emulator-5554)
+   0.589s recording the screen to recording.mp4
+   0.589s ▶ Stop app "org.greenstand.android.TreeTracker.debug"  (.ci-debug-overlays.yaml:7)
+   1.004s ✓ Stop app "org.greenstand.android.TreeTracker.debug"  414 ms
+   1.005s   --annotate: holding the screen 590ms for the recording
+   1.591s ▶ Open treetracker-e2e://dev-options  (.ci-debug-overlays.yaml:8)
+   4.513s ✓ Open treetracker-e2e://dev-options  2921 ms
+   4.513s ▶ Tap on id: SyncOverlaySwitch  (.ci-debug-overlays.yaml:9)
+   7.083s   snapshot history: screen context changed; discarding 1 snapshots
+   7.083s   found id: SyncOverlaySwitch: View #SyncOverlaySwitch [256,217][304,265], after 2570 ms and 3 reads
+   7.224s   waited 140 ms for a still screen
+   7.324s   found id: SyncOverlaySwitch: View #SyncOverlaySwitch [256,217][304,265]
+   7.427s   tap at (280, 241): the screen changed (sent in 34 ms, waited 12 ms)
+   7.427s   the device's window list had no readable app window (0 windows without a root); a read past the accessibility cache found app window 10
+   7.427s ✓ Tap on id: SyncOverlaySwitch  2914 ms
+   7.427s   --annotate: holding the screen 900ms for the recording
+   8.324s ▶ Tap on id: SensorOverlaySwitch  (.ci-debug-overlays.yaml:10)
+   8.418s   snapshot history: screen context changed; discarding 1 snapshots
+   8.418s   found id: SensorOverlaySwitch: View #SensorOverlaySwitch [256,281][304,329]
+   8.512s   found id: SensorOverlaySwitch: View #SensorOverlaySwitch [256,281][304,329]
+   8.528s   tap at (280, 305): the screen changed (sent in 8 ms, waited 1 ms)
+   8.528s ✓ Tap on id: SensorOverlaySwitch  204 ms
+   8.528s   --annotate: holding the screen 980ms for the recording
+   9.513s ▶ Assert that id: SyncOverlaySwitch, checked: true is visible  (.ci-debug-overlays.yaml:11)
+   9.548s   snapshot history: screen context changed; discarding 1 snapshots
+   9.549s   found id: SyncOverlaySwitch, checked: true: View #SyncOverlaySwitch [256,217][304,265]
+   9.549s ✓ Assert that id: SyncOverlaySwitch, checked: true is visible  35 ms
+   9.549s ▶ Assert that id: SensorOverlaySwitch, checked: true is visible  (.ci-debug-overlays.yaml:12)
+   9.572s   found id: SensorOverlaySwitch, checked: true: View #SensorOverlaySwitch [256,281][304,329]
+   9.572s ✓ Assert that id: SensorOverlaySwitch, checked: true is visible  23 ms
+   9.572s ▶ Tap on id: ArrowBackButton  (.ci-debug-overlays.yaml:13)
+   9.574s   found id: ArrowBackButton: View #ArrowBackButton [25,541][87,603]
+   9.664s   found id: ArrowBackButton: View #ArrowBackButton [25,541][87,603]
+   9.877s   tap at (56, 572): the screen changed (sent in 19 ms, waited 188 ms)
+   9.877s ✓ Tap on id: ArrowBackButton  304 ms
+   9.877s   --annotate: holding the screen 790ms for the recording
+  10.664s ▶ Assert that id: SyncOverlay is visible  (.ci-debug-overlays.yaml:14)
+  10.685s   snapshot history: screen context changed; discarding 1 snapshots
+  10.685s   found id: SyncOverlay: View #SyncOverlay [0,24][280,301]
+  10.685s ✓ Assert that id: SyncOverlay is visible  20 ms
+  10.685s ▶ Assert that id: SensorOverlay is visible  (.ci-debug-overlays.yaml:15)
+  10.717s   found id: SensorOverlay: View #SensorOverlay [60,24][320,228]
+  10.717s ✓ Assert that id: SensorOverlay is visible  31 ms
+  10.717s ▶ Take screenshot step-09-end-assertVisible-SensorOverlay  (.ci-debug-overlays.yaml:16)
+  10.904s ✓ Take screenshot step-09-end-assertVisible-SensorOverlay  186 ms
+  11.393s --annotate: recording.mp4 is in sync (its frame times say so, within -106 ms)
+  12.256s --annotate: drew 10 captions and 3 touches on recording.mp4 in 863 ms
+  12.256s PASSED in 12.256s
