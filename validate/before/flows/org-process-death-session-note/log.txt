@@ -1,0 +1,98 @@
+   0.000s tb 0.6.3: "C5 Process death on the session note step" (/home/runner/work/treetracker-android/treetracker-android/e2e/flows/.ci-org-process-death-session-note.yaml)
+   0.000s device: android sdk gphone64 x86 64 (emulator-5554)
+   0.168s recording the screen to recording.mp4
+   0.168s ▶ Launch app "org.greenstand.android.TreeTracker.debug"  (.ci-org-process-death-session-note.yaml:10)
+   2.105s ✓ Launch app "org.greenstand.android.TreeTracker.debug"  1936 ms
+   2.105s ▶ Run Org capture setup  (.ci-org-process-death-session-note.yaml:11)
+   2.105s   ▶ Wait until id: TrackButton is visible  (org-capture-setup.yaml:7)
+   2.462s     snapshot history: screen context changed; discarding 1 snapshots
+   4.413s     snapshot history: screen context changed; discarding 1 snapshots
+   4.413s     found id: TrackButton: View #TrackButton [20,473][300,606], after 2308 ms and 4 reads
+   4.413s   ✓ Wait until id: TrackButton is visible  2308 ms
+   4.413s   ▶ Tap on id: TrackButton  (org-capture-setup.yaml:10)
+   4.456s     found id: TrackButton: View #TrackButton [20,473][300,606]
+   4.525s     waited 68 ms for a still screen
+   4.585s     found id: TrackButton: View #TrackButton [20,473][300,606]
+   4.755s     tap at (160, 539): the screen changed (sent in 21 ms, waited 145 ms)
+   4.755s   ✓ Tap on id: TrackButton  342 ms
+   4.755s     --annotate: holding the screen 830ms for the recording
+   5.586s   ▶ Wait until id: UserButton_5551230001 is visible  (org-capture-setup.yaml:11)
+   5.603s     snapshot history: screen context changed; discarding 1 snapshots
+   5.603s     found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+   5.603s   ✓ Wait until id: UserButton_5551230001 is visible  17 ms
+   5.603s   ▶ Tap on id: UserButton_5551230001  (org-capture-setup.yaml:14)
+   5.650s     found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+   5.704s     found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+   5.756s     found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+   5.955s     tap at (84, 177): the screen changed (sent in 10 ms, waited 184 ms)
+   5.955s   ✓ Tap on id: UserButton_5551230001  351 ms
+   5.955s     --annotate: holding the screen 800ms for the recording
+   6.757s   ▶ Tap on id: ArrowForwardButton  (org-capture-setup.yaml:15)
+   6.770s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+   6.825s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+   6.880s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+   7.044s     tap at (264, 572): the screen changed (sent in 5 ms, waited 154 ms)
+   7.044s   ✓ Tap on id: ArrowForwardButton  287 ms
+   7.044s     --annotate: holding the screen 840ms for the recording
+   7.881s ✓ Run Org capture setup  5776 ms
+   7.881s ▶ Assert that id: SessionNoteField is visible  (.ci-org-process-death-session-note.yaml:13)
+   7.894s   snapshot history: screen context changed; discarding 2 snapshots
+   7.894s   found id: SessionNoteField: EditText #SessionNoteField [12,132][308,516]
+   7.894s ✓ Assert that id: SessionNoteField is visible  13 ms
+   7.894s ▶ Press Home key  (.ci-org-process-death-session-note.yaml:14)
+   7.929s   the screen changed (sent in 2 ms, waited 29 ms)
+   7.929s ✓ Press Home key  34 ms
+   7.929s   --annotate: holding the screen 960ms for the recording
+   8.894s ▶ Kill app "org.greenstand.android.TreeTracker.debug"  (.ci-org-process-death-session-note.yaml:15)
+   8.937s ✓ Kill app "org.greenstand.android.TreeTracker.debug"  42 ms
+   8.937s   --annotate: holding the screen 960ms for the recording
+   9.895s ▶ Launch app "org.greenstand.android.TreeTracker.debug"  (.ci-org-process-death-session-note.yaml:16)
+  11.778s ✓ Launch app "org.greenstand.android.TreeTracker.debug"  1883 ms
+  11.778s ▶ Wait until id: SessionNoteField is visible  (.ci-org-process-death-session-note.yaml:17)
+  12.945s   snapshot history: screen context changed; discarding 1 snapshots
+  12.945s   found id: SessionNoteField: EditText #SessionNoteField [12,132][308,516], after 1167 ms and 2 reads
+  12.945s   the device's read had no app window yet (the app's window being replaced, or not listed yet); waits for absence do not judge on it
+  12.945s ✓ Wait until id: SessionNoteField is visible  1167 ms
+  12.945s ▶ Tap on id: SessionNoteField  (.ci-org-process-death-session-note.yaml:20)
+  12.969s   found id: SessionNoteField: EditText #SessionNoteField [12,132][308,516]
+  13.029s   waited 59 ms for a still screen
+  13.110s   found id: SessionNoteField: EditText #SessionNoteField [12,132][308,516]
+  13.110s   it was moving: at rest after 81 ms at [12,132][308,516]
+  13.306s   tap at (160, 324): the screen changed (sent in 48 ms, waited 140 ms)
+  13.306s ✓ Tap on id: SessionNoteField  360 ms
+  13.306s   --annotate: holding the screen 800ms for the recording
+  14.111s ▶ Input text After process death  (.ci-org-process-death-session-note.yaml:21)
+  14.112s   typing 19 characters
+  15.129s   typed with device verification: the screen changed (sent in 1014 ms, waited 0 ms)
+  15.130s ✓ Input text After process death  1018 ms
+  15.130s ▶ Assert that "After process death", id: SessionNoteField is visible  (.ci-org-process-death-session-note.yaml:22)
+  15.219s   snapshot history: screen context changed; discarding 1 snapshots
+  15.219s   found "After process death", id: SessionNoteField: EditText "After process death" #SessionNoteField [12,132][308,516]
+  15.219s ✓ Assert that "After process death", id: SessionNoteField is visible  89 ms
+  15.219s ▶ Hide keyboard  (.ci-org-process-death-session-note.yaml:23)
+  15.338s   snapshot history: screen context changed; discarding 1 snapshots
+  15.338s ✓ Hide keyboard  118 ms
+  15.338s   --annotate: holding the screen 880ms for the recording
+  16.220s ▶ Tap on id: ArrowForwardButton  (.ci-org-process-death-session-note.yaml:24)
+  16.220s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  16.272s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  16.416s   tap at (264, 572): the screen changed (sent in 10 ms, waited 131 ms)
+  16.416s ✓ Tap on id: ArrowForwardButton  196 ms
+  16.416s   --annotate: holding the screen 860ms for the recording
+  17.272s ▶ Run flow when id: TutorialDoneButton is visible  (.ci-org-process-death-session-note.yaml:25)
+  17.451s   waited 178 ms for the last action's change to settle
+  18.500s   snapshot history: screen context changed; discarding 1 snapshots
+  20.001s   no change reported by the device for 1.5s while looking for id: TutorialDoneButton: reading the screen again
+  23.523s   no change reported by the device for 1.5s while looking for id: TutorialDoneButton: reading the screen again
+  24.273s   deadline reached 726ms after the last read: reading the screen once more
+  24.297s   not found: id: TutorialDoneButton, after 6846 ms and 6 reads (screen: org.greenstand.android.TreeTracker.debug, 64 elements, allowed 6.821s)
+  24.297s   condition not met (id: TutorialDoneButton is visible): skipped
+  24.297s ○ Run flow when id: TutorialDoneButton is visible  7025 ms
+  24.297s ▶ Wait until id: CaptureButton is visible  (.ci-org-process-death-session-note.yaml:29)
+  24.322s   found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  24.322s ✓ Wait until id: CaptureButton is visible  24 ms
+  24.322s ▶ Take screenshot step-14-end-extendedWaitUntil-CaptureButton  (.ci-org-process-death-session-note.yaml:32)
+  24.523s ✓ Take screenshot step-14-end-extendedWaitUntil-CaptureButton  201 ms
+  24.774s --annotate: recording.mp4 is in sync (its frame times say so, within -16 ms)
+  26.159s --annotate: drew 18 captions and 5 touches on recording.mp4 in 1385 ms
+  26.159s PASSED in 26.159s

@@ -1,0 +1,63 @@
+▶ B4 Add a note on review on sdk gphone64 x86 64
+  ✓ Launch app "org.greenstand.android.TreeTracker.debug"  2.2s
+    ✓ Wait until id: LanguageOption_ENGLISH is visible  2.1s
+    ✓ Tap on id: LanguageOption_ENGLISH  283ms
+    ✓ Tap on id: ArrowForwardButton  240ms
+    ✓ Tap on id: PrivacyPolicyCloseButton  166ms
+    ○ Run flow when "${CREDENTIAL == 'Email'}" is true  2ms
+      ✓ Tap on id: PhoneCredentialButton  1.1s
+      ✓ Tap on id: PhoneField  192ms
+    ✓ Run flow when "${CREDENTIAL != 'Email'}" is true  2.1s
+    ✓ Input text 5551230001  613ms
+    ✓ Hide keyboard  102ms
+    ✓ Tap on id: ArrowForwardButton  120ms
+    ✓ Tap on id: FirstNameField  181ms
+    ✓ Input text Ada  258ms
+    ✓ Assert that "Ada", id: FirstNameField is visible  40ms
+    ✓ Tap on id: LastNameField  165ms
+    ✓ Input text Admin  310ms
+    ✓ Assert that "Admin", id: LastNameField is visible  37ms
+    ✓ Hide keyboard  61ms
+    ✓ Tap on id: ArrowForwardButton  163ms
+    ✓ Tap on id: TutorialDoneButton  877ms
+    ✓ Tap on id: CaptureButton  613ms
+    ✓ Wait until id: ApproveButton is visible  9ms
+    ✓ Tap on id: ApproveButton  123ms
+    ✓ Wait until id: TrackButton is visible  10ms
+  ✓ Run Sign up  21.2s
+    ✓ Tap on id: TrackButton  102ms
+    ✓ Wait until id: UserButton_${WALLET} is visible  11ms
+    ✓ Tap on id: UserButton_5551230001  138ms
+    ✓ Tap on id: ArrowForwardButton  190ms
+    ✓ Wait until id: OrgNameField is visible  9ms
+    ✓ Tap on id: ArrowForwardButton  180ms
+      ✓ Tap on id: TutorialDoneButton  170ms
+    ✓ Run flow when id: TutorialDoneButton is visible  1.3s
+    ✓ Wait until id: CaptureButton is visible  23ms
+  ✓ Run Start capture  5.7s
+  ✓ Tap on id: CaptureButton  490ms
+  ✓ Wait until id: TutorialDoneButton is visible  5.4s
+  ✓ Tap on id: TutorialDoneButton  226ms
+  ✓ Tap on id: NoteButton  132ms
+  ✓ Tap on id: DialogTextField  164ms
+  ✓ Input text Oak by the gate  661ms
+  ✓ Assert that "Oak by the gate", id: DialogTextField is visible  35ms
+  ✓ Hide keyboard  81ms
+  ✓ Tap on id: DialogPositiveButton  79ms
+  ✓ Tap on id: ApproveButton  205ms
+  ✓ Wait until id: CaptureButton is visible  33ms
+  ✓ Tap on id: ArrowBackButton  284ms
+  ✓ Wait until id: SettingsButton is visible  10ms
+  ✓ Tap on id: SettingsButton  115ms
+  ✓ Tap on id: SettingsEditTrees  206ms
+  ✓ Tap on id: UserButton_5551230001  241ms
+  ✓ Tap on id: ArrowForwardButton  175ms
+  ✓ Tap on id: TreeButton_0  143ms
+  ✓ Tap on id: ArrowForwardButton  154ms
+  ✓ Scroll DOWN until id: TreeNoteField is visible  191ms
+  ✓ Assert that "Oak by the gate", id: TreeNoteField is visible  12ms
+  ✓ Take screenshot step-24-end-assertVisible-TreeNoteField  138ms
+✓ B4 Add a note on review passed in 57.5s
+  video: build/flow-results/validate/before/flows/capture-note/tb/B4_Add_a_note_on_review/recording.mp4
+
+1 passed in 58.8s
