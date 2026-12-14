@@ -59,7 +59,7 @@ get lost or doubled. The warm-up is one short tb session (`first-screen`), after
 helper is installed and the setting stays. It does nothing when the helper is already there.
 A run that is in this state logs `the focused field is unavailable through the device focus
 API` on its `inputText` steps and `nothing changed (… waited 1000 ms)` on most taps
-(`log.txt`); see `docs/tasks/task_120`.
+(`log.txt`); see `docs/tasks/task_126`.
 
 JUnit reports and failure artifacts are written to `build/e2e/` (`OUT` overrides
 the destination). CI uses the same runner on API 35 with emulated cameras.
