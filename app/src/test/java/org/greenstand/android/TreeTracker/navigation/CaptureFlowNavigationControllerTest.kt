@@ -602,7 +602,7 @@ class CaptureFlowNavigationControllerTest {
     // --- goToUserSelect ---
 
     @Test
-    fun `goToUserSelect replaces the whole stack including dashboard with user select`() {
+    fun `goToUserSelect pops back to the dashboard and opens user select on it`() {
         val controller = controllerFor(standardFlow)
         val navigator =
             fakeNavigator(
@@ -615,7 +615,24 @@ class CaptureFlowNavigationControllerTest {
 
         controller.goToUserSelect(navigator)
 
-        assertEquals(listOf<Any>(UserSelectRoute), navigator.backStack)
+        assertEquals(listOf<Any>(DashboardRoute, UserSelectRoute), navigator.backStack)
+    }
+
+    @Test
+    fun `leaving the capture after the profile button leaves no capture entry under the dashboard`() {
+        // #1478: capture, profile button, same user, capture again, back arrow. The capture entry
+        // of the second session must not stay on the stack: the next capture screen would reuse
+        // its ViewModel, which never reopens the capture scope, and the back arrow would crash.
+        val navigator =
+            fakeNavigator(DashboardRoute, UserSelectRoute, capture, clock = clock)
+
+        controllerFor(standardFlow).goToUserSelect(navigator)
+        settle()
+        navigator.navigate(capture)
+        settle()
+        controllerFor(standardFlow).goToDashboard(navigator)
+
+        assertEquals(listOf<Any>(DashboardRoute), navigator.backStack)
     }
 
     @Test
