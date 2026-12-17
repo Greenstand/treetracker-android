@@ -1,0 +1,51 @@
+# G4 (#1481): an org link tapped while the app runs in the background applies its org, as at cold
+# start. It used to only bring the app to the front: the single-task activity got the link in
+# onNewIntent, which nothing read, so the default org stayed and capture setup still showed Add org.
+#
+# Needs `bash e2e/seed-org.sh -s <serial> app-link` (Ada Admin seeded, app.treetracker.org approved
+# for the debug app, no org): see org-app-link.yaml.
+appId: org.greenstand.android.TreeTracker.debug
+name: G4 Org App Link while the app is running
+tags: [org-config]
+---
+- setPermissions: {permissions: {all: allow}}
+- launchApp
+- extendedWaitUntil:
+    visible: {id: TrackButton}
+    timeout: 30000
+# As in the issue: no org yet, so capture setup shows Add org. Leave the app there.
+- tapOn: {id: TrackButton}
+- tapOn: {id: "UserButton_5551230001"}
+- tapOn: {id: ArrowForwardButton}
+- extendedWaitUntil:
+    visible: {id: OrgNameField}
+    timeout: 15000
+- pressKey: Home
+# A link is tapped in another app; Tree Tracker comes back on Add org.
+- openLink:
+    link: "https://app.treetracker.org/?org_name=App%20Link%20Trees&org_id=424242"
+    browser: true
+- extendedWaitUntil:
+    visible: {id: OrgNameField}
+    timeout: 30000
+# Back to the Dashboard, then a new capture setup.
+- back
+- assertVisible: {id: "UserButton_5551230001"}
+- back
+- assertVisible: {id: TrackButton}
+# The linked org has no Add org step, so Next on user select opens capture directly.
+- tapOn: {id: TrackButton}
+- tapOn: {id: "UserButton_5551230001"}
+- tapOn: {id: ArrowForwardButton}
+- runFlow:
+    when: {visible: {id: TutorialDoneButton}}
+    commands:
+      - tapOn: {id: TutorialDoneButton}
+- extendedWaitUntil:
+    visible: {id: CaptureButton}
+    timeout: 30000
+- assertNotVisible: {id: OrgNameField}
+- tapOn: {id: ArrowBackButton}
+- longPressOn: {id: TopBarLogo}
+- assertVisible: {id: CurrentOrgId, text: "424242"}
+- assertVisible: {id: CurrentOrgName, text: "App Link Trees"}

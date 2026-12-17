@@ -15,6 +15,8 @@
  */
 package org.greenstand.android.TreeTracker.models.organization
 
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonArray
@@ -38,6 +40,11 @@ class OrgRepo(
 ) {
     private var currentOrg: Org? = null
 
+    // Root's gate and an org link reaching a freshly recreated activity can both call
+    // ensureInitialized at once; one init at a time, so the second sees the first's result instead
+    // of overwriting the linked org later.
+    private val initMutex = Mutex()
+
     suspend fun init() {
         dao.insertOrg(defaultOrgEntity())
         val currentOrgId = prefs.getString(CURRENT_ORG_ID_KEY, DEFAULT_ORG_ID)
@@ -60,8 +67,10 @@ class OrgRepo(
      * [currentOrg] does not throw. No-op when already initialized.
      */
     suspend fun ensureInitialized() {
-        if (currentOrg == null) {
-            init()
+        initMutex.withLock {
+            if (currentOrg == null) {
+                init()
+            }
         }
     }
 
@@ -131,6 +140,12 @@ class OrgRepo(
         val linkedOrgId = prefs.getString(LINKED_ORG_ID_KEY) ?: return null
         if (baseCurrentOrg().id != linkedOrgId) return null
         return linkedOrgId.toIntOrNull()
+    }
+
+    /** Makes the stored org [orgId] current as an org link's org, keeping its stored config. */
+    suspend fun useLinkedOrg(orgId: String) {
+        setOrg(orgId)
+        rememberLinkedOrg(orgId)
     }
 
     /** Records that this org arrived from an install link, not from the picker. */

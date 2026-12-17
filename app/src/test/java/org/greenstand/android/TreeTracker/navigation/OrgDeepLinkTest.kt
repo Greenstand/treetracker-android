@@ -17,6 +17,7 @@ package org.greenstand.android.TreeTracker.navigation
 
 import android.content.Intent
 import android.net.Uri
+import org.greenstand.android.TreeTracker.models.organization.OrgLink
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -145,5 +146,32 @@ class OrgDeepLinkTest {
         val route = parseStartRoute(viewIntent("https://app.treetracker.org.example.com/?org_id=42"))
 
         assertEquals(SplashRoute(), route)
+    }
+
+    // --- parseOrgLink (a link reaching the running app) ---
+
+    @Test
+    fun `org link while running yields its org`() {
+        val link = parseOrgLink(viewIntent("https://app.treetracker.org/?org_name=Kasiki%20Hai&org_id=109288091"))
+
+        assertEquals(OrgLink("109288091", "Kasiki Hai"), link)
+    }
+
+    @Test
+    fun `org link without a name yields an empty name`() {
+        assertEquals(OrgLink("42", ""), parseOrgLink(viewIntent("https://app.treetracker.org/?org_id=42")))
+    }
+
+    @Test
+    fun `org link without an org id yields nothing`() {
+        assertNull(parseOrgLink(viewIntent("https://app.treetracker.org/?org_name=Acme")))
+        assertNull(parseOrgLink(viewIntent("https://app.treetracker.org/?org_id=&org_name=Acme")))
+    }
+
+    @Test
+    fun `launcher intent or other link yields nothing`() {
+        assertNull(parseOrgLink(null))
+        assertNull(parseOrgLink(Intent(Intent.ACTION_MAIN)))
+        assertNull(parseOrgLink(viewIntent("https://beta-admin.treetracker.org/?org_id=42")))
     }
 }
