@@ -69,8 +69,10 @@ fun TreeHeightScreen(
 
     // System back must step the capture flow back too, or the flow's index stays on this screen
     // and the next approve on image review saves the tree without a height (as #1479).
+    // Only while this screen is on top: navBackward steps the index back before its throttled pop,
+    // which is dropped when the screen is already leaving.
     BackHandler {
-        CaptureFlowScopeManager.nav.navBackward(navigator)
+        if (navigator.canNavigate) CaptureFlowScopeManager.nav.navBackward(navigator)
     }
 
     TreeHeight(

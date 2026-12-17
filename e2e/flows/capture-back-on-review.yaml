@@ -23,11 +23,13 @@ tags: [capture]
 - extendedWaitUntil:
     visible: {id: CaptureButton}
     timeout: 15000
-# The next photo opens image review again; nothing is saved yet.
+# The next photo opens image review again (with its tutorial, as no tree is saved yet).
 - tapOn: {id: CaptureButton}
 - extendedWaitUntil:
-    visible: {id: ApproveButton}
+    visible: {id: TutorialDoneButton}
     timeout: 30000
+- tapOn: {id: TutorialDoneButton}
+- assertVisible: {id: ApproveButton}
 - tapOn: {id: DeclineButton}
 - extendedWaitUntil:
     visible: {id: CaptureButton}
