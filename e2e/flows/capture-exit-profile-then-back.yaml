@@ -28,6 +28,10 @@ tags: [capture]
     visible: {id: OrgNameField}
     timeout: 15000
 - tapOn: {id: ArrowForwardButton}
+- runFlow:
+    when: {visible: {id: TutorialDoneButton}}
+    commands:
+      - tapOn: {id: TutorialDoneButton}
 - extendedWaitUntil:
     visible: {id: CaptureButton}
     timeout: 30000
