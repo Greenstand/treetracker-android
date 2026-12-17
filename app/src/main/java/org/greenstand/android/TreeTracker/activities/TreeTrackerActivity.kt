@@ -22,8 +22,6 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.ExperimentalComposeApi
-import androidx.lifecycle.lifecycleScope
-import kotlinx.coroutines.launch
 import androidx.navigationevent.setViewTreeNavigationEventDispatcherOwner
 import org.greenstand.android.TreeTracker.models.TreeTrackerViewModelFactory
 import org.greenstand.android.TreeTracker.models.organization.OrgLinkApplier
@@ -77,19 +75,14 @@ class TreeTrackerActivity : AppCompatActivity() {
     /**
      * An org link tapped while the app is running reaches this single-task activity here, not in
      * [onCreate], so the splash screen never sees it (#1481). Apply its org now; the screen the
-     * user was on stays, and the next capture setup uses the new org.
+     * user was on stays. Capture setup reads the org when it starts (from the Dashboard), so a
+     * setup already open when the link arrives keeps the steps it started with.
      */
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
         val link = parseOrgLink(intent) ?: return
         Timber.tag("OrgLink").i("Org link received while running: orgId=${link.id}, orgName=${link.name}")
-        lifecycleScope.launch {
-            try {
-                orgLinkApplier.applyWhileRunning(link)
-            } catch (e: Exception) {
-                Timber.tag("OrgLink").e(e, "Could not apply the org link")
-            }
-        }
+        orgLinkApplier.launchWhileRunning(link)
     }
 }

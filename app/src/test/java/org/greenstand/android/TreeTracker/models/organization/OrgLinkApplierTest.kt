@@ -97,4 +97,19 @@ class OrgLinkApplierTest {
             coVerify(exactly = 0) { orgRepo.addMinimalOrg(any(), any()) }
             coVerify(exactly = 0) { orgRepo.addOrgFromRemoteConfig(any(), any(), any()) }
         }
+
+    @Test
+    fun `a stored org from a link while running gets its Remote Config when there is one`() =
+        runTest {
+            coEvery { orgRepo.getOrgs() } returns listOf(storedOrg("42"))
+            coEvery { orgConfigProvider.fetchOrgConfig("42") } returns "{config}"
+
+            applier.applyWhileRunning(OrgLink("42", "Acme"))
+
+            coVerifyOrder {
+                orgRepo.ensureInitialized()
+                orgRepo.useLinkedOrg("42")
+                orgRepo.addOrgFromRemoteConfig("42", "Acme", "{config}")
+            }
+        }
 }
