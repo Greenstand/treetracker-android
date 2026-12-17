@@ -1,0 +1,51 @@
+▶ B3b System back on image review on sdk gphone64 x86 64
+  ✓ Launch app "org.greenstand.android.TreeTracker.debug"  4.9s
+    log: the screen changed without the device reporting it (found by a re-read after 1.5s of silence); waits on this app may be slower
+    ✓ Wait until id: LanguageOption_ENGLISH is visible  2.5s
+    ✓ Tap on id: LanguageOption_ENGLISH  350ms
+    ✓ Tap on id: ArrowForwardButton  289ms
+    ✓ Tap on id: PrivacyPolicyCloseButton  146ms
+    ○ Run flow when "${CREDENTIAL == 'Email'}" is true  9ms
+      ✓ Tap on id: PhoneCredentialButton  1.1s
+      ✓ Tap on id: PhoneField  174ms
+    ✓ Run flow when "${CREDENTIAL != 'Email'}" is true  2.1s
+    ✓ Input text 5551230001  664ms
+    ✓ Hide keyboard  66ms
+    ✓ Tap on id: ArrowForwardButton  113ms
+    ✓ Tap on id: FirstNameField  132ms
+    ✓ Input text Ada  285ms
+    ✓ Tap on id: LastNameField  169ms
+    ✓ Input text Admin  335ms
+    ✓ Hide keyboard  63ms
+    ✓ Tap on id: ArrowForwardButton  258ms
+    ✓ Tap on id: TutorialDoneButton  1.8s
+    ✓ Tap on id: CaptureButton  581ms
+    ✓ Wait until id: ApproveButton is visible  17ms
+    ✓ Tap on id: ApproveButton  234ms
+    ✓ Wait until id: TrackButton is visible  7ms
+  ✓ Run Sign up  22.5s
+    ✓ Tap on id: TrackButton  119ms
+    ✓ Wait until id: UserButton_${WALLET} is visible  10ms
+    ✓ Tap on id: UserButton_5551230001  130ms
+    ✓ Tap on id: ArrowForwardButton  161ms
+    ✓ Wait until id: OrgNameField is visible  7ms
+    ✓ Tap on id: ArrowForwardButton  161ms
+      ✓ Tap on id: TutorialDoneButton  184ms
+    ✓ Run flow when id: TutorialDoneButton is visible  1.4s
+    ✓ Wait until id: CaptureButton is visible  36ms
+  ✓ Run Start capture  5.8s
+  ✓ Tap on id: CaptureButton  405ms
+  ✓ Wait until id: TutorialDoneButton is visible  5.4s
+  ✓ Tap on id: TutorialDoneButton  319ms
+  ✓ Assert that id: ApproveButton is visible  8ms
+  ✓ Press back  49ms
+  ✓ Wait until id: CaptureButton is visible  12ms
+  ✓ Tap on id: CaptureButton  1.1s
+  ✗ Wait until id: TutorialDoneButton is visible  30.0s
+      Assertion is false: id: TutorialDoneButton is visible
+✗ B3b System back on image review failed in 1m20s on sdk gphone64 x86 64
+  Assertion is false: id: TutorialDoneButton is visible
+  debug: build/flow-results/validate/before/flows/capture-back-on-review/tb/B3b_System_back_on_image_review (log.txt: what tb did, step by step)
+  video: build/flow-results/validate/before/flows/capture-back-on-review/tb/B3b_System_back_on_image_review/recording.mp4
+
+0 passed, 1 failed in 1m24s
