@@ -1,0 +1,41 @@
+{
+  "beforeSha": "8037aafc7c81fc159f79ce6cb995359bd4db4709",
+  "beforeMissing": null,
+  "counts": {
+    "validated": 1,
+    "not-demonstrated": 0,
+    "broken": 0,
+    "inconclusive": 0
+  },
+  "flows": [
+    {
+      "name": "sad-selfie-camera-denied",
+      "verdict": "validated",
+      "why": null,
+      "before": {
+        "status": "failed",
+        "seconds": 47,
+        "error": "Assertion is false: id: permission_allow_foreground_only_button|permission_allow_button is visible",
+        "ran": true,
+        "video": "before/videos/sad-selfie-camera-denied.mp4",
+        "recording": "saved",
+        "recordingError": null,
+        "screenshots": [
+          "before/screens/sad-selfie-camera-denied/failure.png"
+        ]
+      },
+      "after": {
+        "status": "passed",
+        "seconds": 28,
+        "error": null,
+        "ran": true,
+        "video": "after/videos/sad-selfie-camera-denied.mp4",
+        "recording": "saved",
+        "recordingError": null,
+        "screenshots": [
+          "after/screens/sad-selfie-camera-denied/step-25-end-extendedWaitUntil-TrackButton.png"
+        ]
+      }
+    }
+  ]
+}

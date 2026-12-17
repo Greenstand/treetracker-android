@@ -1,0 +1,165 @@
+   0.000s tb 0.6.3: "H1b Camera denied at first launch, selfie asks again" (/home/runner/work/treetracker-android/treetracker-android/e2e/flows/.ci-sad-selfie-camera-denied.yaml)
+   0.000s device: android sdk gphone64 x86 64 (emulator-5554)
+   0.140s recording the screen to recording.mp4
+   0.140s ▶ Launch app "org.greenstand.android.TreeTracker.debug"  (.ci-sad-selfie-camera-denied.yaml:9)
+   1.917s ✓ Launch app "org.greenstand.android.TreeTracker.debug"  1776 ms
+   1.917s ▶ Wait until id: permission_deny_button is visible  (.ci-sad-selfie-camera-denied.yaml:13)
+   2.004s   snapshot history: screen context changed; discarding 1 snapshots
+   2.381s   snapshot history: screen context changed; discarding 1 snapshots
+   2.849s   snapshot history: screen context changed; discarding 1 snapshots
+   3.241s   snapshot history: screen context changed; discarding 1 snapshots
+   3.241s   found id: permission_deny_button: Button "Don’t allow" #com.android.permissioncontroller:id/permission_deny_button [48,437][272,493], after 1324 ms and 5 reads
+   3.241s   the device's read had no app window yet (the app's window being replaced, or not listed yet); waits for absence do not judge on it
+   3.241s ✓ Wait until id: permission_deny_button is visible  1324 ms
+   3.241s ▶ Tap on id: permission_deny_button  (.ci-sad-selfie-camera-denied.yaml:16)
+   3.241s   found id: permission_deny_button: Button "Don’t allow" #com.android.permissioncontroller:id/permission_deny_button [48,437][272,493]
+   3.289s   found id: permission_deny_button: Button "Don’t allow" #com.android.permissioncontroller:id/permission_deny_button [48,437][272,493]
+   3.580s   tap at (160, 465): the screen changed (sent in 1 ms, waited 25 ms, held 219 ms for its new window to take input)
+   3.580s ✓ Tap on id: permission_deny_button  338 ms
+   3.580s   --annotate: holding the screen 710ms for the recording
+   4.290s ▶ Run flow when id: permission_allow_button is visible  (.ci-sad-selfie-camera-denied.yaml:18)
+   4.296s   snapshot history: screen context changed; discarding 1 snapshots
+   4.296s   found id: permission_allow_button: Button "Allow" #com.android.permissioncontroller:id/permission_allow_button [48,347][272,403]
+   4.296s   ▶ Tap on id: permission_allow_button  (.ci-sad-selfie-camera-denied.yaml:21)
+   4.296s     found id: permission_allow_button: Button "Allow" #com.android.permissioncontroller:id/permission_allow_button [48,347][272,403]
+   4.342s     found id: permission_allow_button: Button "Allow" #com.android.permissioncontroller:id/permission_allow_button [48,347][272,403]
+   4.397s     tap at (160, 375): the screen changed (sent in 1 ms, waited 52 ms)
+   4.397s   ✓ Tap on id: permission_allow_button  101 ms
+   4.397s     --annotate: holding the screen 940ms for the recording
+   5.342s ✓ Run flow when id: permission_allow_button is visible  1052 ms
+   5.342s ▶ Wait until id: LanguageOption_ENGLISH is visible  (.ci-sad-selfie-camera-denied.yaml:22)
+   5.351s   snapshot history: screen context changed; discarding 1 snapshots
+   5.879s   snapshot history: screen context changed; discarding 1 snapshots
+   5.879s   found id: LanguageOption_ENGLISH: View #LanguageOption_ENGLISH [82,224][238,304], after 536 ms and 2 reads
+   5.879s ✓ Wait until id: LanguageOption_ENGLISH is visible  536 ms
+   5.879s ▶ Tap on id: LanguageOption_ENGLISH  (.ci-sad-selfie-camera-denied.yaml:25)
+   6.068s   waited 188 ms for the last action's change to settle
+   6.079s   found id: LanguageOption_ENGLISH: View #LanguageOption_ENGLISH [82,224][238,304]
+   6.129s   found id: LanguageOption_ENGLISH: View #LanguageOption_ENGLISH [82,224][238,304]
+   6.177s   found id: LanguageOption_ENGLISH: View #LanguageOption_ENGLISH [82,224][238,304]
+   6.212s   tap at (160, 264): the screen changed (sent in 10 ms, waited 23 ms)
+   6.212s ✓ Tap on id: LanguageOption_ENGLISH  333 ms
+   6.212s   --annotate: holding the screen 960ms for the recording
+   7.177s ▶ Tap on id: ArrowForwardButton  (.ci-sad-selfie-camera-denied.yaml:26)
+   7.186s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+   7.234s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+   7.283s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+   7.443s   tap at (264, 572): the screen changed (sent in 13 ms, waited 99 ms)
+   7.443s ✓ Tap on id: ArrowForwardButton  265 ms
+   7.443s   --annotate: holding the screen 840ms for the recording
+   8.283s ▶ Tap on id: PrivacyPolicyCloseButton  (.ci-sad-selfie-camera-denied.yaml:27)
+   8.293s   snapshot history: screen context changed; discarding 2 snapshots
+   8.293s   found id: PrivacyPolicyCloseButton: View #PrivacyPolicyCloseButton [135,547][185,595]
+   8.342s   found id: PrivacyPolicyCloseButton: View #PrivacyPolicyCloseButton [135,547][185,595]
+   8.396s   found id: PrivacyPolicyCloseButton: View #PrivacyPolicyCloseButton [135,547][185,595]
+   8.439s   tap at (160, 571): the screen changed (sent in 5 ms, waited 34 ms)
+   8.439s ✓ Tap on id: PrivacyPolicyCloseButton  156 ms
+   8.439s   --annotate: holding the screen 960ms for the recording
+   9.397s ▶ Tap on id: PhoneField  (.ci-sad-selfie-camera-denied.yaml:28)
+   9.406s   snapshot history: screen context changed; discarding 1 snapshots
+   9.406s   found id: PhoneField: EditText #PhoneField [24,285][296,341]
+   9.456s   found id: PhoneField: EditText #PhoneField [24,285][296,341]
+   9.504s   found id: PhoneField: EditText #PhoneField [24,285][296,341]
+   9.581s   tap at (160, 313): the screen changed (sent in 17 ms, waited 57 ms)
+   9.581s ✓ Tap on id: PhoneField  184 ms
+   9.581s   --annotate: holding the screen 920ms for the recording
+  10.504s ▶ Input text 5551230001  (.ci-sad-selfie-camera-denied.yaml:29)
+  10.505s   typing 10 characters
+  11.030s   typed with device verification: the screen changed (sent in 372 ms, waited 151 ms)
+  11.030s ✓ Input text 5551230001  525 ms
+  11.030s   --annotate: holding the screen 470ms for the recording
+  11.505s ▶ Hide keyboard  (.ci-sad-selfie-camera-denied.yaml:30)
+  11.564s   snapshot history: screen context changed; discarding 1 snapshots
+  11.565s ✓ Hide keyboard  59 ms
+  11.565s   --annotate: holding the screen 940ms for the recording
+  12.506s ▶ Tap on id: ArrowForwardButton  (.ci-sad-selfie-camera-denied.yaml:31)
+  12.507s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  12.555s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  12.600s   tap at (264, 572): the screen changed (sent in 3 ms, waited 39 ms)
+  12.600s ✓ Tap on id: ArrowForwardButton  93 ms
+  12.600s   --annotate: holding the screen 960ms for the recording
+  13.556s ▶ Tap on id: FirstNameField  (.ci-sad-selfie-camera-denied.yaml:32)
+  13.565s   snapshot history: screen context changed; discarding 1 snapshots
+  13.565s   found id: FirstNameField: EditText #FirstNameField [12,199][308,255]
+  13.612s   found id: FirstNameField: EditText #FirstNameField [12,199][308,255]
+  13.659s   found id: FirstNameField: EditText #FirstNameField [12,199][308,255]
+  13.696s   tap at (160, 227): the screen changed (sent in 9 ms, waited 23 ms)
+  13.696s ✓ Tap on id: FirstNameField  140 ms
+  13.696s   --annotate: holding the screen 960ms for the recording
+  14.659s ▶ Input text Ada  (.ci-sad-selfie-camera-denied.yaml:33)
+  14.660s   typing 3 characters
+  14.909s   typed with device verification: the screen changed (sent in 73 ms, waited 173 ms)
+  14.909s ✓ Input text Ada  249 ms
+  14.909s   --annotate: holding the screen 750ms for the recording
+  15.659s ▶ Tap on id: LastNameField  (.ci-sad-selfie-camera-denied.yaml:34)
+  15.697s   snapshot history: screen context changed; discarding 1 snapshots
+  15.697s   found id: LastNameField: EditText #LastNameField [12,287][308,343]
+  15.726s   found id: LastNameField: EditText #LastNameField [12,287][308,343]
+  15.805s   found id: LastNameField: EditText #LastNameField [12,287][308,343]
+  15.838s   tap at (160, 315): the screen changed (sent in 10 ms, waited 21 ms)
+  15.838s ✓ Tap on id: LastNameField  178 ms
+  15.838s   --annotate: holding the screen 970ms for the recording
+  16.805s ▶ Input text Admin  (.ci-sad-selfie-camera-denied.yaml:35)
+  16.855s   typing 5 characters
+  17.115s   typed with device verification: the screen changed (sent in 91 ms, waited 167 ms)
+  17.115s ✓ Input text Admin  309 ms
+  17.115s   --annotate: holding the screen 690ms for the recording
+  17.806s ▶ Hide keyboard  (.ci-sad-selfie-camera-denied.yaml:36)
+  17.868s   snapshot history: screen context changed; discarding 2 snapshots
+  17.868s ✓ Hide keyboard  62 ms
+  17.868s   --annotate: holding the screen 940ms for the recording
+  18.806s ▶ Tap on id: ArrowForwardButton  (.ci-sad-selfie-camera-denied.yaml:37)
+  18.806s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  18.856s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  18.929s   tap at (264, 572): the screen changed (sent in 7 ms, waited 61 ms)
+  18.929s ✓ Tap on id: ArrowForwardButton  122 ms
+  18.929s   --annotate: holding the screen 930ms for the recording
+  19.857s ▶ Wait until id: permission_allow_foreground_only_button|permission_allow_button is visible  (.ci-sad-selfie-camera-denied.yaml:39)
+  19.940s   snapshot history: screen context changed; discarding 1 snapshots
+  19.985s   snapshot history: screen context changed; discarding 1 snapshots
+  19.985s   found id: permission_allow_foreground_only_button|permission_allow_button: Button "While using the app" #com.android.permissioncontroller:id/permission_allow_foreground_only_button [48,317][272,373], after 127 ms and 2 reads
+  19.985s ✓ Wait until id: permission_allow_foreground_only_button|permission_allow_button is visible  127 ms
+  19.985s ▶ Tap on id: permission_allow_foreground_only_button|permission_allow_button  (.ci-sad-selfie-camera-denied.yaml:42)
+  20.044s   waited 59 ms for the last action's change to settle
+  20.045s   found id: permission_allow_foreground_only_button|permission_allow_button: Button "While using the app" #com.android.permissioncontroller:id/permission_allow_foreground_only_button [48,317][272,373]
+  20.091s   found id: permission_allow_foreground_only_button|permission_allow_button: Button "While using the app" #com.android.permissioncontroller:id/permission_allow_foreground_only_button [48,317][272,373]
+  20.136s   found id: permission_allow_foreground_only_button|permission_allow_button: Button "While using the app" #com.android.permissioncontroller:id/permission_allow_foreground_only_button [48,317][272,373]
+  20.427s   tap at (160, 345): the screen changed (sent in 2 ms, waited 109 ms, held 176 ms for its new window to take input)
+  20.427s ✓ Tap on id: permission_allow_foreground_only_button|permission_allow_button  441 ms
+  20.427s   --annotate: holding the screen 710ms for the recording
+  21.137s ▶ Tap on id: TutorialDoneButton  (.ci-sad-selfie-camera-denied.yaml:43)
+  21.566s   snapshot history: screen context changed; discarding 1 snapshots
+  21.566s   found id: TutorialDoneButton: View #TutorialDoneButton [136,450][184,498]
+  21.621s   found id: TutorialDoneButton: View #TutorialDoneButton [136,450][184,498]
+  21.666s   found id: TutorialDoneButton: View #TutorialDoneButton [136,450][184,498]
+  21.730s   tap at (160, 474): the screen changed (sent in 6 ms, waited 16 ms)
+  21.730s ✓ Tap on id: TutorialDoneButton  593 ms
+  21.730s   --annotate: holding the screen 940ms for the recording
+  22.667s ▶ Tap on id: CaptureButton  (.ci-sad-selfie-camera-denied.yaml:44)
+  22.688s   snapshot history: screen context changed; discarding 1 snapshots
+  22.688s   found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  22.743s   found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  22.805s   found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  23.222s   tap at (160, 572): the screen changed (sent in 10 ms, waited 391 ms)
+  23.222s ✓ Tap on id: CaptureButton  554 ms
+  23.222s   --annotate: holding the screen 580ms for the recording
+  23.806s ▶ Wait until id: ApproveButton is visible  (.ci-sad-selfie-camera-denied.yaml:45)
+  23.814s   snapshot history: screen context changed; discarding 1 snapshots
+  23.814s   found id: ApproveButton: View #ApproveButton [172,544][232,604]
+  23.814s ✓ Wait until id: ApproveButton is visible  7 ms
+  23.814s ▶ Tap on id: ApproveButton  (.ci-sad-selfie-camera-denied.yaml:48)
+  23.814s   found id: ApproveButton: View #ApproveButton [172,544][232,604]
+  23.861s   found id: ApproveButton: View #ApproveButton [172,544][232,604]
+  23.906s   found id: ApproveButton: View #ApproveButton [172,544][232,604]
+  23.972s   tap at (202, 574): the screen changed (sent in 5 ms, waited 16 ms)
+  23.972s ✓ Tap on id: ApproveButton  157 ms
+  23.972s   --annotate: holding the screen 930ms for the recording
+  24.906s ▶ Wait until id: TrackButton is visible  (.ci-sad-selfie-camera-denied.yaml:49)
+  24.915s   snapshot history: screen context changed; discarding 1 snapshots
+  24.915s   found id: TrackButton: View #TrackButton [20,473][300,606]
+  24.915s ✓ Wait until id: TrackButton is visible  8 ms
+  24.915s ▶ Take screenshot step-25-end-extendedWaitUntil-TrackButton  (.ci-sad-selfie-camera-denied.yaml:52)
+  25.070s ✓ Take screenshot step-25-end-extendedWaitUntil-TrackButton  154 ms
+  25.283s --annotate: recording.mp4 is in sync (its frame times say so, within -22 ms)
+  26.351s --annotate: drew 26 captions and 14 touches on recording.mp4 in 1067 ms
+  26.351s PASSED in 26.351s
