@@ -133,6 +133,12 @@ class OrgRepo(
         return linkedOrgId.toIntOrNull()
     }
 
+    /** Makes the stored org [orgId] current as an org link's org, keeping its stored config. */
+    suspend fun useLinkedOrg(orgId: String) {
+        setOrg(orgId)
+        rememberLinkedOrg(orgId)
+    }
+
     /** Records that this org arrived from an install link, not from the picker. */
     private fun rememberLinkedOrg(orgId: String) {
         prefs.edit().putString(LINKED_ORG_ID_KEY, orgId).commit()

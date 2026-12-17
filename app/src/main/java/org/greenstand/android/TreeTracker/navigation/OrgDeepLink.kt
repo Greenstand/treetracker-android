@@ -17,6 +17,7 @@ package org.greenstand.android.TreeTracker.navigation
 
 import android.content.Intent
 import android.net.Uri
+import org.greenstand.android.TreeTracker.models.organization.OrgLink
 
 internal object OrgAppLink {
     const val SCHEME = "https"
@@ -29,8 +30,8 @@ internal object OrgAppLink {
 /**
  * Parses an org link from the launching intent into the start route. The verified App Link
  * ([OrgAppLink]) is the only link the app accepts. Navigation 3 has no built-in deep
- * link support, so this replaces the Nav2 `navDeepLink` on the splash destination. Handled at
- * cold start only, matching the pre-migration behavior.
+ * link support, so this replaces the Nav2 `navDeepLink` on the splash destination. A link that
+ * reaches the running app is handled by `TreeTrackerActivity.onNewIntent` with [parseOrgLink].
  */
 fun parseStartRoute(intent: Intent?): SplashRoute {
     val uri = intent?.data ?: return SplashRoute()
@@ -39,6 +40,17 @@ fun parseStartRoute(intent: Intent?): SplashRoute {
         orgId = uri.getQueryParameter(OrgAppLink.ORG_ID_PARAM),
         orgName = uri.getQueryParameter(OrgAppLink.ORG_NAME_PARAM),
     )
+}
+
+/**
+ * The org of an org link in [intent], or null when [intent] carries no org link or the link has no
+ * `org_id`. Used for a link that reaches the running app (`onNewIntent`), where there is no splash
+ * screen to read [parseStartRoute]'s route.
+ */
+fun parseOrgLink(intent: Intent?): OrgLink? {
+    val route = parseStartRoute(intent)
+    val orgId = route.orgId?.takeIf { it.isNotBlank() } ?: return null
+    return OrgLink(orgId, route.orgName.orEmpty())
 }
 
 private fun Uri.isOrgAppLink(): Boolean =

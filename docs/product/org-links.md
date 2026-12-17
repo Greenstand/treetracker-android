@@ -30,6 +30,9 @@ Org links are verified Android App Links, and the only way to link into the app:
 the app. The custom `app://mobile.treetracker.org/org` deep link was removed. See
 [Org Link Features](org-link-features.md) and [task 119](../tasks/task_119/README.md).
 
+A link tapped while the app is running applies its org at once (the screen the user is on stays),
+then refreshes it from Remote Config: [task 124](../tasks/task_124/README.md).
+
 ## Debug Overrides
 
 Debug builds can override the current org's link settings from Settings → Dev Options →
