@@ -1,0 +1,39 @@
+# B3b (#1479): system back on image review returns to capture without saving, and the next photo
+# opens image review again. It used to be saved as a tree at once: back popped the screen without
+# stepping the capture flow back, so the next photo went "past" review.
+appId: org.greenstand.android.TreeTracker.debug
+name: B3b System back on image review
+tags: [capture]
+---
+- launchApp: {clearState: true}
+- runFlow:
+    file: subflows/signup.yaml
+    env: {CREDENTIAL: Phone, IDENTIFIER: "5551230001", FIRST_NAME: Ada, LAST_NAME: Admin}
+- runFlow:
+    file: subflows/start-capture.yaml
+    env: {WALLET: "5551230001"}
+- tapOn: {id: CaptureButton}
+- extendedWaitUntil:
+    visible: {id: TutorialDoneButton}
+    timeout: 30000
+- tapOn: {id: TutorialDoneButton}
+- assertVisible: {id: ApproveButton}
+# System back: capture again.
+- back
+- extendedWaitUntil:
+    visible: {id: CaptureButton}
+    timeout: 15000
+# The next photo opens image review again; nothing is saved yet.
+- tapOn: {id: CaptureButton}
+- extendedWaitUntil:
+    visible: {id: ApproveButton}
+    timeout: 30000
+- tapOn: {id: DeclineButton}
+- extendedWaitUntil:
+    visible: {id: CaptureButton}
+    timeout: 15000
+- tapOn: {id: ArrowBackButton}
+- extendedWaitUntil:
+    visible: {id: TrackButton}
+    timeout: 15000
+- assertVisible: {id: TreesToSyncCount, text: "0"}

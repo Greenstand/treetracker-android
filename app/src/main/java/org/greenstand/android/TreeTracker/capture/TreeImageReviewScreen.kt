@@ -15,6 +15,7 @@
  */
 package org.greenstand.android.TreeTracker.capture
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -55,6 +56,13 @@ fun TreeImageReviewScreen(
     val state by viewModel.state.collectAsState()
 
     HandleUIEvents(viewModel)
+
+    // System back must step the capture flow back like the decline button does. Without this,
+    // Navigation 3 pops the screen but the flow's index stays on image review, so the next photo
+    // is saved at once without review (#1479).
+    BackHandler {
+        viewModel.handleAction(TreeImageReviewAction.NavigateBack)
+    }
 
     TreeImageReview(
         state = state,
