@@ -84,10 +84,17 @@ class CaptureFlowNavigationController(
         }
     }
 
+    /**
+     * Ends the session and opens user select on top of the Dashboard. Everything above the
+     * Dashboard (the previous user select, setup and capture screens) is popped, and the Dashboard
+     * stays under user select so Back returns to it (#1411). Popping the Dashboard too would leave
+     * this session's capture entry under the next Dashboard, and the next capture screen would
+     * reuse its ViewModel without reopening the capture scope (#1478).
+     */
     fun goToUserSelect(navigator: Navigator) {
         endSession()
         navigator.throttledNavigate(UserSelectRoute) {
-            popUpTo<DashboardRoute> { inclusive = true }
+            popUpTo<DashboardRoute>()
             launchSingleTop = true
         }
     }

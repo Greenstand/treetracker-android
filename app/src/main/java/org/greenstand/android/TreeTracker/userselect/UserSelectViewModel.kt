@@ -105,8 +105,8 @@ class UserSelectViewModel(
      * Starts capture setup again if capture ended it while this ViewModel stayed alive.
      *
      * Leaving capture for user select (`CaptureFlowNavigationController.goToUserSelect`) closes
-     * the setup scope and replaces the back stack with `UserSelectRoute` in one step. That
-     * route's entry never leaves the back stack, so Navigation 3 keeps its ViewModel and `init`
+     * the setup scope and pops back to the Dashboard and pushes `UserSelectRoute` in one step.
+     * That route's entry never leaves the back stack, so Navigation 3 keeps its ViewModel and `init`
      * doesn't run again. The capture setup user select screen calls this each time it is shown:
      * it reopens the setup scope and clears the selection, which belonged to the ended session.
      * While the scope is still open (e.g. Back from a later setup screen) it changes nothing.

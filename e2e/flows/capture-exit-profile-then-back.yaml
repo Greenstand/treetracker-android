@@ -1,0 +1,63 @@
+# B5c (#1478, #1411): leaving capture through the profile icon must leave the Dashboard under user
+# select, so that:
+# - Back on that user select returns to the Dashboard (#1411; it used to close the app);
+# - the later capture sessions still work. Profile icon, capture again, back arrow, then capture a
+#   third time and tap the back arrow: it used to crash with "CaptureFlowScope not open", because
+#   the second session's capture screen stayed under the Dashboard and the third one reused its
+#   ViewModel without reopening the capture scope.
+appId: org.greenstand.android.TreeTracker.debug
+name: B5c Profile exit then two more sessions
+tags: [capture]
+---
+- launchApp: {clearState: true}
+- runFlow:
+    file: subflows/signup.yaml
+    env: {CREDENTIAL: Phone, IDENTIFIER: "5551230001", FIRST_NAME: Ada, LAST_NAME: Admin}
+# Session 1: leave it with the profile icon.
+- runFlow:
+    file: subflows/start-capture.yaml
+    env: {WALLET: "5551230001"}
+- tapOn: {id: UserImageButton}
+- extendedWaitUntil:
+    visible: {id: "UserButton_5551230001"}
+    timeout: 15000
+# Session 2 starts from that user select.
+- tapOn: {id: "UserButton_5551230001"}
+- tapOn: {id: ArrowForwardButton}
+- extendedWaitUntil:
+    visible: {id: OrgNameField}
+    timeout: 15000
+- tapOn: {id: ArrowForwardButton}
+- runFlow:
+    when: {visible: {id: TutorialDoneButton}}
+    commands:
+      - tapOn: {id: TutorialDoneButton}
+- extendedWaitUntil:
+    visible: {id: CaptureButton}
+    timeout: 30000
+# Session 2: leave it with the back arrow.
+- tapOn: {id: ArrowBackButton}
+- extendedWaitUntil:
+    visible: {id: TrackButton}
+    timeout: 15000
+# Session 3: the back arrow returns to the Dashboard (it used to crash).
+- runFlow:
+    file: subflows/start-capture.yaml
+    env: {WALLET: "5551230001"}
+- tapOn: {id: ArrowBackButton}
+- extendedWaitUntil:
+    visible: {id: TrackButton}
+    timeout: 15000
+- assertNotVisible: {id: CaptureButton}
+# Profile icon once more: Back on user select returns to the Dashboard (it used to close the app).
+- runFlow:
+    file: subflows/start-capture.yaml
+    env: {WALLET: "5551230001"}
+- tapOn: {id: UserImageButton}
+- extendedWaitUntil:
+    visible: {id: "UserButton_5551230001"}
+    timeout: 15000
+- back
+- extendedWaitUntil:
+    visible: {id: TrackButton}
+    timeout: 15000

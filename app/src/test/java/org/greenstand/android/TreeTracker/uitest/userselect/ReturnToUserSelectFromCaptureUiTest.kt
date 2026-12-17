@@ -159,7 +159,7 @@ class ReturnToUserSelectFromCaptureUiTest : ComposeUiTest() {
         composeTestRule.runOnIdle { captureFlowNav.goToUserSelect(navigator) }
         composeTestRule.waitForIdle()
 
-        assertEquals(listOf(UserSelectRoute), backStack.toList())
+        assertEquals(listOf(DashboardRoute, UserSelectRoute), backStack.toList())
         assertTrue(
             "Returning to user select from capture reused the previous UserSelectViewModel " +
                 "($userSelectViewModelsCreated created), so the capture setup scope closed by " +
