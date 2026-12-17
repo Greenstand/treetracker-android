@@ -1,0 +1,96 @@
+1
+00:00:00,000 --> 00:00:00,076
+Set permissions
+
+2
+00:00:00,076 --> 00:00:01,731
+Launch app "org.greenstand.android.TreeTracker.debug"
+
+3
+00:00:01,731 --> 00:00:03,806
+Wait until id: TrackButton is visible
+
+4
+00:00:03,806 --> 00:00:04,964
+Tap on id: TrackButton
+
+5
+00:00:04,964 --> 00:00:06,096
+Tap on id: UserButton_5551230001
+
+6
+00:00:06,096 --> 00:00:07,214
+Tap on id: ArrowForwardButton
+
+7
+00:00:07,214 --> 00:00:07,222
+Wait until id: OrgNameField is visible
+
+8
+00:00:07,222 --> 00:00:08,223
+Press Home key
+
+9
+00:00:08,223 --> 00:00:09,224
+Open https://app.treetracker.org/?org_name=App%20Link%20Trees&org_id=424242
+
+10
+00:00:09,224 --> 00:00:09,232
+Wait until id: OrgNameField is visible
+
+11
+00:00:09,232 --> 00:00:10,233
+Press back
+
+12
+00:00:10,233 --> 00:00:10,245
+Assert that id: UserButton_5551230001 is visible
+
+13
+00:00:10,245 --> 00:00:11,246
+Press back
+
+14
+00:00:11,246 --> 00:00:11,255
+Assert that id: TrackButton is visible
+
+15
+00:00:11,255 --> 00:00:12,353
+Tap on id: TrackButton
+
+16
+00:00:12,353 --> 00:00:13,459
+Tap on id: UserButton_5551230001
+
+17
+00:00:13,459 --> 00:00:14,564
+Tap on id: ArrowForwardButton
+
+18
+00:00:21,594 --> 00:00:21,607
+Wait until id: CaptureButton is visible
+
+19
+00:00:21,607 --> 00:00:21,637
+Assert that id: OrgNameField is not visible
+
+20
+00:00:21,637 --> 00:00:22,699
+Tap on id: ArrowBackButton
+
+21
+00:00:22,699 --> 00:00:25,812
+Long press on id: TopBarLogo
+
+22
+00:00:25,812 --> 00:00:25,821
+Assert that "424242", id: CurrentOrgId is visible
+
+23
+00:00:25,821 --> 00:00:25,828
+Assert that "App Link Trees", id: CurrentOrgName is visible
+
+24
+00:00:25,828 --> 00:00:25,989
+Take screenshot step-24-end-assertVisible-CurrentOrgName
+
