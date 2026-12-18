@@ -79,6 +79,7 @@ The `treetracker-e2e://` links exist only in debug/dev builds:
 | `treetracker-e2e://dev-options` | Dev options, with Dashboard under it for Back |
 | `treetracker-e2e://capture` | Capture with a real session for the admin, with Dashboard under it |
 | `treetracker-e2e://setup` | API 35/36 fixture fallback; used by the script after reset |
+| `treetracker-e2e://seed?...` | Seeds orgs, accounts and trees from its parameters, then opens a screen (below) |
 
 The screen links take three optional parameters. All finish before the screen renders, so a flow
 only has to wait for the screen. Only debug builds accept them; dev builds, which reach testers,
@@ -100,6 +101,38 @@ restoring network settings.
 
 For navigation/onboarding tests, continue using the real entry points. The
 first-screen flow runs before seeding because it deliberately clears app data.
+
+## One link that seeds the app
+
+`treetracker-e2e://seed` sets up a fresh install in one step and opens a screen, so a flow that
+doesn't test sign-up or org links can skip them. Debug builds only (dev builds ignore it). It
+creates the orgs, then the accounts, then the trees, through the same code as the org link,
+sign-up and `captureTrees`, and renders the screen once they are saved:
+
+```yaml
+- launchApp:
+    clearState: true   # a fresh install, with runtime permissions granted
+- stopApp
+- openLink: treetracker-e2e://seed?org=e2e-seed,E2E%20Seed&orgSetup=user-select,session-note&user=Ada,Admin,5551230001&user=Bob,Planter,5551230002&trees=3&trees=5551230002:2
+- extendedWaitUntil:
+    visible: {id: TrackButton}
+    timeout: 30000
+```
+
+| Parameter | Effect |
+| --- | --- |
+| `user=First,Last[,phone or email]` | Repeatable, in order. The first account on the device becomes the admin. Without a phone or email, a random unused `555` phone. Default: `Ada,Admin,5551230001`. An existing wallet is kept |
+| `org=<id>[,<name>]` | Repeatable. Adds the org as an org link with Remote Config would, with the minimal flows (user select; capture, review). The last one becomes the current org |
+| `orgSetup=<steps>` | The current org's setup steps: `user-select`, `wallet-select`, `session-note`, `add-org` |
+| `orgCapture=<steps>` | The current org's capture steps: `capture`, `review`, `tree-height`; add a feature with `:`, as in `review:forceNote` |
+| `trees=N` or `trees=<wallet>:N` | Repeatable. N trees for the admin, or for that wallet, each set in one finished session |
+| `lat=..&lon=..` | Where the trees go (within about 80 m). Default -3.5, 37.3 |
+| `note=..` | The trees' note |
+| `screen=dashboard` | Or `dev-options` or `capture`, as the screen links above. `storage` and `syncChecks` work here too |
+
+Encode spaces as `%20`. A bad parameter shows "E2E link failed: <reason>" in a toast and writes
+it to `files/e2e-setup-result.txt` (`ready` on success), and no screen opens.
+`flows/seed-link.yaml` is the example.
 
 ## Ids for flows
 

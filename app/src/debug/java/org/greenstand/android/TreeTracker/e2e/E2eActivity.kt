@@ -17,6 +17,7 @@ package org.greenstand.android.TreeTracker.e2e
 
 import android.net.Uri
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -60,7 +61,7 @@ class E2eActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val uri = intent.data
-        if (uri?.scheme != "treetracker-e2e" || uri.host !in setOf("setup", "dashboard", "dev-options", "capture")) {
+        if (uri?.scheme != "treetracker-e2e" || uri.host !in setOf("setup", "seed", "dashboard", "dev-options", "capture")) {
             finish()
             return
         }
@@ -79,12 +80,30 @@ class E2eActivity : AppCompatActivity() {
                     return@launch
                 }
 
+                // seed: creates orgs, accounts and trees from the link, then opens ?screen=.
+                // Debug builds only, like the test parameters below.
+                val seed =
+                    if (uri.host == "seed") {
+                        if (BuildConfig.BUILD_TYPE != "debug") {
+                            Timber.w("Ignoring treetracker-e2e://seed outside debug builds")
+                            finish()
+                            return@launch
+                        }
+                        E2eSeed.parse(uri::getQueryParameters)
+                    } else {
+                        null
+                    }
                 withContext(Dispatchers.IO) {
+                    seed?.let {
+                        E2eSeeder(get(), get(), AgentAccountCreator(get(), get()), treeCapturer()).seed(it)
+                        File(filesDir, SETUP_RESULT).writeText("ready")
+                    }
                     get<OrgRepo>().ensureInitialized()
                     get<DeviceConfigUpdater>().saveLatestConfig()
                     checkNotNull(get<UserRepo>().getPowerUser()) { "Run e2e/setup-device.sh first" }
                     // ?trees=N adds N trees. Done before the screen renders, so a flow waits for the screen.
-                    testParameter(uri, "trees")?.let { seedTrees(it.toInt()) }
+                    // A seed link has already added its trees.
+                    if (seed == null) testParameter(uri, "trees")?.let { seedTrees(it.toInt()) }
                 }
                 // ?storage=ok|slow replaces S3 with FakeObjectStorage (?delayMs= sets the slow delay).
                 testParameter(uri, "storage")?.let {
@@ -96,7 +115,7 @@ class E2eActivity : AppCompatActivity() {
                     FeatureFlags.releaseSyncChecks = true
                 }
                 val routes =
-                    when (uri.host) {
+                    when (seed?.screen ?: uri.host) {
                         "dev-options" -> listOf(DashboardRoute, DevOptionsRoute)
                         "capture" -> captureBackStack()
                         else -> listOf(DashboardRoute)
@@ -110,7 +129,9 @@ class E2eActivity : AppCompatActivity() {
                 throw e
             } catch (e: Exception) {
                 Timber.e(e, "E2E link failed")
-                if (uri.host == "setup") {
+                // A flow sees this instead of a screen that never comes.
+                Toast.makeText(this@E2eActivity, "E2E link failed: ${e.message}", Toast.LENGTH_LONG).show()
+                if (uri.host == "setup" || uri.host == "seed") {
                     withContext(Dispatchers.IO) {
                         File(filesDir, SETUP_RESULT).writeText("error: ${e.message}")
                     }
