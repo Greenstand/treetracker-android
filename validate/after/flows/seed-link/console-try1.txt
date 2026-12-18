@@ -1,0 +1,17 @@
+▶ Seed link on sdk gphone64 x86 64
+  ✓ Launch app "org.greenstand.android.TreeTracker.debug"  1.6s
+  ✓ Stop app "org.greenstand.android.TreeTracker.debug"  346ms
+  ✓ Open treetracker-e2e://seed?org=e2e-seed,E2E%20Seed&orgSetup=user-select,session-note&user=Ada,Admin,5551230001&user=Bob,Planter,5551230002&trees=3&trees=5551230002:2  983ms
+  ✓ Wait until id: TrackButton is visible  1.2s
+  ✓ Assert that "5", id: TreesToSyncCount is visible  17ms
+  ✓ Tap on id: TrackButton  287ms
+  ✓ Wait until id: UserButton_5551230002 is visible  17ms
+  ✓ Assert that id: UserButton_5551230001 is visible  13ms
+  ✓ Tap on id: UserButton_5551230002  235ms
+  ✓ Tap on id: ArrowForwardButton  266ms
+  ✓ Wait until id: SessionNoteField is visible  10ms
+  ✓ Take screenshot step-11-end-extendedWaitUntil-SessionNoteField  121ms
+    log: --record: the recording could not be saved: adb pull /sdcard/tb-recording-1.mp4 build/flow-results/validate/after/flows/seed-link/tb/Seed_link/recording.mp4: exit status 1: 
+✓ Seed link passed in 9.7s
+
+1 passed in 11.0s

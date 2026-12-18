@@ -1,0 +1,56 @@
+   0.000s tb 0.6.3: "Seed link" (/home/runner/work/treetracker-android/treetracker-android/e2e/flows/.ci-seed-link.yaml)
+   0.000s device: android sdk gphone64 x86 64 (emulator-5554)
+   0.157s recording the screen to recording.mp4
+   0.157s ▶ Launch app "org.greenstand.android.TreeTracker.debug"  (.ci-seed-link.yaml:9)
+   1.770s ✓ Launch app "org.greenstand.android.TreeTracker.debug"  1612 ms
+   1.770s ▶ Stop app "org.greenstand.android.TreeTracker.debug"  (.ci-seed-link.yaml:11)
+   1.993s ✓ Stop app "org.greenstand.android.TreeTracker.debug"  223 ms
+   1.993s   --annotate: holding the screen 780ms for the recording
+   2.770s ▶ Open treetracker-e2e://seed?org=e2e-seed,E2E%20Seed&orgSetup=user-select,session-note&user=Ada,Admin,5551230001&user=Bob,Planter,5551230002&trees=3&trees=5551230002:2  (.ci-seed-link.yaml:12)
+   3.912s ✓ Open treetracker-e2e://seed?org=e2e-seed,E2E%20Seed&orgSetup=user-select,session-note&user=Ada,Admin,5551230001&user=Bob,Planter,5551230002&trees=3&trees=5551230002:2  1141 ms
+   3.912s ▶ Wait until id: TrackButton is visible  (.ci-seed-link.yaml:13)
+   5.162s   snapshot history: screen context changed; discarding 1 snapshots
+   5.162s   found id: TrackButton: View #TrackButton [20,473][300,606], after 1250 ms and 3 reads
+   5.162s   the device's window list had no readable app window (0 windows without a root); a read past the accessibility cache found app window 34
+   5.162s ✓ Wait until id: TrackButton is visible  1250 ms
+   5.162s ▶ Assert that "5", id: TreesToSyncCount is visible  (.ci-seed-link.yaml:16)
+   5.181s   snapshot history: screen context changed; discarding 1 snapshots
+   5.181s   found "5", id: TreesToSyncCount: TextView "5" #TreesToSyncCount [81,233][91,300]
+   5.181s ✓ Assert that "5", id: TreesToSyncCount is visible  18 ms
+   5.181s ▶ Tap on id: TrackButton  (.ci-seed-link.yaml:17)
+   5.181s   found id: TrackButton: View #TrackButton [20,473][300,606]
+   5.309s   waited 128 ms for a still screen
+   5.324s   found id: TrackButton: View #TrackButton [20,473][300,606]
+   5.500s   tap at (160, 539): the screen changed (sent in 15 ms, waited 113 ms)
+   5.500s ✓ Tap on id: TrackButton  318 ms
+   5.500s   --annotate: holding the screen 820ms for the recording
+   6.325s ▶ Wait until id: UserButton_5551230002 is visible  (.ci-seed-link.yaml:18)
+   6.340s   snapshot history: screen context changed; discarding 1 snapshots
+   6.340s   found id: UserButton_5551230002: View #UserButton_5551230002 [168,42][304,312]
+   6.340s ✓ Wait until id: UserButton_5551230002 is visible  15 ms
+   6.340s ▶ Assert that id: UserButton_5551230001 is visible  (.ci-seed-link.yaml:21)
+   6.353s   found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+   6.353s ✓ Assert that id: UserButton_5551230001 is visible  12 ms
+   6.353s ▶ Tap on id: UserButton_5551230002  (.ci-seed-link.yaml:22)
+   6.353s   found id: UserButton_5551230002: View #UserButton_5551230002 [168,42][304,312]
+   6.406s   found id: UserButton_5551230002: View #UserButton_5551230002 [168,42][304,312]
+   6.458s   found id: UserButton_5551230002: View #UserButton_5551230002 [168,42][304,312]
+   6.577s   tap at (236, 177): the screen changed (sent in 10 ms, waited 103 ms)
+   6.577s ✓ Tap on id: UserButton_5551230002  224 ms
+   6.577s   --annotate: holding the screen 880ms for the recording
+   7.459s ▶ Tap on id: ArrowForwardButton  (.ci-seed-link.yaml:23)
+   7.473s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+   7.526s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+   7.577s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+   7.709s   tap at (264, 572): the screen changed (sent in 7 ms, waited 122 ms)
+   7.709s ✓ Tap on id: ArrowForwardButton  250 ms
+   7.709s   --annotate: holding the screen 870ms for the recording
+   8.577s ▶ Wait until id: SessionNoteField is visible  (.ci-seed-link.yaml:25)
+   8.593s   snapshot history: screen context changed; discarding 2 snapshots
+   8.593s   found id: SessionNoteField: EditText #SessionNoteField [12,132][308,516]
+   8.593s ✓ Wait until id: SessionNoteField is visible  15 ms
+   8.593s ▶ Take screenshot step-11-end-extendedWaitUntil-SessionNoteField  (.ci-seed-link.yaml:28)
+   8.706s ✓ Take screenshot step-11-end-extendedWaitUntil-SessionNoteField  113 ms
+   8.943s --annotate: recording.mp4 is in sync (its frame times say so, within -17 ms)
+   9.240s --annotate: drew 12 captions and 3 touches on recording.mp4 in 297 ms
+   9.240s PASSED in 9.24s

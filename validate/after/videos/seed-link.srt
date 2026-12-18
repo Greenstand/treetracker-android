@@ -1,0 +1,48 @@
+1
+00:00:00,000 --> 00:00:01,612
+Launch app "org.greenstand.android.TreeTracker.debug"
+
+2
+00:00:01,612 --> 00:00:02,613
+Stop app "org.greenstand.android.TreeTracker.debug"
+
+3
+00:00:02,613 --> 00:00:03,754
+Open treetracker-e2e://seed?org=e2e-seed,E2E%20Seed&orgSetup=user-select,session-note&user=Ada,Admin,5551230001&user=Bo…
+
+4
+00:00:03,754 --> 00:00:05,004
+Wait until id: TrackButton is visible
+
+5
+00:00:05,004 --> 00:00:05,023
+Assert that "5", id: TreesToSyncCount is visible
+
+6
+00:00:05,023 --> 00:00:06,167
+Tap on id: TrackButton
+
+7
+00:00:06,167 --> 00:00:06,182
+Wait until id: UserButton_5551230002 is visible
+
+8
+00:00:06,182 --> 00:00:06,195
+Assert that id: UserButton_5551230001 is visible
+
+9
+00:00:06,195 --> 00:00:07,301
+Tap on id: UserButton_5551230002
+
+10
+00:00:07,301 --> 00:00:08,419
+Tap on id: ArrowForwardButton
+
+11
+00:00:08,419 --> 00:00:08,435
+Wait until id: SessionNoteField is visible
+
+12
+00:00:08,435 --> 00:00:08,548
+Take screenshot step-11-end-extendedWaitUntil-SessionNoteField
+
