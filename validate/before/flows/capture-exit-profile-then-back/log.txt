@@ -1,0 +1,321 @@
+   0.000s tb 0.6.3: "B5c Profile exit then two more sessions" (/home/runner/work/treetracker-android/treetracker-android/e2e/flows/.ci-capture-exit-profile-then-back.yaml)
+   0.001s device: android sdk gphone64 x86 64 (emulator-5554)
+   0.546s recording the screen to recording.mp4
+   0.547s ▶ Launch app "org.greenstand.android.TreeTracker.debug"  (.ci-capture-exit-profile-then-back.yaml:12)
+   6.849s ✓ Launch app "org.greenstand.android.TreeTracker.debug"  6302 ms
+   6.850s ▶ Run Sign up  (.ci-capture-exit-profile-then-back.yaml:13)
+   6.850s   ▶ Wait until id: LanguageOption_ENGLISH is visible  (signup.yaml:6)
+   7.998s     snapshot history: screen context changed; discarding 1 snapshots
+  10.076s     snapshot history: screen context changed; discarding 1 snapshots
+  10.076s     found id: LanguageOption_ENGLISH: View #LanguageOption_ENGLISH [82,224][238,304], after 3226 ms and 3 reads
+  10.076s     the device's window list had no readable app window (0 windows without a root); a read past the accessibility cache found app window 9
+  10.076s   ✓ Wait until id: LanguageOption_ENGLISH is visible  3226 ms
+  10.076s   ▶ Tap on id: LanguageOption_ENGLISH  (signup.yaml:9)
+  10.160s     found id: LanguageOption_ENGLISH: View #LanguageOption_ENGLISH [82,224][238,304]
+  10.240s     waited 79 ms for a still screen
+  10.282s     found id: LanguageOption_ENGLISH: View #LanguageOption_ENGLISH [82,224][238,304]
+  10.441s     tap at (160, 264): the screen changed (sent in 44 ms, waited 58 ms)
+  10.442s   ✓ Tap on id: LanguageOption_ENGLISH  365 ms
+  10.442s     --annotate: holding the screen 840ms for the recording
+  11.283s   ▶ Tap on id: ArrowForwardButton  (signup.yaml:10)
+  11.304s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  11.371s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  11.463s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  11.684s     tap at (264, 572): the screen changed (sent in 38 ms, waited 179 ms)
+  11.684s   ✓ Tap on id: ArrowForwardButton  401 ms
+  11.684s     --annotate: holding the screen 780ms for the recording
+  12.464s   ▶ Tap on id: PrivacyPolicyCloseButton  (signup.yaml:11)
+  12.527s     snapshot history: screen context changed; discarding 2 snapshots
+  12.528s     found id: PrivacyPolicyCloseButton: View #PrivacyPolicyCloseButton [135,547][185,595]
+  12.592s     found id: PrivacyPolicyCloseButton: View #PrivacyPolicyCloseButton [135,547][185,595]
+  12.654s     found id: PrivacyPolicyCloseButton: View #PrivacyPolicyCloseButton [135,547][185,595]
+  12.748s     tap at (160, 571): the screen changed (sent in 10 ms, waited 37 ms)
+  12.748s   ✓ Tap on id: PrivacyPolicyCloseButton  284 ms
+  12.748s     --annotate: holding the screen 910ms for the recording
+  13.655s   ▶ Run flow when "${CREDENTIAL == 'Email'}" is true  (signup.yaml:12)
+  13.673s     condition not met ("${CREDENTIAL == 'Email'}" is true): skipped
+  13.673s   ○ Run flow when "${CREDENTIAL == 'Email'}" is true  17 ms
+  13.673s   ▶ Run flow when "${CREDENTIAL != 'Email'}" is true  (signup.yaml:17)
+  13.673s     ▶ Tap on id: PhoneCredentialButton  (signup.yaml:20)
+  13.690s       snapshot history: screen context changed; discarding 1 snapshots
+  13.690s       found id: PhoneCredentialButton: View #PhoneCredentialButton [28,219][148,269]
+  13.746s       found id: PhoneCredentialButton: View #PhoneCredentialButton [28,219][148,269]
+  14.757s       tap at (88, 244): nothing changed (sent in 6 ms, waited 1000 ms)
+  14.757s     ✓ Tap on id: PhoneCredentialButton  1084 ms
+  14.757s     ▶ Tap on id: PhoneField  (signup.yaml:21)
+  14.768s       found id: PhoneField: EditText #PhoneField [24,285][296,341]
+  14.819s       found id: PhoneField: EditText #PhoneField [24,285][296,341]
+  14.990s       tap at (160, 313): the screen changed (sent in 25 ms, waited 101 ms)
+  14.990s     ✓ Tap on id: PhoneField  232 ms
+  14.990s       --annotate: holding the screen 830ms for the recording
+  15.820s   ✓ Run flow when "${CREDENTIAL != 'Email'}" is true  2146 ms
+  15.820s   ▶ Input text ${IDENTIFIER}  (signup.yaml:22)
+  15.822s     typing 10 characters
+  16.428s     typed with device verification: the screen changed (sent in 444 ms, waited 156 ms)
+  16.428s   ✓ Input text 5551230001  608 ms
+  16.428s     --annotate: holding the screen 390ms for the recording
+  16.821s   ▶ Hide keyboard  (signup.yaml:23)
+  16.997s     snapshot history: screen context changed; discarding 1 snapshots
+  16.997s   ✓ Hide keyboard  176 ms
+  16.997s     --annotate: holding the screen 820ms for the recording
+  17.821s   ▶ Tap on id: ArrowForwardButton  (signup.yaml:24)
+  17.821s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  17.873s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  17.999s     tap at (264, 572): the screen changed (sent in 10 ms, waited 70 ms)
+  17.999s   ✓ Tap on id: ArrowForwardButton  177 ms
+  17.999s     --annotate: holding the screen 870ms for the recording
+  18.873s   ▶ Tap on id: FirstNameField  (signup.yaml:25)
+  18.884s     snapshot history: screen context changed; discarding 1 snapshots
+  18.884s     found id: FirstNameField: EditText #FirstNameField [12,199][308,255]
+  18.938s     found id: FirstNameField: EditText #FirstNameField [12,199][308,255]
+  18.997s     found id: FirstNameField: EditText #FirstNameField [12,199][308,255]
+  19.074s     tap at (160, 227): the screen changed (sent in 19 ms, waited 53 ms)
+  19.074s   ✓ Tap on id: FirstNameField  200 ms
+  19.074s     --annotate: holding the screen 920ms for the recording
+  19.997s   ▶ Input text ${FIRST_NAME}  (signup.yaml:26)
+  19.998s     typing 3 characters
+  20.296s     typed with device verification: the screen changed (sent in 155 ms, waited 134 ms)
+  20.297s   ✓ Input text Ada  299 ms
+  20.297s     --annotate: holding the screen 700ms for the recording
+  20.998s   ▶ Tap on id: LastNameField  (signup.yaml:27)
+  21.045s     snapshot history: screen context changed; discarding 1 snapshots
+  21.046s     found id: LastNameField: EditText #LastNameField [12,287][308,343]
+  21.081s     found id: LastNameField: EditText #LastNameField [12,287][308,343]
+  21.167s     found id: LastNameField: EditText #LastNameField [12,287][308,343]
+  21.167s     it was moving: at rest after 86 ms at [12,287][308,343]
+  21.282s     tap at (160, 315): the screen changed (sent in 19 ms, waited 51 ms)
+  21.282s   ✓ Tap on id: LastNameField  283 ms
+  21.282s     --annotate: holding the screen 890ms for the recording
+  22.168s   ▶ Input text ${LAST_NAME}  (signup.yaml:28)
+  22.220s     typing 5 characters
+  22.496s     typed with device verification: the screen changed (sent in 119 ms, waited 152 ms)
+  22.497s   ✓ Input text Admin  328 ms
+  22.497s     --annotate: holding the screen 670ms for the recording
+  23.168s   ▶ Hide keyboard  (signup.yaml:29)
+  23.249s     snapshot history: screen context changed; discarding 2 snapshots
+  23.249s   ✓ Hide keyboard  81 ms
+  23.249s     --annotate: holding the screen 920ms for the recording
+  24.168s   ▶ Tap on id: ArrowForwardButton  (signup.yaml:30)
+  24.168s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  24.224s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  24.379s     tap at (264, 572): the screen changed (sent in 13 ms, waited 136 ms)
+  24.379s   ✓ Tap on id: ArrowForwardButton  210 ms
+  24.379s     --annotate: holding the screen 850ms for the recording
+  25.225s   ▶ Tap on id: TutorialDoneButton  (signup.yaml:31)
+  25.344s     waited 119 ms for the last action's change to settle
+  26.776s     snapshot history: screen context changed; discarding 1 snapshots
+  26.776s     found id: TutorialDoneButton: View #TutorialDoneButton [136,450][184,498]
+  26.807s     found id: TutorialDoneButton: View #TutorialDoneButton [136,450][184,498]
+  26.856s     found id: TutorialDoneButton: View #TutorialDoneButton [136,450][184,498]
+  26.923s     found id: TutorialDoneButton: View #TutorialDoneButton [136,450][184,498]
+  26.992s     tap at (160, 474): the screen changed (sent in 18 ms, waited 16 ms)
+  26.992s     the device's window list lacked window 12, which had just opened, and held the screen before it; a read past the accessibility cache found it
+  26.992s   ✓ Tap on id: TutorialDoneButton  1767 ms
+  26.992s     --annotate: holding the screen 930ms for the recording
+  27.923s   ▶ Tap on id: CaptureButton  (signup.yaml:32)
+  27.954s     snapshot history: screen context changed; discarding 1 snapshots
+  27.954s     found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  28.020s     found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  28.087s     found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  28.572s     tap at (160, 572): the screen changed (sent in 30 ms, waited 404 ms)
+  28.572s   ✓ Tap on id: CaptureButton  648 ms
+  28.572s     --annotate: holding the screen 510ms for the recording
+  29.088s   ▶ Wait until id: ApproveButton is visible  (signup.yaml:33)
+  29.095s     snapshot history: screen context changed; discarding 1 snapshots
+  29.095s     found id: ApproveButton: View #ApproveButton [172,544][232,604]
+  29.095s   ✓ Wait until id: ApproveButton is visible  7 ms
+  29.095s   ▶ Tap on id: ApproveButton  (signup.yaml:36)
+  29.096s     found id: ApproveButton: View #ApproveButton [172,544][232,604]
+  29.146s     found id: ApproveButton: View #ApproveButton [172,544][232,604]
+  29.360s     found id: ApproveButton: View #ApproveButton [172,544][232,604]
+  29.360s     it was moving: at rest after 263 ms at [172,544][232,604]
+  29.419s     tap at (202, 574): the screen changed (sent in 14 ms, waited 36 ms)
+  29.419s   ✓ Tap on id: ApproveButton  323 ms
+  29.419s     --annotate: holding the screen 940ms for the recording
+  30.360s   ▶ Wait until id: TrackButton is visible  (signup.yaml:37)
+  30.373s     snapshot history: screen context changed; discarding 2 snapshots
+  30.374s     found id: TrackButton: View #TrackButton [20,473][300,606]
+  30.374s   ✓ Wait until id: TrackButton is visible  13 ms
+  30.374s ✓ Run Sign up  23524 ms
+  30.374s ▶ Run Start capture  (.ci-capture-exit-profile-then-back.yaml:17)
+  30.376s   ▶ Tap on id: TrackButton  (start-capture.yaml:6)
+  30.376s     found id: TrackButton: View #TrackButton [20,473][300,606]
+  30.428s     found id: TrackButton: View #TrackButton [20,473][300,606]
+  30.539s     tap at (160, 539): the screen changed (sent in 6 ms, waited 101 ms)
+  30.539s   ✓ Tap on id: TrackButton  163 ms
+  30.539s     --annotate: holding the screen 890ms for the recording
+  31.429s   ▶ Wait until id: UserButton_${WALLET} is visible  (start-capture.yaml:7)
+  31.443s     snapshot history: screen context changed; discarding 1 snapshots
+  31.443s     found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  31.443s   ✓ Wait until id: UserButton_${WALLET} is visible  13 ms
+  31.443s   ▶ Tap on id: UserButton_${WALLET}  (start-capture.yaml:10)
+  31.445s     found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  31.500s     found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  31.551s     found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  31.578s     tap at (84, 177): the screen changed (sent in 4 ms, waited 18 ms)
+  31.578s   ✓ Tap on id: UserButton_5551230001  134 ms
+  31.578s     --annotate: holding the screen 970ms for the recording
+  32.552s   ▶ Tap on id: ArrowForwardButton  (start-capture.yaml:11)
+  32.562s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  32.614s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  32.666s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  32.726s     tap at (264, 572): the screen changed (sent in 4 ms, waited 52 ms)
+  32.726s   ✓ Tap on id: ArrowForwardButton  174 ms
+  32.726s     --annotate: holding the screen 940ms for the recording
+  33.667s   ▶ Wait until id: OrgNameField is visible  (start-capture.yaml:12)
+  33.678s     snapshot history: screen context changed; discarding 2 snapshots
+  33.678s     found id: OrgNameField: EditText #OrgNameField [12,132][308,188]
+  33.678s   ✓ Wait until id: OrgNameField is visible  11 ms
+  33.678s   ▶ Tap on id: ArrowForwardButton  (start-capture.yaml:15)
+  33.679s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  33.729s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  33.778s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  33.844s     tap at (264, 572): the screen changed (sent in 3 ms, waited 59 ms)
+  33.844s   ✓ Tap on id: ArrowForwardButton  165 ms
+  33.844s     --annotate: holding the screen 930ms for the recording
+  34.779s   ▶ Run flow when id: TutorialDoneButton is visible  (start-capture.yaml:16)
+  34.839s     waited 60 ms for the last action's change to settle
+  35.245s     snapshot history: screen context changed; discarding 1 snapshots
+  35.245s     found id: TutorialDoneButton: View #TutorialDoneButton [136,445][184,493]
+  35.245s     ▶ Tap on id: TutorialDoneButton  (start-capture.yaml:19)
+  35.260s       found id: TutorialDoneButton: View #TutorialDoneButton [136,445][184,493]
+  35.376s       waited 116 ms for a still screen
+  35.442s       found id: TutorialDoneButton: View #TutorialDoneButton [136,445][184,493]
+  35.613s       tap at (160, 469): the screen changed (sent in 3 ms, waited 18 ms, held 96 ms for its new window to take input)
+  35.613s       the device's window list had no readable app window (1 windows without a root); a read past the accessibility cache found app window 13
+  35.613s     ✓ Tap on id: TutorialDoneButton  367 ms
+  35.613s       --annotate: holding the screen 830ms for the recording
+  36.443s   ✓ Run flow when id: TutorialDoneButton is visible  1664 ms
+  36.443s   ▶ Wait until id: CaptureButton is visible  (start-capture.yaml:20)
+  36.468s     snapshot history: screen context changed; discarding 1 snapshots
+  36.468s     found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  36.468s   ✓ Wait until id: CaptureButton is visible  24 ms
+  36.468s ✓ Run Start capture  6093 ms
+  36.468s ▶ Tap on id: UserImageButton  (.ci-capture-exit-profile-then-back.yaml:20)
+  36.471s   found id: UserImageButton: View #UserImageButton [21,31][96,106]
+  36.543s   found id: UserImageButton: View #UserImageButton [21,31][96,106]
+  36.603s   found id: UserImageButton: View #UserImageButton [21,31][96,106]
+  36.705s   tap at (58, 68): the screen changed (sent in 5 ms, waited 51 ms)
+  36.705s ✓ Tap on id: UserImageButton  237 ms
+  36.705s   --annotate: holding the screen 900ms for the recording
+  37.604s ▶ Wait until id: UserButton_5551230001 is visible  (.ci-capture-exit-profile-then-back.yaml:21)
+  37.614s   snapshot history: screen context changed; discarding 1 snapshots
+  37.614s   found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  37.614s ✓ Wait until id: UserButton_5551230001 is visible  9 ms
+  37.614s ▶ Tap on id: UserButton_5551230001  (.ci-capture-exit-profile-then-back.yaml:25)
+  37.615s   found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  37.666s   found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  37.714s   found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  37.740s   tap at (84, 177): the screen changed (sent in 4 ms, waited 19 ms)
+  37.740s ✓ Tap on id: UserButton_5551230001  125 ms
+  37.740s   --annotate: holding the screen 970ms for the recording
+  38.715s ▶ Tap on id: ArrowForwardButton  (.ci-capture-exit-profile-then-back.yaml:26)
+  38.727s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  38.777s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  38.827s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  38.892s   tap at (264, 572): the screen changed (sent in 3 ms, waited 58 ms)
+  38.893s ✓ Tap on id: ArrowForwardButton  177 ms
+  38.893s   --annotate: holding the screen 930ms for the recording
+  39.828s ▶ Wait until id: OrgNameField is visible  (.ci-capture-exit-profile-then-back.yaml:27)
+  39.840s   snapshot history: screen context changed; discarding 2 snapshots
+  39.840s   found id: OrgNameField: EditText #OrgNameField [12,132][308,188]
+  39.840s ✓ Wait until id: OrgNameField is visible  12 ms
+  39.840s ▶ Tap on id: ArrowForwardButton  (.ci-capture-exit-profile-then-back.yaml:30)
+  39.841s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  39.891s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  39.939s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  39.958s   tap at (264, 572): the screen changed (sent in 4 ms, waited 12 ms)
+  39.958s ✓ Tap on id: ArrowForwardButton  118 ms
+  39.958s   --annotate: holding the screen 980ms for the recording
+  40.940s ▶ Run flow when id: TutorialDoneButton is visible  (.ci-capture-exit-profile-then-back.yaml:31)
+  41.178s   snapshot history: screen context changed; discarding 1 snapshots
+  41.178s   found id: TutorialDoneButton: View #TutorialDoneButton [136,445][184,493]
+  41.178s   ▶ Tap on id: TutorialDoneButton  (.ci-capture-exit-profile-then-back.yaml:34)
+  41.205s     found id: TutorialDoneButton: View #TutorialDoneButton [136,445][184,493]
+  41.300s     found id: TutorialDoneButton: View #TutorialDoneButton [136,445][184,493]
+  41.327s     tap at (160, 469): the screen changed (sent in 3 ms, waited 20 ms)
+  41.327s   ✓ Tap on id: TutorialDoneButton  149 ms
+  41.327s     --annotate: holding the screen 970ms for the recording
+  42.301s ✓ Run flow when id: TutorialDoneButton is visible  1360 ms
+  42.301s ▶ Wait until id: CaptureButton is visible  (.ci-capture-exit-profile-then-back.yaml:35)
+  42.320s   snapshot history: screen context changed; discarding 1 snapshots
+  42.321s   found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  42.321s ✓ Wait until id: CaptureButton is visible  19 ms
+  42.321s ▶ Tap on id: ArrowBackButton  (.ci-capture-exit-profile-then-back.yaml:39)
+  42.321s   found id: ArrowBackButton: View #ArrowBackButton [25,541][87,603]
+  42.385s   found id: ArrowBackButton: View #ArrowBackButton [25,541][87,603]
+  42.450s   found id: ArrowBackButton: View #ArrowBackButton [25,541][87,603]
+  42.532s   tap at (56, 572): the screen changed (sent in 5 ms, waited 69 ms)
+  42.532s ✓ Tap on id: ArrowBackButton  211 ms
+  42.532s   --annotate: holding the screen 920ms for the recording
+  43.451s ▶ Wait until id: TrackButton is visible  (.ci-capture-exit-profile-then-back.yaml:40)
+  43.460s   snapshot history: screen context changed; discarding 1 snapshots
+  43.460s   found id: TrackButton: View #TrackButton [20,473][300,606]
+  43.460s ✓ Wait until id: TrackButton is visible  9 ms
+  43.460s ▶ Run Start capture  (.ci-capture-exit-profile-then-back.yaml:44)
+  43.461s   ▶ Tap on id: TrackButton  (start-capture.yaml:6)
+  43.461s     found id: TrackButton: View #TrackButton [20,473][300,606]
+  43.512s     found id: TrackButton: View #TrackButton [20,473][300,606]
+  43.579s     tap at (160, 539): the screen changed (sent in 5 ms, waited 59 ms)
+  43.580s   ✓ Tap on id: TrackButton  118 ms
+  43.580s     --annotate: holding the screen 930ms for the recording
+  44.513s   ▶ Wait until id: UserButton_${WALLET} is visible  (start-capture.yaml:7)
+  44.522s     snapshot history: screen context changed; discarding 1 snapshots
+  44.522s     found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  44.522s   ✓ Wait until id: UserButton_${WALLET} is visible  9 ms
+  44.522s   ▶ Tap on id: UserButton_${WALLET}  (start-capture.yaml:10)
+  44.523s     found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  44.573s     found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  44.623s     found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  44.656s     tap at (84, 177): the screen changed (sent in 3 ms, waited 23 ms)
+  44.656s   ✓ Tap on id: UserButton_5551230001  133 ms
+  44.656s     --annotate: holding the screen 970ms for the recording
+  45.624s   ▶ Tap on id: ArrowForwardButton  (start-capture.yaml:11)
+  45.636s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  45.688s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  45.738s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  45.791s     tap at (264, 572): the screen changed (sent in 4 ms, waited 44 ms)
+  45.791s   ✓ Tap on id: ArrowForwardButton  166 ms
+  45.791s     --annotate: holding the screen 950ms for the recording
+  46.739s   ▶ Wait until id: OrgNameField is visible  (start-capture.yaml:12)
+  46.748s     snapshot history: screen context changed; discarding 2 snapshots
+  46.749s     found id: OrgNameField: EditText #OrgNameField [12,132][308,188]
+  46.749s   ✓ Wait until id: OrgNameField is visible  9 ms
+  46.749s   ▶ Tap on id: ArrowForwardButton  (start-capture.yaml:15)
+  46.749s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  46.798s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  46.850s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  46.915s     tap at (264, 572): the screen changed (sent in 3 ms, waited 55 ms)
+  46.915s   ✓ Tap on id: ArrowForwardButton  166 ms
+  46.915s     --annotate: holding the screen 930ms for the recording
+  47.851s   ▶ Run flow when id: TutorialDoneButton is visible  (start-capture.yaml:16)
+  48.407s     waited 556 ms for the last action's change to settle
+  48.440s     snapshot history: screen context changed; discarding 1 snapshots
+  49.940s     no change reported by the device for 1.5s while looking for id: TutorialDoneButton: reading the screen again
+  52.972s     no change reported by the device for 3s while looking for id: TutorialDoneButton: reading the screen again
+  54.851s     deadline reached 1.422s after the last read: reading the screen once more
+  54.880s     not found: id: TutorialDoneButton, after 6472 ms and 6 reads (screen: org.greenstand.android.TreeTracker.debug, 64 elements, allowed 6.443s)
+  54.880s     condition not met (id: TutorialDoneButton is visible): skipped
+  54.880s   ○ Run flow when id: TutorialDoneButton is visible  7029 ms
+  54.880s   ▶ Wait until id: CaptureButton is visible  (start-capture.yaml:20)
+  54.913s     found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  54.913s   ✓ Wait until id: CaptureButton is visible  32 ms
+  54.913s ✓ Run Start capture  11452 ms
+  54.913s ▶ Tap on id: ArrowBackButton  (.ci-capture-exit-profile-then-back.yaml:47)
+  54.913s   found id: ArrowBackButton: View #ArrowBackButton [25,541][87,603]
+  54.978s   found id: ArrowBackButton: View #ArrowBackButton [25,541][87,603]
+  56.005s   tap at (56, 572): nothing changed (sent in 5 ms, waited 1001 ms)
+  56.005s ✓ Tap on id: ArrowBackButton  1092 ms
+  56.005s ▶ Wait until id: TrackButton is visible  (.ci-capture-exit-profile-then-back.yaml:48)
+  61.019s   snapshot history: screen context changed; discarding 2 snapshots
+  62.523s   no change reported by the device for 1.5s while looking for id: TrackButton: reading the screen again
+  65.534s   no change reported by the device for 3s while looking for id: TrackButton: reading the screen again
+  68.544s   no change reported by the device for 3s while looking for id: TrackButton: reading the screen again
+  71.006s   deadline reached 2.453s after the last read: reading the screen once more
+  71.014s   not found: id: TrackButton, after 15008 ms and 7 reads (screen: com.google.android.apps.nexuslauncher, 50 elements, allowed 15s)
+  71.014s   the device's window list had no readable app window (1 windows without a root); a read past the accessibility cache found app window 2
+  71.014s ✗ Wait until id: TrackButton is visible  15008 ms: Assertion is false: id: TrackButton is visible
+  71.339s --annotate: recording.mp4 is in sync (its frame times say so, within -140 ms)
+  75.740s --annotate: drew 48 captions and 28 touches on recording.mp4 in 4400 ms
+  75.974s FAILED in 1m15.739s: Assertion is false: id: TrackButton is visible
+  75.974s the screen at the failure: screen*.txt, screenshot*.png, hierarchy*.json in this folder

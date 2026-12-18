@@ -1,0 +1,53 @@
+--------- beginning of crash
+12-18 05:32:03.929  3009  3009 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-18 05:32:03.929  3009  3009 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys'
+12-18 05:32:03.929  3009  3009 F DEBUG   : Revision: '0'
+12-18 05:32:03.929  3009  3009 F DEBUG   : ABI: 'x86_64'
+12-18 05:32:03.929  3009  3009 F DEBUG   : Timestamp: 2026-12-18 05:32:03.203234792+0000
+12-18 05:32:03.929  3009  3009 F DEBUG   : Process uptime: 0s
+12-18 05:32:03.929  3009  3009 F DEBUG   : Cmdline: com.google.android.bluetooth
+12-18 05:32:03.929  3009  3009 F DEBUG   : pid: 1054, tid: 1162, name: bt_stack_manage  >>> com.google.android.bluetooth <<<
+12-18 05:32:03.929  3009  3009 F DEBUG   : uid: 1002
+12-18 05:32:03.929  3009  3009 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-18 05:32:03.929  3009  3009 F DEBUG   : Abort message: 'system/gd/hci/hci_layer.cc:478 on_hardware_error: Hardware Error Event with code 0x42'
+12-18 05:32:03.929  3009  3009 F DEBUG   :     rax 0000000000000000  rbx 00007aca16cd78b8  rcx 00007acd5e48bb90  rdx 0000000000000006
+12-18 05:32:03.929  3009  3009 F DEBUG   :     r8  00007acd5e519380  r9  00007acd5e519380  r10 00007aca16cd78c0  r11 0000000000000203
+12-18 05:32:03.929  3009  3009 F DEBUG   :     r12 00007aca16cd7a18  r13 0000000000000002  r14 000000000000041e  r15 000000000000048a
+12-18 05:32:03.929  3009  3009 F DEBUG   :     rdi 000000000000041e  rsi 000000000000048a
+12-18 05:32:03.929  3009  3009 F DEBUG   :     rbp 00007acaab609950  rsp 00007aca16cd78b0  rip 00007acd5e48bb90
+12-18 05:32:03.929  3009  3009 F DEBUG   : 15 total frames
+12-18 05:32:03.929  3009  3009 F DEBUG   : backtrace:
+12-18 05:32:03.929  3009  3009 F DEBUG   :       #00 pc 000000000005cb90  /apex/com.android.runtime/lib64/bionic/libc.so (abort+192) (BuildId: eb58b4d427279994f00c0e1818477e4f)
+12-18 05:32:03.929  3009  3009 F DEBUG   :       #01 pc 000000000087e220  /apex/com.android.art/lib64/libart.so (art::Runtime::Abort(char const*)+96) (BuildId: 62338b1c62e3991543c9b8b8bae2b361)
+12-18 05:32:03.929  3009  3009 F DEBUG   :       #02 pc 0000000000015eea  /apex/com.android.art/lib64/libbase.so (android::base::SetAborter(std::__1::function<void (char const*)>&&)::$_0::__invoke(char const*)+58) (BuildId: 2d7df6e607a8928501c5363a393a3a89)
+12-18 05:32:03.929  3009  3009 F DEBUG   :       #03 pc 0000000000becdfb  /apex/com.android.btservices/lib64/libbluetooth_jni.so (bluetooth::log_internal::vlog(bluetooth::log_internal::Level, char const*, bluetooth::log_internal::source_location, fmt::v10::basic_string_view<char>, fmt::v10::basic_format_args<fmt::v10::basic_format_context<fmt::v10::appender, char>>)+1435) (BuildId: eb7130ff96857cf56436acf126eae2a1)
+12-18 05:32:03.929  3009  3009 F DEBUG   :       #04 pc 00000000004545c6  /apex/com.android.btservices/lib64/libbluetooth_jni.so (void bluetooth::log::fatal<unsigned char>(fmt::v10::basic_format_string<char, fmt::v10::type_identity<unsigned char>::type>, unsigned char&&, bluetooth::log_internal::source_location)+70) (BuildId: eb7130ff96857cf56436acf126eae2a1)
+12-18 05:32:03.929  3009  3009 F DEBUG   :       #05 pc 000000000044e8ea  /apex/com.android.btservices/lib64/libbluetooth_jni.so (bluetooth::hci::HciLayer::impl::on_hardware_error(bluetooth::hci::EventView)+218) (BuildId: eb7130ff96857cf56436acf126eae2a1)
+12-18 05:32:03.929  3009  3009 F DEBUG   :       #06 pc 000000000044c604  /apex/com.android.btservices/lib64/libbluetooth_jni.so (bluetooth::hci::HciLayer::impl::on_hci_event(bluetooth::hci::EventView)+6420) (BuildId: eb7130ff96857cf56436acf126eae2a1)
+12-18 05:32:03.929  3009  3009 F DEBUG   :       #07 pc 000000000044ce72  /apex/com.android.btservices/lib64/libbluetooth_jni.so (void base::internal::FunctorTraits<void (bluetooth::hci::HciLayer::impl::*)(bluetooth::hci::EventView), void>::Invoke<void (bluetooth::hci::HciLayer::impl::*)(bluetooth::hci::EventView), bluetooth::hci::HciLayer::impl*, bluetooth::hci::EventView>(void (bluetooth::hci::HciLayer::impl::*)(bluetooth::hci::EventView), bluetooth::hci::HciLayer::impl*&&, bluetooth::hci::EventView&&)+306) (BuildId: eb7130ff96857cf56436acf126eae2a1)
+12-18 05:32:03.929  3009  3009 F DEBUG   :       #08 pc 000000000044cd23  /apex/com.android.btservices/lib64/libbluetooth_jni.so (base::internal::Invoker<base::internal::BindState<void (bluetooth::hci::HciLayer::impl::*)(bluetooth::hci::EventView), base::internal::UnretainedWrapper<bluetooth::hci::HciLayer::impl>, bluetooth::hci::EventView>, void ()>::RunOnce(base::internal::BindStateBase*)+51) (BuildId: eb7130ff96857cf56436acf126eae2a1)
+12-18 05:32:03.929  3009  3009 F DEBUG   :       #09 pc 00000000003e04ad  /apex/com.android.btservices/lib64/libbluetooth_jni.so (bluetooth::os::Handler::handle_next_event()+317) (BuildId: eb7130ff96857cf56436acf126eae2a1)
+12-18 05:32:03.929  3009  3009 F DEBUG   :       #10 pc 00000000003e1a18  /apex/com.android.btservices/lib64/libbluetooth_jni.so (bluetooth::os::Reactor::Run()+968) (BuildId: eb7130ff96857cf56436acf126eae2a1)
+12-18 05:32:03.929  3009  3009 F DEBUG   :       #11 pc 00000000003e0d1a  /apex/com.android.btservices/lib64/libbluetooth_jni.so (bluetooth::os::Thread::run(bluetooth::os::Thread::Priority)+234) (BuildId: eb7130ff96857cf56436acf126eae2a1)
+12-18 05:32:03.929  3009  3009 F DEBUG   :       #12 pc 00000000003e0f09  /apex/com.android.btservices/lib64/libbluetooth_jni.so (void* std::__1::__thread_proxy[abi:v180000]<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct>>, void (bluetooth::os::Thread::*)(bluetooth::os::Thread::Priority), bluetooth::os::Thread*, bluetooth::os::Thread::Priority>>(void*)+57) (BuildId: eb7130ff96857cf56436acf126eae2a1)
+12-18 05:32:03.929  3009  3009 F DEBUG   :       #13 pc 000000000006d62a  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+58) (BuildId: eb58b4d427279994f00c0e1818477e4f)
+12-18 05:32:03.929  3009  3009 F DEBUG   :       #14 pc 0000000000060348  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+56) (BuildId: eb58b4d427279994f00c0e1818477e4f)
+12-18 05:33:05.077  3556  3556 E AndroidRuntime: FATAL EXCEPTION: main
+12-18 05:33:05.077  3556  3556 E AndroidRuntime: Process: org.greenstand.android.TreeTracker.debug, PID: 3556
+12-18 05:33:05.077  3556  3556 E AndroidRuntime: java.lang.IllegalStateException: CaptureFlowScope not open. Call open() before accessing nav.
+12-18 05:33:05.077  3556  3556 E AndroidRuntime: 	at org.greenstand.android.TreeTracker.models.captureflowdata.CaptureFlowScopeManager.getNav(CaptureFlowScope.kt:69)
+12-18 05:33:05.077  3556  3556 E AndroidRuntime: 	at org.greenstand.android.TreeTracker.capture.TreeCaptureScreenKt$TreeCaptureScreen$2$1$1.invokeSuspend(TreeCaptureScreen.kt:109)
+12-18 05:33:05.077  3556  3556 E AndroidRuntime: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+12-18 05:33:05.077  3556  3556 E AndroidRuntime: 	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+12-18 05:33:05.077  3556  3556 E AndroidRuntime: 	at androidx.compose.ui.platform.AndroidUiDispatcher.performTrampolineDispatch(AndroidUiDispatcher.android.kt:79)
+12-18 05:33:05.077  3556  3556 E AndroidRuntime: 	at androidx.compose.ui.platform.AndroidUiDispatcher.access$performTrampolineDispatch(AndroidUiDispatcher.android.kt:41)
+12-18 05:33:05.077  3556  3556 E AndroidRuntime: 	at androidx.compose.ui.platform.AndroidUiDispatcher$dispatchCallback$1.run(AndroidUiDispatcher.android.kt:57)
+12-18 05:33:05.077  3556  3556 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-18 05:33:05.077  3556  3556 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-18 05:33:05.077  3556  3556 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-18 05:33:05.077  3556  3556 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:317)
+12-18 05:33:05.077  3556  3556 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+12-18 05:33:05.077  3556  3556 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-18 05:33:05.077  3556  3556 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+12-18 05:33:05.077  3556  3556 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-18 05:33:05.077  3556  3556 E AndroidRuntime: 	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [androidx.compose.ui.platform.MotionDurationScaleImpl@ceb3cd3, androidx.compose.runtime.BroadcastFrameClock@ae36010, StandaloneCoroutine{Cancelling}@674f709, AndroidUiDispatcher@d081d0e]
