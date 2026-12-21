@@ -29,7 +29,6 @@ import org.greenstand.android.TreeTracker.models.messages.MessagesRepo
 import org.greenstand.android.TreeTracker.models.organization.InstallReferrerOrgProvider
 import org.greenstand.android.TreeTracker.models.organization.OrgLink
 import org.greenstand.android.TreeTracker.models.organization.OrgLinkApplier
-import org.greenstand.android.TreeTracker.models.organization.OrgConfigProvider
 import org.greenstand.android.TreeTracker.models.organization.OrgRepo
 import org.greenstand.android.TreeTracker.usecases.CheckForInternetUseCase
 import org.greenstand.android.TreeTracker.viewmodel.Action
@@ -57,12 +56,10 @@ class SplashScreenViewModel(
     private val messagesRepo: MessagesRepo,
     private val checkForInternetUseCase: CheckForInternetUseCase,
     private val orgRepo: OrgRepo,
-    private val orgConfigProvider: OrgConfigProvider,
+    private val orgLinkApplier: OrgLinkApplier,
     private val installReferrerOrgProvider: InstallReferrerOrgProvider,
     private val exceptionDataCollector: ExceptionDataCollector,
 ) : BaseViewModel<SplashState, SplashAction>(SplashState()) {
-    private val orgLinkApplier = OrgLinkApplier(orgRepo, orgConfigProvider)
-
     override fun handleAction(action: SplashAction) {
         when (action) {
             is SplashAction.StartGPSUpdatesForSignup -> {

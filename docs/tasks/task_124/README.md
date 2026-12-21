@@ -25,8 +25,12 @@ not applied and nothing said so; the same link worked at cold start.
 
 Details:
 
-- Links are applied one at a time (`Mutex` in `OrgLinkApplier`), so the last link tapped wins even
-  when an earlier one's Remote Config answers later.
+- Links are applied one at a time (`Mutex` in the shared `OrgLinkApplier`, used by the splash screen
+  too), so the last link tapped wins even when an earlier one's Remote Config answers later.
+- A second link tapped while running cancels the first one's Remote Config refresh, so it is current
+  at once instead of after up to 10 s.
+- A link tapped while the splash screen waits (e.g. on the permission dialog) is newer than the link
+  the app was opened with, so the splash screen then skips its own.
 - The work runs in `OrgLinkApplier`'s own scope, not the activity's, so recreating the activity
   (e.g. a language change) does not cancel the Remote Config refresh.
 - `OrgRepo.ensureInitialized` runs one init at a time: after process death, Root's gate and a link

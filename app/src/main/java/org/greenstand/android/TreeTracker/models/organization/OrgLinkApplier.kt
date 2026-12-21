@@ -15,6 +15,7 @@
  */
 package org.greenstand.android.TreeTracker.models.organization
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -37,10 +38,29 @@ class OrgLinkApplier(
     private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.Main),
 ) {
     // Links are applied one at a time, in the order they arrived, so the last link tapped wins even
-    // when an earlier one's Remote Config answers later.
+    // when an earlier one's Remote Config answers later. Needs one shared instance (Koin single).
     private val mutex = Mutex()
 
-    suspend fun apply(link: OrgLink) = mutex.withLock { applyAtColdStart(link) }
+    // Both are only touched on the main thread.
+    private var runningLinkJob: Job? = null
+    private var linkArrivedWhileRunning = false
+
+    /** Call when the app is opened anew: the link it was opened with is then the latest one. */
+    fun onAppOpened() {
+        linkArrivedWhileRunning = false
+    }
+
+    /**
+     * Applies the link the app was opened with. Skipped when another link already reached the
+     * running app, e.g. while the splash screen waited for the permission dialog: that one is newer.
+     */
+    suspend fun apply(link: OrgLink) {
+        if (linkArrivedWhileRunning) {
+            Timber.tag(ORG_LINK_TAG).i("Skipping org ${link.id}, a newer org link was tapped")
+            return
+        }
+        mutex.withLock { applyAtColdStart(link) }
+    }
 
     private suspend fun applyAtColdStart(link: OrgLink) {
         orgRepo.ensureInitialized()
@@ -63,15 +83,24 @@ class OrgLinkApplier(
      */
     suspend fun applyWhileRunning(link: OrgLink) = mutex.withLock { applyNowThenRefresh(link) }
 
-    /** Starts [applyWhileRunning] in a scope that outlives the calling activity. */
-    fun launchWhileRunning(link: OrgLink): Job =
-        scope.launch {
-            try {
-                applyWhileRunning(link)
-            } catch (e: Exception) {
-                Timber.tag(ORG_LINK_TAG).e(e, "Could not apply the org link ${link.id}")
-            }
-        }
+    /**
+     * Starts [applyWhileRunning] in a scope that outlives the calling activity. Stops the previous
+     * running link's work, so [link] doesn't wait for that one's Remote Config.
+     */
+    fun launchWhileRunning(link: OrgLink): Job {
+        linkArrivedWhileRunning = true
+        runningLinkJob?.cancel()
+        return scope
+            .launch {
+                try {
+                    applyWhileRunning(link)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Timber.tag(ORG_LINK_TAG).e(e, "Could not apply the org link ${link.id}")
+                }
+            }.also { runningLinkJob = it }
+    }
 
     private suspend fun applyNowThenRefresh(link: OrgLink) {
         orgRepo.ensureInitialized()

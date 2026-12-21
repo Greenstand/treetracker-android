@@ -55,6 +55,7 @@ class TreeTrackerActivity : AppCompatActivity() {
         )
 
         val startRoute = parseStartRoute(intent)
+        if (savedInstanceState == null) orgLinkApplier.onAppOpened()
 
         setContent {
             CustomTheme {

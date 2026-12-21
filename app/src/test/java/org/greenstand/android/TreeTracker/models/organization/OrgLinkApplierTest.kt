@@ -19,6 +19,10 @@ import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.coVerifyOrder
 import io.mockk.mockk
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 
@@ -110,6 +114,88 @@ class OrgLinkApplierTest {
                 orgRepo.ensureInitialized()
                 orgRepo.useLinkedOrg("42")
                 orgRepo.addOrgFromRemoteConfig("42", "Acme", "{config}")
+            }
+        }
+
+    // --- Several links ---
+
+    private fun TestScope.launchingApplier() = OrgLinkApplier(orgRepo, orgConfigProvider, backgroundScope)
+
+    @Test
+    fun `a second link while running is current without waiting for the first one's Remote Config`() =
+        runTest {
+            val applier = launchingApplier()
+            val firstConfig = CompletableDeferred<String?>()
+            coEvery { orgRepo.getOrgs() } returns emptyList()
+            coEvery { orgConfigProvider.fetchOrgConfig("1") } coAnswers { firstConfig.await() }
+            coEvery { orgConfigProvider.fetchOrgConfig("2") } returns null
+
+            applier.launchWhileRunning(OrgLink("1", "First"))
+            runCurrent()
+            applier.launchWhileRunning(OrgLink("2", "Second"))
+            runCurrent()
+
+            coVerifyOrder {
+                orgRepo.addMinimalOrg("1", "First")
+                orgRepo.addMinimalOrg("2", "Second")
+            }
+            firstConfig.complete("{config}")
+            runCurrent()
+            coVerify(exactly = 0) { orgRepo.addOrgFromRemoteConfig(any(), any(), any()) }
+        }
+
+    @Test
+    fun `a link tapped while the opening link is still being applied is applied last`() =
+        runTest {
+            val applier = launchingApplier()
+            val openingConfig = CompletableDeferred<String?>()
+            coEvery { orgRepo.getOrgs() } returns emptyList()
+            coEvery { orgConfigProvider.fetchOrgConfig("1") } coAnswers { openingConfig.await() }
+            coEvery { orgConfigProvider.fetchOrgConfig("2") } returns null
+
+            launch { applier.apply(OrgLink("1", "Opening")) }
+            runCurrent()
+            applier.launchWhileRunning(OrgLink("2", "Newer"))
+            runCurrent()
+            openingConfig.complete("{config}")
+            runCurrent()
+
+            coVerifyOrder {
+                orgRepo.addOrgFromRemoteConfig("1", "Opening", "{config}")
+                orgRepo.addMinimalOrg("2", "Newer")
+            }
+        }
+
+    @Test
+    fun `the opening link does not replace a link that was tapped before the splash applied it`() =
+        runTest {
+            val applier = launchingApplier()
+            coEvery { orgRepo.getOrgs() } returns emptyList()
+            coEvery { orgConfigProvider.fetchOrgConfig(any()) } returns null
+
+            applier.launchWhileRunning(OrgLink("2", "Newer"))
+            runCurrent()
+            applier.apply(OrgLink("1", "Opening"))
+
+            coVerify(exactly = 1) { orgRepo.addMinimalOrg("2", "Newer") }
+            coVerify(exactly = 0) { orgRepo.addMinimalOrg("1", any()) }
+        }
+
+    @Test
+    fun `a link that opens the app anew is applied after an earlier link while running`() =
+        runTest {
+            val applier = launchingApplier()
+            coEvery { orgRepo.getOrgs() } returns emptyList()
+            coEvery { orgConfigProvider.fetchOrgConfig(any()) } returns null
+
+            applier.launchWhileRunning(OrgLink("2", "Earlier"))
+            runCurrent()
+            applier.onAppOpened()
+            applier.apply(OrgLink("1", "Opening"))
+
+            coVerifyOrder {
+                orgRepo.addMinimalOrg("2", "Earlier")
+                orgRepo.addMinimalOrg("1", "Opening")
             }
         }
 }
