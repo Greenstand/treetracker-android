@@ -1,0 +1,80 @@
+1
+00:00:00,000 --> 00:00:02,286
+Launch app "org.greenstand.android.TreeTracker.debug"
+
+2
+00:00:02,286 --> 00:00:03,287
+Stop app "org.greenstand.android.TreeTracker.debug"
+
+3
+00:00:03,287 --> 00:00:04,887
+Open treetracker-e2e://seed?org=e2e-seed,E2E%20Seed&orgSetup=user-select,session-note&user=Ada,Admin,5551230001&user=Bo…
+
+4
+00:00:04,887 --> 00:00:06,402
+Wait until id: TrackButton is visible
+
+5
+00:00:06,402 --> 00:00:06,468
+Assert that "5", id: TreesToSyncCount is visible
+
+6
+00:00:06,468 --> 00:00:07,611
+Tap on id: TopBarLanguageButton
+
+7
+00:00:07,611 --> 00:00:08,755
+Tap on id: LanguageOption_SWAHILI
+
+8
+00:00:08,755 --> 00:00:09,893
+Tap on id: ArrowForwardButton
+
+9
+00:00:09,893 --> 00:00:09,908
+Wait until "Mipangilio", id: SettingsButton is visible
+
+10
+00:00:09,908 --> 00:00:10,909
+Stop app "org.greenstand.android.TreeTracker.debug"
+
+11
+00:00:10,909 --> 00:00:12,331
+Open treetracker-e2e://dashboard
+
+12
+00:00:12,331 --> 00:00:14,172
+Wait until id: TrackButton is visible
+
+13
+00:00:14,172 --> 00:00:14,214
+Assert that "5", id: TreesToSyncCount is visible
+
+14
+00:00:14,214 --> 00:00:15,374
+Tap on id: TrackButton
+
+15
+00:00:15,374 --> 00:00:15,394
+Wait until id: UserButton_5551230002 is visible
+
+16
+00:00:15,394 --> 00:00:15,419
+Assert that id: UserButton_5551230001 is visible
+
+17
+00:00:15,419 --> 00:00:16,553
+Tap on id: UserButton_5551230002
+
+18
+00:00:16,553 --> 00:00:17,689
+Tap on id: ArrowForwardButton
+
+19
+00:00:17,689 --> 00:00:17,703
+Wait until id: SessionNoteField is visible
+
+20
+00:00:17,703 --> 00:00:17,855
+Take screenshot step-19-end-extendedWaitUntil-SessionNoteField
+

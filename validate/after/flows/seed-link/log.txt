@@ -1,0 +1,94 @@
+   0.000s tb 0.6.3: "Seed link" (/home/runner/work/treetracker-android/treetracker-android/e2e/flows/.ci-seed-link.yaml)
+   0.000s device: android sdk gphone64 x86 64 (emulator-5554)
+   0.181s recording the screen to recording.mp4
+   0.181s ▶ Launch app "org.greenstand.android.TreeTracker.debug"  (.ci-seed-link.yaml:9)
+   2.467s ✓ Launch app "org.greenstand.android.TreeTracker.debug"  2286 ms
+   2.467s ▶ Stop app "org.greenstand.android.TreeTracker.debug"  (.ci-seed-link.yaml:11)
+   2.831s ✓ Stop app "org.greenstand.android.TreeTracker.debug"  363 ms
+   2.831s   --annotate: holding the screen 640ms for the recording
+   3.468s ▶ Open treetracker-e2e://seed?org=e2e-seed,E2E%20Seed&orgSetup=user-select,session-note&user=Ada,Admin,5551230001&user=Bob,Planter,5551230002&trees=3&trees=5551230002:2  (.ci-seed-link.yaml:12)
+   5.068s ✓ Open treetracker-e2e://seed?org=e2e-seed,E2E%20Seed&orgSetup=user-select,session-note&user=Ada,Admin,5551230001&user=Bob,Planter,5551230002&trees=3&trees=5551230002:2  1600 ms
+   5.068s ▶ Wait until id: TrackButton is visible  (.ci-seed-link.yaml:13)
+   6.583s   snapshot history: screen context changed; discarding 1 snapshots
+   6.583s   found id: TrackButton: View #TrackButton [20,473][300,606], after 1514 ms and 2 reads
+   6.583s ✓ Wait until id: TrackButton is visible  1514 ms
+   6.583s ▶ Assert that "5", id: TreesToSyncCount is visible  (.ci-seed-link.yaml:16)
+   6.649s   snapshot history: screen context changed; discarding 1 snapshots
+   6.649s   found "5", id: TreesToSyncCount: TextView "5" #TreesToSyncCount [81,233][91,300]
+   6.649s ✓ Assert that "5", id: TreesToSyncCount is visible  66 ms
+   6.649s ▶ Tap on id: TopBarLanguageButton  (.ci-seed-link.yaml:18)
+   6.667s   found id: TopBarLanguageButton: View #TopBarLanguageButton [214,38][314,98]
+   6.729s   waited 61 ms for a still screen
+   6.791s   found id: TopBarLanguageButton: View #TopBarLanguageButton [214,38][314,98]
+   6.966s   tap at (264, 68): the screen changed (sent in 22 ms, waited 146 ms)
+   6.967s ✓ Tap on id: TopBarLanguageButton  317 ms
+   6.967s   --annotate: holding the screen 820ms for the recording
+   7.792s ▶ Tap on id: LanguageOption_SWAHILI  (.ci-seed-link.yaml:19)
+   7.814s   snapshot history: screen context changed; discarding 1 snapshots
+   7.814s   found id: LanguageOption_SWAHILI: View #LanguageOption_SWAHILI [82,336][238,416]
+   7.872s   found id: LanguageOption_SWAHILI: View #LanguageOption_SWAHILI [82,336][238,416]
+   7.935s   found id: LanguageOption_SWAHILI: View #LanguageOption_SWAHILI [82,336][238,416]
+   7.999s   tap at (160, 376): the screen changed (sent in 12 ms, waited 46 ms)
+   7.999s ✓ Tap on id: LanguageOption_SWAHILI  206 ms
+   7.999s   --annotate: holding the screen 940ms for the recording
+   8.936s ▶ Tap on id: ArrowForwardButton  (.ci-seed-link.yaml:20)
+   8.960s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+   9.020s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+   9.073s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+   9.166s   tap at (264, 572): the screen changed (sent in 15 ms, waited 71 ms)
+   9.166s ✓ Tap on id: ArrowForwardButton  230 ms
+   9.166s   --annotate: holding the screen 910ms for the recording
+  10.074s ▶ Wait until "Mipangilio", id: SettingsButton is visible  (.ci-seed-link.yaml:21)
+  10.089s   snapshot history: screen context changed; discarding 2 snapshots
+  10.089s   found "Mipangilio", id: SettingsButton: ImageView "Mipangilio" #SettingsButton [14,43][64,93]
+  10.089s ✓ Wait until "Mipangilio", id: SettingsButton is visible  15 ms
+  10.089s ▶ Stop app "org.greenstand.android.TreeTracker.debug"  (.ci-seed-link.yaml:25)
+  10.415s ✓ Stop app "org.greenstand.android.TreeTracker.debug"  325 ms
+  10.415s   --annotate: holding the screen 670ms for the recording
+  11.090s ▶ Open treetracker-e2e://dashboard  (.ci-seed-link.yaml:26)
+  12.512s ✓ Open treetracker-e2e://dashboard  1422 ms
+  12.512s ▶ Wait until id: TrackButton is visible  (.ci-seed-link.yaml:27)
+  14.353s   snapshot history: screen context changed; discarding 1 snapshots
+  14.353s   found id: TrackButton: View #TrackButton [20,473][300,606], after 1840 ms and 2 reads
+  14.353s   the device's window list had no readable app window (0 windows without a root); a read past the accessibility cache found app window 25
+  14.353s ✓ Wait until id: TrackButton is visible  1840 ms
+  14.353s ▶ Assert that "5", id: TreesToSyncCount is visible  (.ci-seed-link.yaml:30)
+  14.395s   found "5", id: TreesToSyncCount: TextView "5" #TreesToSyncCount [81,233][91,300]
+  14.395s ✓ Assert that "5", id: TreesToSyncCount is visible  42 ms
+  14.395s ▶ Tap on id: TrackButton  (.ci-seed-link.yaml:31)
+  14.415s   found id: TrackButton: View #TrackButton [20,473][300,606]
+  14.494s   waited 79 ms for a still screen
+  14.554s   found id: TrackButton: View #TrackButton [20,473][300,606]
+  14.773s   tap at (160, 539): the screen changed (sent in 24 ms, waited 144 ms)
+  14.773s ✓ Tap on id: TrackButton  377 ms
+  14.773s   --annotate: holding the screen 780ms for the recording
+  15.555s ▶ Wait until id: UserButton_5551230002 is visible  (.ci-seed-link.yaml:32)
+  15.575s   snapshot history: screen context changed; discarding 1 snapshots
+  15.575s   found id: UserButton_5551230002: View #UserButton_5551230002 [168,42][304,312]
+  15.575s ✓ Wait until id: UserButton_5551230002 is visible  19 ms
+  15.575s ▶ Assert that id: UserButton_5551230001 is visible  (.ci-seed-link.yaml:35)
+  15.600s   found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  15.600s ✓ Assert that id: UserButton_5551230001 is visible  24 ms
+  15.600s ▶ Tap on id: UserButton_5551230002  (.ci-seed-link.yaml:36)
+  15.604s   found id: UserButton_5551230002: View #UserButton_5551230002 [168,42][304,312]
+  15.673s   found id: UserButton_5551230002: View #UserButton_5551230002 [168,42][304,312]
+  15.733s   found id: UserButton_5551230002: View #UserButton_5551230002 [168,42][304,312]
+  15.884s   tap at (236, 177): the screen changed (sent in 15 ms, waited 130 ms)
+  15.884s ✓ Tap on id: UserButton_5551230002  284 ms
+  15.884s   --annotate: holding the screen 850ms for the recording
+  16.734s ▶ Tap on id: ArrowForwardButton  (.ci-seed-link.yaml:37)
+  16.762s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  16.816s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  16.870s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  17.100s   tap at (264, 572): the screen changed (sent in 8 ms, waited 214 ms)
+  17.100s ✓ Tap on id: ArrowForwardButton  366 ms
+  17.100s   --annotate: holding the screen 770ms for the recording
+  17.870s ▶ Wait until id: SessionNoteField is visible  (.ci-seed-link.yaml:39)
+  17.884s   snapshot history: screen context changed; discarding 2 snapshots
+  17.884s   found id: SessionNoteField: EditText #SessionNoteField [12,132][308,516]
+  17.884s ✓ Wait until id: SessionNoteField is visible  13 ms
+  17.884s ▶ Take screenshot step-19-end-extendedWaitUntil-SessionNoteField  (.ci-seed-link.yaml:42)
+  18.036s ✓ Take screenshot step-19-end-extendedWaitUntil-SessionNoteField  151 ms
+  18.433s --annotate: recording.mp4 is in sync (its frame times say so, within -21 ms)
+  19.163s --annotate: drew 20 captions and 6 touches on recording.mp4 in 729 ms
+  19.163s PASSED in 19.163s

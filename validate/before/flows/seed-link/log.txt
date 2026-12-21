@@ -1,0 +1,29 @@
+   0.000s tb 0.6.3: "Seed link" (/home/runner/work/treetracker-android/treetracker-android/e2e/flows/.ci-seed-link.yaml)
+   0.001s device: android sdk gphone64 x86 64 (emulator-5554)
+   0.660s recording the screen to recording.mp4
+   0.661s ▶ Launch app "org.greenstand.android.TreeTracker.debug"  (.ci-seed-link.yaml:9)
+   6.308s ✓ Launch app "org.greenstand.android.TreeTracker.debug"  5647 ms
+   6.308s ▶ Stop app "org.greenstand.android.TreeTracker.debug"  (.ci-seed-link.yaml:11)
+   7.495s ✓ Stop app "org.greenstand.android.TreeTracker.debug"  1186 ms
+   7.495s ▶ Open treetracker-e2e://seed?org=e2e-seed,E2E%20Seed&orgSetup=user-select,session-note&user=Ada,Admin,5551230001&user=Bob,Planter,5551230002&trees=3&trees=5551230002:2  (.ci-seed-link.yaml:12)
+  11.075s ✓ Open treetracker-e2e://seed?org=e2e-seed,E2E%20Seed&orgSetup=user-select,session-note&user=Ada,Admin,5551230001&user=Bob,Planter,5551230002&trees=3&trees=5551230002:2  3579 ms
+  11.075s ▶ Wait until id: TrackButton is visible  (.ci-seed-link.yaml:13)
+  11.818s   snapshot history: screen context changed; discarding 1 snapshots
+  13.694s   no change reported by the device for 1.5s while looking for id: TrackButton: reading the screen again
+  13.767s   log: the screen changed without the device reporting it (found by a re-read after 1.5s of silence); waits on this app may be slower
+  16.767s   no change reported by the device for 3s while looking for id: TrackButton: reading the screen again
+  19.783s   no change reported by the device for 3s while looking for id: TrackButton: reading the screen again
+  22.805s   no change reported by the device for 3s while looking for id: TrackButton: reading the screen again
+  25.820s   no change reported by the device for 3s while looking for id: TrackButton: reading the screen again
+  28.835s   no change reported by the device for 3s while looking for id: TrackButton: reading the screen again
+  31.844s   no change reported by the device for 3s while looking for id: TrackButton: reading the screen again
+  34.857s   no change reported by the device for 3s while looking for id: TrackButton: reading the screen again
+  37.869s   no change reported by the device for 3s while looking for id: TrackButton: reading the screen again
+  40.881s   no change reported by the device for 3s while looking for id: TrackButton: reading the screen again
+  41.075s   not found: id: TrackButton, after 30000 ms and 15 reads (screen: com.google.android.apps.nexuslauncher, 49 elements, allowed 30s)
+  41.076s   the device's read had no app window yet (the app's window being replaced, or not listed yet); waits for absence do not judge on it
+  41.076s ✗ Wait until id: TrackButton is visible  30000 ms: Assertion is false: id: TrackButton is visible
+  41.502s --annotate: recording.mp4 is in sync (its frame times say so, within -120 ms)
+  42.716s --annotate: drew 4 captions and 0 touches on recording.mp4 in 1214 ms
+  42.998s FAILED in 42.715s: Assertion is false: id: TrackButton is visible
+  42.998s the screen at the failure: screen*.txt, screenshot*.png, hierarchy*.json in this folder
