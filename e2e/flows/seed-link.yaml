@@ -14,6 +14,20 @@ tags: [seed]
     visible: {id: TrackButton}
     timeout: 30000
 - assertVisible: {id: TreesToSyncCount, text: "5"}
+# A language change recreates the activity that opened the link. It must not seed again.
+- tapOn: {id: TopBarLanguageButton}
+- tapOn: {id: LanguageOption_SWAHILI}
+- tapOn: {id: ArrowForwardButton}
+- extendedWaitUntil:
+    visible: {id: SettingsButton, text: "Mipangilio"}
+    timeout: 30000
+# Reopened, so the count is read again.
+- stopApp
+- openLink: treetracker-e2e://dashboard
+- extendedWaitUntil:
+    visible: {id: TrackButton}
+    timeout: 30000
+- assertVisible: {id: TreesToSyncCount, text: "5"}
 - tapOn: {id: TrackButton}
 - extendedWaitUntil:
     visible: {id: "UserButton_5551230002"}

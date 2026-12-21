@@ -123,14 +123,14 @@ sign-up and `captureTrees`, and renders the screen once they are saved:
 | --- | --- |
 | `user=First,Last[,phone or email]` | Repeatable, in order. The first account on the device becomes the admin. Without a phone or email, a random unused `555` phone. Default: `Ada,Admin,5551230001`. An existing wallet is kept |
 | `org=<id>[,<name>]` | Repeatable. Adds the org as an org link with Remote Config would, with the minimal flows (user select; capture, review). The last one becomes the current org |
-| `orgSetup=<steps>` | The current org's setup steps: `user-select`, `wallet-select`, `session-note`, `add-org` |
-| `orgCapture=<steps>` | The current org's capture steps: `capture`, `review`, `tree-height`; add a feature with `:`, as in `review:forceNote` |
-| `trees=N` or `trees=<wallet>:N` | Repeatable. N trees for the admin, or for that wallet, each set in one finished session |
+| `orgSetup=<steps>` | The current org's setup steps: `user-select`, `wallet-select`, `session-note`, `add-org`. Starts with `user-select`, which the app always opens first |
+| `orgCapture=<steps>` | The current org's capture steps: `capture`, `review`, `tree-height`; add a feature with `:`, as in `review:forceNote`. Starts with `capture` |
+| `trees=N` or `trees=<wallet>:N` | Repeatable. N trees for the admin, or for that wallet, each set in one finished session (one per 500 trees) |
 | `lat=..&lon=..` | Where the trees go (within about 80 m). Default -3.5, 37.3 |
 | `note=..` | The trees' note |
 | `screen=dashboard` | Or `dev-options` or `capture`, as the screen links above. `storage` and `syncChecks` work here too |
 
-Encode spaces as `%20`. A bad parameter shows "E2E link failed: <reason>" in a toast and writes
+Encode spaces as `%20` and a `+` (in a phone or email) as `%2B`. A bad parameter shows "E2E link failed: <reason>" in a toast and writes
 it to `files/e2e-setup-result.txt` (`ready` on success), and no screen opens.
 `flows/seed-link.yaml` is the example.
 

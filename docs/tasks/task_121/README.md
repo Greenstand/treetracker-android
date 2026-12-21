@@ -15,5 +15,8 @@ or relying on a runner script to seed the device first.
   `AgentAccountCreator` and `AgentTreeCapturer`, in that order (orgs, accounts, trees).
 - A failed link now shows its reason in a toast, and a seed link writes `ready` or the error to
   `files/e2e-setup-result.txt`, as `setup` does.
-- Flow `e2e/flows/seed-link.yaml` (tag `seed`) and `E2eSeedTest`.
+- The link adds its data once, even when Android recreates the activity (a language change).
+- `orgSetup` must start with `user-select` and `orgCapture` with `capture`: the app always opens those
+  first, so any other start would silently skip a step.
+- Flow `e2e/flows/seed-link.yaml` (tag `seed`), `E2eSeedTest` and `E2eActivityTest`.
 - Docs: "One link that seeds the app" in `e2e/README.md`; the validating-flow skill points to it.

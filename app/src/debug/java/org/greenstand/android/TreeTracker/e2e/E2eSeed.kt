@@ -131,7 +131,10 @@ data class E2eSeed(
             return orgs.dropLast(1) + configured
         }
 
-        /** "user-select,session-note" or "capture,review:forceNote,tree-height". */
+        /**
+         * "user-select,session-note" or "capture,review:forceNote,tree-height". The app always opens
+         * the first of [steps] itself, so a flow that starts elsewhere would silently skip a step.
+         */
         private fun parseSteps(
             name: String,
             value: String,
@@ -154,7 +157,10 @@ data class E2eSeed(
                         }
                     }
                     Destination(route, features.ifEmpty { null })
-                }.also { require(it.isNotEmpty()) { "$name names no steps." } }
+                }.also { flow ->
+                    val (firstStep, firstRoute) = steps.entries.first()
+                    require(flow.firstOrNull()?.route == firstRoute) { "$name must start with $firstStep." }
+                }
 
         /** "First,Last" or "First,Last,<phone or email>". */
         private fun parseUser(value: String): AgentInput.AccountDetails {

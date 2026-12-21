@@ -56,9 +56,14 @@ import java.io.File
 
 /** Debug-only fixture and screen links for E2E tests. Renders the real app's Host and screens. */
 class E2eActivity : AppCompatActivity() {
+    // Kept when Android recreates the activity (a language or dark mode change), so the link's data
+    // is not added a second time.
+    private var dataAdded = false
+
     @OptIn(ExperimentalComposeApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        dataAdded = savedInstanceState?.getBoolean(DATA_ADDED_KEY) ?: false
         enableEdgeToEdge()
         val uri = intent.data
         if (uri?.scheme != "treetracker-e2e" || uri.host !in setOf("setup", "seed", "dashboard", "dev-options", "capture")) {
@@ -94,8 +99,8 @@ class E2eActivity : AppCompatActivity() {
                         null
                     }
                 withContext(Dispatchers.IO) {
-                    seed?.let {
-                        E2eSeeder(get(), get(), AgentAccountCreator(get(), get()), treeCapturer()).seed(it)
+                    if (seed != null && !dataAdded) {
+                        E2eSeeder(get(), get(), AgentAccountCreator(get(), get()), treeCapturer()).seed(seed)
                         File(filesDir, SETUP_RESULT).writeText("ready")
                     }
                     get<OrgRepo>().ensureInitialized()
@@ -103,8 +108,9 @@ class E2eActivity : AppCompatActivity() {
                     checkNotNull(get<UserRepo>().getPowerUser()) { "Run e2e/setup-device.sh first" }
                     // ?trees=N adds N trees. Done before the screen renders, so a flow waits for the screen.
                     // A seed link has already added its trees.
-                    if (seed == null) testParameter(uri, "trees")?.let { seedTrees(it.toInt()) }
+                    if (seed == null && !dataAdded) testParameter(uri, "trees")?.let { seedTrees(it.toInt()) }
                 }
+                dataAdded = true
                 // ?storage=ok|slow replaces S3 with FakeObjectStorage (?delayMs= sets the slow delay).
                 testParameter(uri, "storage")?.let {
                     FakeObjectStorage.install(ObjectStorageClient.instance(), it, uri.getQueryParameter("delayMs")?.toLong())
@@ -139,6 +145,11 @@ class E2eActivity : AppCompatActivity() {
                 finish()
             }
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(DATA_ADDED_KEY, dataAdded)
     }
 
     // dev builds compile this activity too and are shipped to testers, where a link that turns
@@ -188,5 +199,6 @@ class E2eActivity : AppCompatActivity() {
 
     companion object {
         const val SETUP_RESULT = "e2e-setup-result.txt"
+        private const val DATA_ADDED_KEY = "data-added"
     }
 }
