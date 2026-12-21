@@ -14,18 +14,30 @@ just failed to open it.
 ## Fix
 
 `requestCameraPermissionIfNeeded(onCancel)` (`permissions/CameraPermission.kt`) does everything and
-returns whether the camera is allowed. `SelfieScreen` calls it and shows the CameraX preview only
-when it returns true, so the camera binds when the permission arrives later.
+returns whether the camera is allowed:
 
 - If the camera is not allowed, it requests it (Android shows its dialog again after one denial).
 - After a denial it shows the camera rationale (Allow asks again) while Android can still ask, or
-  the "open settings" dialog once the denial is final. Cancel leaves the selfie (back to the signup
-  form).
+  the "open settings" dialog once the denial is final. Cancel calls `onCancel`.
 - Coming back from the app settings asks again, so "Ask every time" there leads to Android's dialog
   instead of the same "open settings" dialog over and over.
 
+It is the only code that asks for the camera:
+
+- Selfie: cancel goes back to the signup form.
+- Splash: asks for the camera first, then for the other permissions together. A denial now shows the
+  dialog right there, on every start while the camera is denied; cancel carries on without it.
+- Tree capture: asks for the camera first, then `PermissionRequest` handles location. Cancel goes
+  back, as before. Allow in the rationale now stays on the capture screen.
+
+The selfie and capture screens show the CameraX preview only when it returns true, so the camera
+binds when the permission arrives later.
+
 ## Tests
 
-- `SelfieScreenUiTest`: the screen with Android's answers faked: asks on open, asks again from the
-  rationale and after the settings, cancel leaves.
-- Validating flow `e2e/flows/sad-selfie-camera-denied.yaml`.
+- `CameraPermissionUiTest`: the function with Android's answers faked.
+- `SelfieScreenUiTest`, `SplashUiTest`: cancel leaves the selfie / carries on with startup.
+- Validating flows `sad-selfie-camera-denied` (selfie) and `sad-camera-settings-ask-again` (splash,
+  through Android's settings).
+- `sad-camera-denied` and `sad-camera-rationale-next` (capture) now also cancel the splash's dialog;
+  the latter also allows the camera on the capture screen and takes a photo.

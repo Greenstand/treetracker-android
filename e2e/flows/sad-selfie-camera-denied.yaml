@@ -14,6 +14,9 @@ tags: [sad-path, signup]
     visible: {id: permission_deny_button}
     timeout: 15000
 - tapOn: {id: permission_deny_button}
+# The splash explains why the camera is needed; carry on without it.
+- assertVisible: {id: CameraRationaleDialog}
+- tapOn: {id: DialogNegativeButton}
 # Physical activity may be asked for next; allow it.
 - runFlow:
     when: {visible: {id: permission_allow_button}}

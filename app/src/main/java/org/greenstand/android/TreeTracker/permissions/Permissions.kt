@@ -49,6 +49,10 @@ import org.greenstand.android.TreeTracker.root.LocalViewModelFactory
 import org.greenstand.android.TreeTracker.view.TestTags
 import org.greenstand.android.TreeTracker.view.dialogs.CustomDialog
 
+/**
+ * Asks for the location (and activity recognition) the capture screen needs. The camera is asked
+ * for separately, by `requestCameraPermissionIfNeeded`.
+ */
 @ExperimentalPermissionsApi
 @Composable
 fun PermissionRequest(
@@ -60,7 +64,6 @@ fun PermissionRequest(
         buildList {
             add(Manifest.permission.ACCESS_COARSE_LOCATION)
             add(Manifest.permission.ACCESS_FINE_LOCATION)
-            add(Manifest.permission.CAMERA)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 add(Manifest.permission.ACTIVITY_RECOGNITION)
             }
@@ -88,28 +91,6 @@ fun PermissionRequest(
 
     permissionsState.permissions.forEach { perm ->
         when (perm.permission) {
-            Manifest.permission.CAMERA -> {
-                when {
-                    perm.status.isGranted -> {}
-                    perm.status.shouldShowRationale -> {
-                        CustomDialog(
-                            backgroundModifier = Modifier.testTag(TestTags.CAMERA_RATIONALE_DIALOG),
-                            title = stringResource(R.string.accept_camera_permission_header),
-                            textContent = stringResource(R.string.accept_camera_permission_message),
-                            onNegativeClick = {
-                                navigator.throttledPopBackStack()
-                            },
-                            onPositiveClick = {
-                                perm.launchPermissionRequest()
-                                navigator.throttledPopBackStack()
-                            },
-                        )
-                    }
-                    else -> {
-                        PermissionDeniedPermanentlyDialog(navigator)
-                    }
-                }
-            }
             Manifest.permission.ACCESS_FINE_LOCATION -> {
                 when {
                     perm.status.isGranted -> {
