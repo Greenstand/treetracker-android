@@ -23,10 +23,12 @@ tags: [sad-path]
 - tapOn: {id: DialogPositiveButton}
 # Android's app settings: Permissions > Camera > Ask every time, then back to the app.
 - tapOn: "Permissions"
-- tapOn: "Camera"
+- scrollUntilVisible:
+    element: "Camera.*"
+- tapOn: "Camera.*"
 - tapOn: {id: ask_radio_button}
 - back
-- assertVisible: "Camera"
+- assertVisible: "App permissions"
 - back
 - assertVisible: "Permissions"
 - back
