@@ -172,14 +172,19 @@ class OrgRepo(
             addMinimalOrg(orgId, orgName)
         }
 
+    /**
+     * Makes the link's org current without its Remote Config: a new org gets the default flows, an
+     * org already on the device keeps its stored wallet and flows (e.g. its link opened offline).
+     */
     suspend fun addMinimalOrg(
         orgId: String,
         orgName: String,
     ): Boolean =
         try {
-            Timber.tag(ORG_LINK_TAG).d("Creating minimal org: id=$orgId, name='$orgName'")
+            val storedOrg = dao.getOrg(orgId)
+            Timber.tag(ORG_LINK_TAG).d("Adding org without config: id=$orgId, name='$orgName', stored=${storedOrg != null}")
             val orgEntity =
-                OrganizationEntity(
+                storedOrg?.copy(name = orgName.ifBlank { storedOrg.name }) ?: OrganizationEntity(
                     id = orgId,
                     version = 1,
                     name = orgName,
@@ -201,7 +206,7 @@ class OrgRepo(
             dao.insertOrg(orgEntity)
             setOrg(orgEntity.id)
             rememberLinkedOrg(orgEntity.id)
-            Timber.tag(ORG_LINK_TAG).i("Minimal org '$orgName' ($orgId) created with default flows")
+            Timber.tag(ORG_LINK_TAG).i("Org '$orgName' ($orgId) set without Remote Config")
             true
         } catch (e: Exception) {
             Timber.tag(ORG_LINK_TAG).e(e, "Failed to create minimal org for $orgId")

@@ -70,6 +70,9 @@ class InstallReferrerOrgProvider(
             }
         }
 
+    /** Drops the referrer when an org link was opened first, so a later launch can't replace that org. */
+    suspend fun discard() = withContext(Dispatchers.IO) { markConsumed() }
+
     private fun markConsumed() {
         prefs.edit().putBoolean(CONSUMED_KEY, true).commit()
     }

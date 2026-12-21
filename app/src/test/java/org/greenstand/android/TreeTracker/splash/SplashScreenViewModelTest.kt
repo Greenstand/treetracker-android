@@ -276,7 +276,7 @@ class SplashScreenViewModelTest {
         }
 
     @Test
-    fun `WHEN the deeplink carries an org THEN the install referrer is not read`() =
+    fun `WHEN the deeplink carries an org THEN the install referrer is discarded unread`() =
         runTest {
             val vm = createViewModelWithOrg(id = "123", name = "TestOrg")
             coEvery { orgConfigProvider.fetchOrgConfig("123") } returns null
@@ -284,6 +284,7 @@ class SplashScreenViewModelTest {
             vm.bootstrap()
 
             coVerify(exactly = 0) { installReferrerOrgProvider.consume() }
+            coVerify(exactly = 1) { installReferrerOrgProvider.discard() }
         }
 
     // --- Initial state and actions ---

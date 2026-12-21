@@ -1,0 +1,28 @@
+# Opening the link of an org that is already on the device, while offline, keeps that org's own
+# config. It used to be replaced by a minimal org: the wallet and the setup and capture steps from
+# Remote Config were lost, so this org's session note step was skipped.
+#
+# Needs `bash e2e/seed-org.sh -s <serial> app-link-stored`: the org e2e-app-link-stored (with a
+# session note step) is in the database but not current, and app.treetracker.org is approved for the
+# debug app. The emulator is offline, so Remote Config can't answer.
+appId: org.greenstand.android.TreeTracker.debug
+name: Org App Link keeps a stored org's config
+tags: [org-config]
+---
+- stopApp
+- setPermissions: {permissions: {all: allow}}
+- openLink:
+    link: "https://app.treetracker.org/?org_name=Stored%20Trees&org_id=e2e-app-link-stored"
+    browser: true
+- extendedWaitUntil:
+    visible: {id: TrackButton}
+    timeout: 30000
+- longPressOn: {id: TopBarLogo}
+- assertVisible: {id: CurrentOrgId, text: "e2e-app-link-stored"}
+- assertVisible: {id: CurrentOrgName, text: "Stored Trees"}
+- back
+- runFlow:
+    file: subflows/org-capture-setup.yaml
+- extendedWaitUntil:
+    visible: {id: SessionNoteField}
+    timeout: 15000

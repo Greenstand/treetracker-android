@@ -113,6 +113,18 @@ class InstallReferrerOrgTest {
         }
 
     @Test
+    fun `a discarded referrer is never read`() =
+        runTest {
+            val calls = mutableListOf<Int>()
+            val provider = provider(InstallReferrerResult.Available("org_id=42&org_name=Acme"), calls = calls)
+
+            provider.discard()
+
+            assertNull(provider.consume())
+            assertEquals(0, calls.size)
+        }
+
+    @Test
     fun `an organic install is consumed so later launches do not retry`() =
         runTest {
             val calls = mutableListOf<Int>()

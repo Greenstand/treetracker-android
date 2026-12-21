@@ -107,6 +107,7 @@ class SplashScreenViewModel(
     private suspend fun linkedOrg(): OrgLink? {
         if (!orgId.isNullOrBlank()) {
             Timber.tag(ORG_LINK_TAG).i("Deeplink received: orgId=$orgId, orgName=$orgName")
+            installReferrerOrgProvider.discard()
             return OrgLink(orgId, orgName.orEmpty())
         }
         return installReferrerOrgProvider.consume()

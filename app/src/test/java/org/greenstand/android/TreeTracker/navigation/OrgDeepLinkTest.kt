@@ -54,6 +54,15 @@ class OrgDeepLinkTest {
     }
 
     @Test
+    fun `app link replayed from recents is ignored`() {
+        val intent =
+            viewIntent("https://app.treetracker.org/?org_id=42&org_name=Acme")
+                .addFlags(Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY)
+
+        assertEquals(SplashRoute(), parseStartRoute(intent))
+    }
+
+    @Test
     fun `app link unknown query params are ignored`() {
         val route = parseStartRoute(viewIntent("https://app.treetracker.org/?org_id=42&org_name=Acme&utm_source=mail"))
 
