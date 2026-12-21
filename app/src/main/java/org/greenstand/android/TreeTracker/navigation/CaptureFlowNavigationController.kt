@@ -40,12 +40,27 @@ class CaptureFlowNavigationController(
     private val deviceOrientation: DeviceOrientation,
 ) : FlowNavigationController(orgRepo.currentOrg().captureFlow) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private var navForwardInProgress = false
 
     /**
      * Navigate forward in the capture flow. Suspend because at the end of the flow
      * it must save the tree to the database before looping back to capture.
+     *
+     * A repeat call from the same screen (e.g. a double tap on Next) is dropped, like in
+     * [CaptureSetupNavigationController.navForward]. Otherwise it would move the index without
+     * moving the screen, and the next photo would be saved without review (#1479).
      */
     suspend fun navForward(navigator: Navigator) {
+        if (navForwardInProgress || !navigator.canNavigate) return
+        navForwardInProgress = true
+        try {
+            advance(navigator)
+        } finally {
+            navForwardInProgress = false
+        }
+    }
+
+    private suspend fun advance(navigator: Navigator) {
         incrementIndex()
 
         // If navigating past last screen, save tree then loop back to capture
@@ -68,7 +83,9 @@ class CaptureFlowNavigationController(
         }
     }
 
+    /** Steps back one screen. Dropped in the same cases as a repeat [navForward]. */
     fun navBackward(navigator: Navigator) {
+        if (navForwardInProgress || !navigator.canNavigate) return
         if (!decrementIndex()) {
             goToDashboard(navigator)
             return
