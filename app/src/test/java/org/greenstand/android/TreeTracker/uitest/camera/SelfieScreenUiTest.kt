@@ -92,6 +92,7 @@ class SelfieScreenUiTest : RootScreenUiTest() {
     fun `after a denial the rationale asks again, and a final denial points to the settings`() {
         deny(canAskAgain = true)
         composeTestRule.onNodeWithTag(TestTags.CAMERA_RATIONALE_DIALOG).assertExists()
+        composeTestRule.onNodeWithTag(TestTags.PERMISSION_SETTINGS_DIALOG).assertDoesNotExist()
 
         clickDialogButton(TestTags.DIALOG_POSITIVE_BUTTON)
         assertEquals(List<Any?>(2) { Manifest.permission.CAMERA }, registry.launched)
