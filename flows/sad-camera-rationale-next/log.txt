@@ -1,0 +1,277 @@
+   0.000s tb 0.6.3: "H2 Next after camera rationale cancel" (/home/runner/work/treetracker-android/treetracker-android/e2e/flows/.ci-sad-camera-rationale-next.yaml)
+   0.001s device: android sdk gphone64 x86 64 (emulator-5554)
+   0.851s recording the screen to recording.mp4
+   0.852s ▶ Launch app "org.greenstand.android.TreeTracker.debug"  (.ci-sad-camera-rationale-next.yaml:10)
+   6.806s ✓ Launch app "org.greenstand.android.TreeTracker.debug"  5954 ms
+   6.806s ▶ Run Sign up  (.ci-sad-camera-rationale-next.yaml:11)
+   6.806s   ▶ Wait until id: LanguageOption_ENGLISH is visible  (signup.yaml:6)
+   7.850s     snapshot history: screen context changed; discarding 1 snapshots
+   9.973s     snapshot history: screen context changed; discarding 1 snapshots
+   9.973s     found id: LanguageOption_ENGLISH: View #LanguageOption_ENGLISH [82,224][238,304], after 3166 ms and 4 reads
+   9.973s     the device's window list had no readable app window (0 windows without a root); a read past the accessibility cache found app window 9
+   9.973s   ✓ Wait until id: LanguageOption_ENGLISH is visible  3166 ms
+   9.973s   ▶ Tap on id: LanguageOption_ENGLISH  (signup.yaml:9)
+  10.023s     found id: LanguageOption_ENGLISH: View #LanguageOption_ENGLISH [82,224][238,304]
+  10.076s     waited 53 ms for a still screen
+  10.155s     found id: LanguageOption_ENGLISH: View #LanguageOption_ENGLISH [82,224][238,304]
+  10.334s     tap at (160, 264): the screen changed (sent in 61 ms, waited 57 ms)
+  10.335s   ✓ Tap on id: LanguageOption_ENGLISH  361 ms
+  10.335s     --annotate: holding the screen 820ms for the recording
+  11.156s   ▶ Tap on id: ArrowForwardButton  (signup.yaml:10)
+  11.192s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  11.258s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  11.320s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  11.479s     tap at (264, 572): the screen changed (sent in 27 ms, waited 129 ms)
+  11.479s   ✓ Tap on id: ArrowForwardButton  322 ms
+  11.479s     --annotate: holding the screen 840ms for the recording
+  12.320s   ▶ Tap on id: PrivacyPolicyCloseButton  (signup.yaml:11)
+  12.441s     waited 120 ms for the last action's change to settle
+  12.509s     snapshot history: screen context changed; discarding 2 snapshots
+  12.509s     found id: PrivacyPolicyCloseButton: View #PrivacyPolicyCloseButton [135,547][185,595]
+  12.621s     found id: PrivacyPolicyCloseButton: View #PrivacyPolicyCloseButton [135,547][185,595]
+  12.789s     tap at (160, 571): the screen changed (sent in 23 ms, waited 95 ms)
+  12.789s   ✓ Tap on id: PrivacyPolicyCloseButton  469 ms
+  12.789s     --annotate: holding the screen 830ms for the recording
+  13.621s   ▶ Run flow when "${CREDENTIAL == 'Email'}" is true  (signup.yaml:12)
+  13.632s     condition not met ("${CREDENTIAL == 'Email'}" is true): skipped
+  13.633s   ○ Run flow when "${CREDENTIAL == 'Email'}" is true  11 ms
+  13.633s   ▶ Run flow when "${CREDENTIAL != 'Email'}" is true  (signup.yaml:17)
+  13.633s     ▶ Tap on id: PhoneCredentialButton  (signup.yaml:20)
+  13.660s       snapshot history: screen context changed; discarding 1 snapshots
+  13.661s       found id: PhoneCredentialButton: View #PhoneCredentialButton [28,219][148,269]
+  13.733s       found id: PhoneCredentialButton: View #PhoneCredentialButton [28,219][148,269]
+  14.753s       tap at (88, 244): nothing changed (sent in 8 ms, waited 1001 ms)
+  14.753s     ✓ Tap on id: PhoneCredentialButton  1120 ms
+  14.753s     ▶ Tap on id: PhoneField  (signup.yaml:21)
+  14.773s       found id: PhoneField: EditText #PhoneField [24,285][296,341]
+  14.829s       found id: PhoneField: EditText #PhoneField [24,285][296,341]
+  14.983s       tap at (160, 313): the screen changed (sent in 46 ms, waited 102 ms)
+  14.983s     ✓ Tap on id: PhoneField  230 ms
+  14.983s       --annotate: holding the screen 850ms for the recording
+  15.829s   ✓ Run flow when "${CREDENTIAL != 'Email'}" is true  2196 ms
+  15.830s   ▶ Input text ${IDENTIFIER}  (signup.yaml:22)
+  15.838s     typing 10 characters
+  16.663s     typed with device verification: the screen changed (sent in 771 ms, waited 42 ms)
+  16.664s   ✓ Input text 5551230001  834 ms
+  16.664s     --annotate: holding the screen 170ms for the recording
+  16.830s   ▶ Hide keyboard  (signup.yaml:23)
+  17.128s     snapshot history: screen context changed; discarding 2 snapshots
+  17.128s   ✓ Hide keyboard  297 ms
+  17.128s     --annotate: holding the screen 700ms for the recording
+  17.830s   ▶ Tap on id: ArrowForwardButton  (signup.yaml:24)
+  17.830s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  17.923s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  17.923s     it was moving: at rest after 91 ms at [233,541][295,603]
+  18.293s     tap at (264, 572): the screen changed (sent in 9 ms, waited 310 ms)
+  18.293s   ✓ Tap on id: ArrowForwardButton  463 ms
+  18.293s     --annotate: holding the screen 630ms for the recording
+  18.924s   ▶ Tap on id: FirstNameField  (signup.yaml:25)
+  18.945s     snapshot history: screen context changed; discarding 1 snapshots
+  18.945s     found id: FirstNameField: EditText #FirstNameField [12,199][308,255]
+  19.003s     found id: FirstNameField: EditText #FirstNameField [12,199][308,255]
+  19.051s     found id: FirstNameField: EditText #FirstNameField [12,199][308,255]
+  19.154s     tap at (160, 227): the screen changed (sent in 34 ms, waited 61 ms)
+  19.154s   ✓ Tap on id: FirstNameField  230 ms
+  19.154s     --annotate: holding the screen 900ms for the recording
+  20.051s   ▶ Input text ${FIRST_NAME}  (signup.yaml:26)
+  20.053s     typing 3 characters
+  20.359s     typed with device verification: the screen changed (sent in 120 ms, waited 183 ms)
+  20.359s   ✓ Input text Ada  308 ms
+  20.360s     --annotate: holding the screen 690ms for the recording
+  21.052s   ▶ Tap on id: LastNameField  (signup.yaml:27)
+  21.121s     snapshot history: screen context changed; discarding 1 snapshots
+  21.121s     found id: LastNameField: EditText #LastNameField [12,287][308,343]
+  21.156s     found id: LastNameField: EditText #LastNameField [12,287][308,343]
+  21.266s     found id: LastNameField: EditText #LastNameField [12,287][308,343]
+  21.266s     it was moving: at rest after 110 ms at [12,287][308,343]
+  21.314s     tap at (160, 315): the screen changed (sent in 14 ms, waited 21 ms)
+  21.314s   ✓ Tap on id: LastNameField  261 ms
+  21.314s     --annotate: holding the screen 950ms for the recording
+  22.267s   ▶ Input text ${LAST_NAME}  (signup.yaml:28)
+  22.317s     typing 5 characters
+  22.645s     typed with device verification: the screen changed (sent in 167 ms, waited 148 ms)
+  22.646s   ✓ Input text Admin  378 ms
+  22.646s     --annotate: holding the screen 620ms for the recording
+  23.268s   ▶ Hide keyboard  (signup.yaml:29)
+  23.394s     snapshot history: screen context changed; discarding 2 snapshots
+  23.394s   ✓ Hide keyboard  125 ms
+  23.394s     --annotate: holding the screen 870ms for the recording
+  24.268s   ▶ Tap on id: ArrowForwardButton  (signup.yaml:30)
+  24.269s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  24.324s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  24.518s     tap at (264, 572): the screen changed (sent in 23 ms, waited 165 ms)
+  24.518s   ✓ Tap on id: ArrowForwardButton  249 ms
+  24.518s     --annotate: holding the screen 810ms for the recording
+  25.325s   ▶ Tap on id: TutorialDoneButton  (signup.yaml:31)
+  25.387s     waited 62 ms for the last action's change to settle
+  26.825s     snapshot history: screen context changed; discarding 1 snapshots
+  26.825s     found id: TutorialDoneButton: View #TutorialDoneButton [136,450][184,498]
+  26.894s     found id: TutorialDoneButton: View #TutorialDoneButton [136,450][184,498]
+  26.951s     found id: TutorialDoneButton: View #TutorialDoneButton [136,450][184,498]
+  27.016s     found id: TutorialDoneButton: View #TutorialDoneButton [136,450][184,498]
+  27.085s     tap at (160, 474): the screen changed (sent in 15 ms, waited 18 ms)
+  27.085s     the device's window list lacked window 13, which had just opened, and held the screen before it; a read past the accessibility cache found it
+  27.085s   ✓ Tap on id: TutorialDoneButton  1760 ms
+  27.085s     --annotate: holding the screen 930ms for the recording
+  28.017s   ▶ Tap on id: CaptureButton  (signup.yaml:32)
+  28.052s     snapshot history: screen context changed; discarding 1 snapshots
+  28.052s     found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  28.115s     found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  28.179s     found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  28.654s     tap at (160, 572): the screen changed (sent in 26 ms, waited 442 ms)
+  28.654s   ✓ Tap on id: CaptureButton  637 ms
+  28.654s     --annotate: holding the screen 520ms for the recording
+  29.180s   ▶ Wait until id: ApproveButton is visible  (signup.yaml:33)
+  29.197s     snapshot history: screen context changed; discarding 1 snapshots
+  29.197s     found id: ApproveButton: View #ApproveButton [172,544][232,604]
+  29.197s   ✓ Wait until id: ApproveButton is visible  16 ms
+  29.197s   ▶ Tap on id: ApproveButton  (signup.yaml:36)
+  29.199s     found id: ApproveButton: View #ApproveButton [172,544][232,604]
+  29.481s     found id: ApproveButton: View #ApproveButton [172,544][232,604]
+  29.481s     it was moving: at rest after 281 ms at [172,544][232,604]
+  29.576s     tap at (202, 574): the screen changed (sent in 21 ms, waited 50 ms)
+  29.576s   ✓ Tap on id: ApproveButton  378 ms
+  29.576s     --annotate: holding the screen 910ms for the recording
+  30.481s   ▶ Wait until id: TrackButton is visible  (signup.yaml:37)
+  30.503s     snapshot history: screen context changed; discarding 2 snapshots
+  30.503s     found id: TrackButton: View #TrackButton [20,473][300,606]
+  30.503s   ✓ Wait until id: TrackButton is visible  21 ms
+  30.503s ✓ Run Sign up  23696 ms
+  30.503s ▶ Set permissions  (.ci-sad-camera-rationale-next.yaml:14)
+  32.897s ✓ Set permissions  2393 ms
+  32.897s ▶ Launch app "org.greenstand.android.TreeTracker.debug"  (.ci-sad-camera-rationale-next.yaml:15)
+  35.996s ✓ Launch app "org.greenstand.android.TreeTracker.debug"  3099 ms
+  35.996s ▶ Wait until id: permission_deny_button is visible  (.ci-sad-camera-rationale-next.yaml:16)
+  36.469s   snapshot history: screen context changed; discarding 1 snapshots
+  36.894s   snapshot history: screen context changed; discarding 1 snapshots
+  36.894s   found id: permission_deny_button: Button "Don’t allow" #com.android.permissioncontroller:id/permission_deny_button [48,437][272,493], after 898 ms and 3 reads
+  36.895s ✓ Wait until id: permission_deny_button is visible  898 ms
+  36.895s ▶ Tap on id: permission_deny_button  (.ci-sad-camera-rationale-next.yaml:19)
+  36.895s   found id: permission_deny_button: Button "Don’t allow" #com.android.permissioncontroller:id/permission_deny_button [48,437][272,493]
+  36.944s   found id: permission_deny_button: Button "Don’t allow" #com.android.permissioncontroller:id/permission_deny_button [48,437][272,493]
+  37.219s   tap at (160, 465): the screen changed (sent in 4 ms, waited 124 ms, held 139 ms for its new window to take input)
+  37.219s ✓ Tap on id: permission_deny_button  324 ms
+  37.219s   --annotate: holding the screen 730ms for the recording
+  37.945s ▶ Assert that id: CameraRationaleDialog is visible  (.ci-sad-camera-rationale-next.yaml:21)
+  37.961s   snapshot history: screen context changed; discarding 1 snapshots
+  37.961s   found id: CameraRationaleDialog: View #CameraRationaleDialog [0,208][320,431]
+  37.961s ✓ Assert that id: CameraRationaleDialog is visible  16 ms
+  37.961s ▶ Tap on id: DialogNegativeButton  (.ci-sad-camera-rationale-next.yaml:22)
+  37.963s   found id: DialogNegativeButton: View #DialogNegativeButton [104,373][152,421]
+  38.018s   found id: DialogNegativeButton: View #DialogNegativeButton [104,373][152,421]
+  38.072s   found id: DialogNegativeButton: View #DialogNegativeButton [104,373][152,421]
+  38.183s   tap at (128, 397): the screen changed (sent in 23 ms, waited 17 ms, held 62 ms for its new window to take input)
+  38.183s ✓ Tap on id: DialogNegativeButton  221 ms
+  38.183s   --annotate: holding the screen 890ms for the recording
+  39.073s ▶ Wait until id: TrackButton is visible  (.ci-sad-camera-rationale-next.yaml:23)
+  39.086s   snapshot history: screen context changed; discarding 1 snapshots
+  39.863s   snapshot history: screen context changed; discarding 1 snapshots
+  39.863s   found id: TrackButton: View #TrackButton [20,473][300,606], after 790 ms and 2 reads
+  39.863s ✓ Wait until id: TrackButton is visible  790 ms
+  39.863s ▶ Tap on id: TrackButton  (.ci-sad-camera-rationale-next.yaml:26)
+  39.951s   waited 87 ms for the last action's change to settle
+  39.993s   found id: TrackButton: View #TrackButton [20,473][300,606]
+  40.048s   found id: TrackButton: View #TrackButton [20,473][300,606]
+  40.123s   found id: TrackButton: View #TrackButton [20,473][300,606]
+  40.262s   tap at (160, 539): the screen changed (sent in 6 ms, waited 127 ms)
+  40.262s ✓ Tap on id: TrackButton  398 ms
+  40.262s   --annotate: holding the screen 860ms for the recording
+  41.123s ▶ Tap on id: UserButton_5551230001  (.ci-sad-camera-rationale-next.yaml:27)
+  41.139s   snapshot history: screen context changed; discarding 1 snapshots
+  41.140s   found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  41.198s   found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  41.251s   found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  41.290s   tap at (84, 177): the screen changed (sent in 10 ms, waited 23 ms)
+  41.290s ✓ Tap on id: UserButton_5551230001  166 ms
+  41.290s   --annotate: holding the screen 960ms for the recording
+  42.252s ▶ Tap on id: ArrowForwardButton  (.ci-sad-camera-rationale-next.yaml:28)
+  42.268s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  42.326s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  42.383s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  42.511s   tap at (264, 572): the screen changed (sent in 6 ms, waited 117 ms)
+  42.511s ✓ Tap on id: ArrowForwardButton  258 ms
+  42.511s   --annotate: holding the screen 870ms for the recording
+  43.384s ▶ Tap on id: ArrowForwardButton  (.ci-sad-camera-rationale-next.yaml:29)
+  43.400s   snapshot history: screen context changed; discarding 2 snapshots
+  43.400s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  43.450s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  43.502s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  43.614s   tap at (264, 572): the screen changed (sent in 7 ms, waited 99 ms)
+  43.614s ✓ Tap on id: ArrowForwardButton  229 ms
+  43.614s   --annotate: holding the screen 890ms for the recording
+  44.502s ▶ Wait until id: permission_deny_and_dont_ask_again_button is visible  (.ci-sad-camera-rationale-next.yaml:30)
+  44.804s   snapshot history: screen context changed; discarding 1 snapshots
+  44.804s   found id: permission_deny_and_dont_ask_again_button: Button "Don’t allow" #com.android.permissioncontroller:id/permission_deny_and_dont_ask_again_button [48,437][272,493]
+  44.804s   the device's window list lacked window 21, which had just opened, and held the screen before it; a read past the accessibility cache found it
+  44.804s ✓ Wait until id: permission_deny_and_dont_ask_again_button is visible  301 ms
+  44.804s ▶ Press back  (.ci-sad-camera-rationale-next.yaml:33)
+  44.855s   the screen changed (sent in 13 ms, waited 7 ms)
+  44.855s ✓ Press back  50 ms
+  44.855s   --annotate: holding the screen 950ms for the recording
+  45.805s ▶ Tap on id: DialogNegativeButton  (.ci-sad-camera-rationale-next.yaml:34)
+  45.819s   found id: DialogNegativeButton: View #DialogNegativeButton [104,373][152,421]
+  45.877s   found id: DialogNegativeButton: View #DialogNegativeButton [104,373][152,421]
+  45.926s   found id: DialogNegativeButton: View #DialogNegativeButton [104,373][152,421]
+  46.017s   tap at (128, 397): the screen changed (sent in 5 ms, waited 78 ms)
+  46.017s ✓ Tap on id: DialogNegativeButton  211 ms
+  46.017s   --annotate: holding the screen 910ms for the recording
+  46.927s ▶ Assert that id: OrgNameField is visible  (.ci-sad-camera-rationale-next.yaml:35)
+  46.941s   snapshot history: screen context changed; discarding 1 snapshots
+  46.941s   found id: OrgNameField: EditText #OrgNameField [12,132][308,188]
+  46.941s ✓ Assert that id: OrgNameField is visible  14 ms
+  46.941s ▶ Tap on id: ArrowForwardButton  (.ci-sad-camera-rationale-next.yaml:36)
+  46.944s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  46.996s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  47.047s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  47.156s   tap at (264, 572): the screen changed (sent in 6 ms, waited 96 ms)
+  47.156s ✓ Tap on id: ArrowForwardButton  214 ms
+  47.156s   --annotate: holding the screen 890ms for the recording
+  48.048s ▶ Wait until id: permission_deny_and_dont_ask_again_button is visible  (.ci-sad-camera-rationale-next.yaml:37)
+  48.058s   snapshot history: screen context changed; discarding 1 snapshots
+  48.058s   found id: permission_deny_and_dont_ask_again_button: Button "Don’t allow" #com.android.permissioncontroller:id/permission_deny_and_dont_ask_again_button [48,437][272,493]
+  48.058s ✓ Wait until id: permission_deny_and_dont_ask_again_button is visible  10 ms
+  48.058s ▶ Tap on id: permission_allow_foreground_only_button|permission_allow_button  (.ci-sad-camera-rationale-next.yaml:41)
+  48.061s   found id: permission_allow_foreground_only_button|permission_allow_button: Button "While using the app" #com.android.permissioncontroller:id/permission_allow_foreground_only_button [48,317][272,373]
+  48.108s   found id: permission_allow_foreground_only_button|permission_allow_button: Button "While using the app" #com.android.permissioncontroller:id/permission_allow_foreground_only_button [48,317][272,373]
+  48.156s   found id: permission_allow_foreground_only_button|permission_allow_button: Button "While using the app" #com.android.permissioncontroller:id/permission_allow_foreground_only_button [48,317][272,373]
+  48.336s   tap at (160, 345): the screen changed (sent in 2 ms, waited 78 ms, held 91 ms for its new window to take input)
+  48.336s ✓ Tap on id: permission_allow_foreground_only_button|permission_allow_button  277 ms
+  48.336s   --annotate: holding the screen 820ms for the recording
+  49.157s ▶ Tap on id: TutorialDoneButton  (.ci-sad-camera-rationale-next.yaml:42)
+  49.265s   waited 108 ms for the last action's change to settle
+  49.552s   snapshot history: screen context changed; discarding 1 snapshots
+  49.552s   found id: TutorialDoneButton: View #TutorialDoneButton [136,445][184,493]
+  49.602s   found id: TutorialDoneButton: View #TutorialDoneButton [136,445][184,493]
+  49.665s   found id: TutorialDoneButton: View #TutorialDoneButton [136,445][184,493]
+  49.724s   tap at (160, 469): the screen changed (sent in 3 ms, waited 31 ms)
+  49.724s ✓ Tap on id: TutorialDoneButton  567 ms
+  49.724s   --annotate: holding the screen 940ms for the recording
+  50.665s ▶ Tap on id: CaptureButton  (.ci-sad-camera-rationale-next.yaml:43)
+  50.704s   snapshot history: screen context changed; discarding 1 snapshots
+  50.704s   found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  50.799s   found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  50.885s   tap at (160, 572): the screen changed (sent in 13 ms, waited 27 ms)
+  50.885s ✓ Tap on id: CaptureButton  220 ms
+  50.885s   --annotate: holding the screen 910ms for the recording
+  51.800s ▶ Wait until id: TutorialDoneButton is visible  (.ci-sad-camera-rationale-next.yaml:44)
+  51.837s   snapshot history: screen context changed; discarding 1 snapshots
+  54.519s   no change reported by the device for 1.5s while looking for id: TutorialDoneButton: reading the screen again
+  57.224s   snapshot history: screen context changed; discarding 2 snapshots
+  57.224s   found id: TutorialDoneButton: View #TutorialDoneButton [136,439][184,487], after 5424 ms and 4 reads
+  57.224s ✓ Wait until id: TutorialDoneButton is visible  5424 ms
+  57.225s ▶ Tap on id: TutorialDoneButton  (.ci-sad-camera-rationale-next.yaml:47)
+  57.227s   found id: TutorialDoneButton: View #TutorialDoneButton [136,439][184,487]
+  57.282s   found id: TutorialDoneButton: View #TutorialDoneButton [136,439][184,487]
+  57.335s   found id: TutorialDoneButton: View #TutorialDoneButton [136,439][184,487]
+  57.444s   tap at (160, 463): the screen changed (sent in 4 ms, waited 14 ms, held 84 ms for its new window to take input)
+  57.444s ✓ Tap on id: TutorialDoneButton  219 ms
+  57.445s   --annotate: holding the screen 890ms for the recording
+  58.335s ▶ Assert that id: ApproveButton is visible  (.ci-sad-camera-rationale-next.yaml:48)
+  58.351s   snapshot history: screen context changed; discarding 1 snapshots
+  58.351s   found id: ApproveButton: View #ApproveButton [130,544][190,604]
+  58.351s ✓ Assert that id: ApproveButton is visible  15 ms
+  58.351s ▶ Take screenshot step-25-end-assertVisible-ApproveButton  (.ci-sad-camera-rationale-next.yaml:49)
+  58.515s ✓ Take screenshot step-25-end-assertVisible-ApproveButton  163 ms
+  59.009s --annotate: recording.mp4 is in sync (its frame times say so, within -54 ms)
+  63.609s --annotate: drew 45 captions and 24 touches on recording.mp4 in 4599 ms
+  63.609s PASSED in 1m3.608s

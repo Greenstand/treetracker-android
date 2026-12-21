@@ -1,0 +1,35 @@
+   0.000s tb 0.6.3: "H2 Camera set to ask every time in the settings" (/home/runner/work/treetracker-android/treetracker-android/e2e/flows/.ci-sad-camera-settings-ask-again.yaml)
+   0.000s device: android sdk gphone64 x86 64 (emulator-5554)
+   0.182s recording the screen to recording.mp4
+   0.183s ▶ Launch app "org.greenstand.android.TreeTracker.debug"  (.ci-sad-camera-settings-ask-again.yaml:8)
+   2.519s ✓ Launch app "org.greenstand.android.TreeTracker.debug"  2336 ms
+   2.519s ▶ Wait until id: permission_deny_button is visible  (.ci-sad-camera-settings-ask-again.yaml:11)
+   2.935s   snapshot history: screen context changed; discarding 1 snapshots
+   3.375s   snapshot history: screen context changed; discarding 1 snapshots
+   3.662s   snapshot history: screen context changed; discarding 1 snapshots
+   3.662s   found id: permission_deny_button: Button "Don’t allow" #com.android.permissioncontroller:id/permission_deny_button [48,437][272,493], after 1142 ms and 4 reads
+   3.662s   the device's window list lacked window 51, which had just opened, and held the screen before it; a read past the accessibility cache found it
+   3.662s ✓ Wait until id: permission_deny_button is visible  1142 ms
+   3.662s ▶ Tap on id: permission_deny_button  (.ci-sad-camera-settings-ask-again.yaml:14)
+   3.667s   found id: permission_deny_button: Button "Don’t allow" #com.android.permissioncontroller:id/permission_deny_button [48,437][272,493]
+   3.742s   waited 74 ms for a still screen
+   3.792s   found id: permission_deny_button: Button "Don’t allow" #com.android.permissioncontroller:id/permission_deny_button [48,437][272,493]
+   4.087s   tap at (160, 465): the screen changed (sent in 4 ms, waited 28 ms, held 226 ms for its new window to take input)
+   4.087s ✓ Tap on id: permission_deny_button  424 ms
+   4.087s   --annotate: holding the screen 710ms for the recording
+   4.793s ▶ Assert that id: CameraRationaleDialog is visible  (.ci-sad-camera-settings-ask-again.yaml:16)
+   4.803s   snapshot history: screen context changed; discarding 1 snapshots
+   6.303s   no change reported by the device for 1.5s while looking for id: CameraRationaleDialog: reading the screen again
+   9.316s   no change reported by the device for 3s while looking for id: CameraRationaleDialog: reading the screen again
+  12.328s   no change reported by the device for 3s while looking for id: CameraRationaleDialog: reading the screen again
+  15.339s   no change reported by the device for 3s while looking for id: CameraRationaleDialog: reading the screen again
+  18.349s   no change reported by the device for 3s while looking for id: CameraRationaleDialog: reading the screen again
+  21.361s   no change reported by the device for 3s while looking for id: CameraRationaleDialog: reading the screen again
+  21.373s   log: the screen changed without the device reporting it (found by a re-read after 3s of silence); waits on this app may be slower
+  21.794s   deadline reached 421ms after the last read: reading the screen once more
+  21.805s   not found: id: CameraRationaleDialog, after 17012 ms and 9 reads (screen: com.google.android.permissioncontroller, 34 elements, allowed 17s)
+  21.805s ✗ Assert that id: CameraRationaleDialog is visible  17012 ms: Assertion is false: id: CameraRationaleDialog is visible
+  22.197s --annotate: recording.mp4 is in sync (its frame times say so, within -40 ms)
+  22.924s --annotate: drew 4 captions and 1 touches on recording.mp4 in 727 ms
+  23.098s FAILED in 22.924s: Assertion is false: id: CameraRationaleDialog is visible
+  23.098s the screen at the failure: screen*.txt, screenshot*.png, hierarchy*.json in this folder

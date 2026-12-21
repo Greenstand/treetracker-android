@@ -1,0 +1,30 @@
+▶ H1b Camera denied at first launch, selfie asks again on sdk gphone64 x86 64
+  ✓ Launch app "org.greenstand.android.TreeTracker.debug"  2.4s
+  ✓ Wait until id: permission_deny_button is visible  1.3s
+  ✓ Tap on id: permission_deny_button  327ms
+    log: the screen changed without the device reporting it (found by a re-read after 1.5s of silence); waits on this app may be slower
+  ○ Run flow when id: CameraRationaleDialog is visible  7.0s
+    ✓ Tap on id: permission_allow_button  152ms
+  ✓ Run flow when id: permission_allow_button is visible  1.1s
+  ✓ Wait until id: LanguageOption_ENGLISH is visible  695ms
+  ✓ Tap on id: LanguageOption_ENGLISH  369ms
+  ✓ Tap on id: ArrowForwardButton  216ms
+  ✓ Tap on id: PrivacyPolicyCloseButton  210ms
+  ✓ Tap on id: PhoneField  234ms
+  ✓ Input text 5551230001  572ms
+  ✓ Hide keyboard  105ms
+  ✓ Tap on id: ArrowForwardButton  124ms
+  ✓ Tap on id: FirstNameField  174ms
+  ✓ Input text Ada  272ms
+  ✓ Tap on id: LastNameField  131ms
+  ✓ Input text Admin  338ms
+  ✓ Hide keyboard  95ms
+  ✓ Tap on id: ArrowForwardButton  258ms
+  ✗ Wait until id: permission_allow_foreground_only_button|permission_allow_button is visible  15.0s
+      Assertion is false: id: permission_allow_foreground_only_button|permission_allow_button is visible
+✗ H1b Camera denied at first launch, selfie asks again failed in 44.3s on sdk gphone64 x86 64
+  Assertion is false: id: permission_allow_foreground_only_button|permission_allow_button is visible
+  debug: build/flow-results/validate/before/flows/sad-selfie-camera-denied/tb/H1b_Camera_denied_at_first_launch_selfie_asks_again (log.txt: what tb did, step by step)
+  video: build/flow-results/validate/before/flows/sad-selfie-camera-denied/tb/H1b_Camera_denied_at_first_launch_selfie_asks_again/recording.mp4
+
+0 passed, 1 failed in 46.1s

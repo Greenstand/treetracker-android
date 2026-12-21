@@ -1,0 +1,134 @@
+   0.000s tb 0.6.3: "H2 Camera set to ask every time in the settings" (/home/runner/work/treetracker-android/treetracker-android/e2e/flows/.ci-sad-camera-settings-ask-again.yaml)
+   0.000s device: android sdk gphone64 x86 64 (emulator-5554)
+   0.168s recording the screen to recording.mp4
+   0.168s ▶ Launch app "org.greenstand.android.TreeTracker.debug"  (.ci-sad-camera-settings-ask-again.yaml:8)
+   2.427s ✓ Launch app "org.greenstand.android.TreeTracker.debug"  2258 ms
+   2.427s ▶ Wait until id: permission_deny_button is visible  (.ci-sad-camera-settings-ask-again.yaml:11)
+   2.539s   snapshot history: screen context changed; discarding 1 snapshots
+   2.990s   snapshot history: screen context changed; discarding 1 snapshots
+   3.306s   snapshot history: screen context changed; discarding 1 snapshots
+   3.694s   snapshot history: screen context changed; discarding 1 snapshots
+   3.694s   found id: permission_deny_button: Button "Don’t allow" #com.android.permissioncontroller:id/permission_deny_button [48,437][272,493], after 1266 ms and 4 reads
+   3.694s ✓ Wait until id: permission_deny_button is visible  1266 ms
+   3.694s ▶ Tap on id: permission_deny_button  (.ci-sad-camera-settings-ask-again.yaml:14)
+   3.694s   found id: permission_deny_button: Button "Don’t allow" #com.android.permissioncontroller:id/permission_deny_button [48,437][272,493]
+   3.743s   found id: permission_deny_button: Button "Don’t allow" #com.android.permissioncontroller:id/permission_deny_button [48,437][272,493]
+   4.044s   tap at (160, 465): the screen changed (sent in 3 ms, waited 72 ms, held 216 ms for its new window to take input)
+   4.044s ✓ Tap on id: permission_deny_button  350 ms
+   4.044s   --annotate: holding the screen 700ms for the recording
+   4.743s ▶ Assert that id: CameraRationaleDialog is visible  (.ci-sad-camera-settings-ask-again.yaml:16)
+   4.758s   snapshot history: screen context changed; discarding 1 snapshots
+   4.758s   found id: CameraRationaleDialog: View #CameraRationaleDialog [0,208][320,431]
+   4.758s ✓ Assert that id: CameraRationaleDialog is visible  14 ms
+   4.758s ▶ Tap on id: DialogPositiveButton  (.ci-sad-camera-settings-ask-again.yaml:17)
+   4.760s   found id: DialogPositiveButton: View #DialogPositiveButton [168,373][216,421]
+   4.811s   found id: DialogPositiveButton: View #DialogPositiveButton [168,373][216,421]
+   4.864s   found id: DialogPositiveButton: View #DialogPositiveButton [168,373][216,421]
+   5.011s   tap at (192, 397): the screen changed (sent in 17 ms, waited 73 ms, held 45 ms for its new window to take input)
+   5.011s ✓ Tap on id: DialogPositiveButton  252 ms
+   5.011s   --annotate: holding the screen 850ms for the recording
+   5.864s ▶ Wait until id: permission_deny_and_dont_ask_again_button is visible  (.ci-sad-camera-settings-ask-again.yaml:18)
+   5.874s   snapshot history: screen context changed; discarding 1 snapshots
+   5.874s   found id: permission_deny_and_dont_ask_again_button: Button "Don’t allow" #com.android.permissioncontroller:id/permission_deny_and_dont_ask_again_button [48,437][272,493]
+   5.874s ✓ Wait until id: permission_deny_and_dont_ask_again_button is visible  9 ms
+   5.874s ▶ Tap on id: permission_deny_and_dont_ask_again_button  (.ci-sad-camera-settings-ask-again.yaml:21)
+   5.876s   found id: permission_deny_and_dont_ask_again_button: Button "Don’t allow" #com.android.permissioncontroller:id/permission_deny_and_dont_ask_again_button [48,437][272,493]
+   5.927s   found id: permission_deny_and_dont_ask_again_button: Button "Don’t allow" #com.android.permissioncontroller:id/permission_deny_and_dont_ask_again_button [48,437][272,493]
+   5.978s   found id: permission_deny_and_dont_ask_again_button: Button "Don’t allow" #com.android.permissioncontroller:id/permission_deny_and_dont_ask_again_button [48,437][272,493]
+   5.994s   tap at (160, 465): the screen changed (sent in 2 ms, waited 11 ms, held 1 ms for its new window to take input)
+   5.994s ✓ Tap on id: permission_deny_and_dont_ask_again_button  119 ms
+   5.994s   --annotate: holding the screen 980ms for the recording
+   6.979s ▶ Assert that id: PermissionSettingsDialog is visible  (.ci-sad-camera-settings-ask-again.yaml:22)
+   6.999s   snapshot history: screen context changed; discarding 1 snapshots
+   6.999s   found id: PermissionSettingsDialog: View #PermissionSettingsDialog [0,199][320,440]
+   6.999s ✓ Assert that id: PermissionSettingsDialog is visible  20 ms
+   6.999s ▶ Tap on id: DialogPositiveButton  (.ci-sad-camera-settings-ask-again.yaml:23)
+   7.000s   found id: DialogPositiveButton: View #DialogPositiveButton [168,382][216,430]
+   7.054s   found id: DialogPositiveButton: View #DialogPositiveButton [168,382][216,430]
+   7.103s   found id: DialogPositiveButton: View #DialogPositiveButton [168,382][216,430]
+   7.269s   tap at (192, 406): the screen changed (sent in 9 ms, waited 152 ms)
+   7.269s ✓ Tap on id: DialogPositiveButton  269 ms
+   7.269s   --annotate: holding the screen 830ms for the recording
+   8.104s ▶ Tap on "Permissions"  (.ci-sad-camera-settings-ask-again.yaml:25)
+   8.161s   waited 56 ms for the last action's change to settle
+   8.461s   snapshot history: screen context changed; discarding 1 snapshots
+   8.462s   found "Permissions": TextView "Permissions" [24,526][140,550]
+   8.755s   waited 293 ms for a still screen
+   8.798s   found "Permissions": TextView "Permissions" [24,526][140,550]
+   8.981s   tap at (82, 538): the screen changed (sent in 8 ms, waited 169 ms)
+   8.981s ✓ Tap on "Permissions"  876 ms
+   8.981s   --annotate: holding the screen 820ms for the recording
+   9.799s ▶ Scroll DOWN until "Camera.*" is visible  (.ci-sad-camera-settings-ask-again.yaml:26)
+   9.814s   snapshot history: screen context changed; discarding 2 snapshots
+   9.989s   drag 1: (160, 320) -> (160, 64); target not on screen yet, 6 texts seen
+  10.140s   in view after 1 swipes, 338 ms: TextView "Camera" #android:id/title [72,375][143,403]
+  10.140s ✓ Scroll DOWN until "Camera.*" is visible  340 ms
+  10.140s   --annotate: holding the screen 670ms for the recording
+  10.815s ▶ Tap on "Camera.*"  (.ci-sad-camera-settings-ask-again.yaml:28)
+  10.815s   found "Camera.*": TextView "Camera" #android:id/title [72,375][143,403]
+  10.871s   found "Camera.*": TextView "Camera" #android:id/title [72,375][143,403]
+  11.079s   tap at (107, 389): the screen changed (sent in 1 ms, waited 163 ms)
+  11.079s ✓ Tap on "Camera.*"  264 ms
+  11.079s   --annotate: holding the screen 790ms for the recording
+  11.871s ▶ Tap on id: ask_radio_button  (.ci-sad-camera-settings-ask-again.yaml:29)
+  11.885s   snapshot history: screen context changed; discarding 2 snapshots
+  11.885s   found id: ask_radio_button: RadioButton "Ask every time" #com.android.permissioncontroller:id/ask_radio_button [24,551][212,599]
+  11.937s   found id: ask_radio_button: RadioButton "Ask every time" #com.android.permissioncontroller:id/ask_radio_button [24,551][212,599]
+  11.985s   found id: ask_radio_button: RadioButton "Ask every time" #com.android.permissioncontroller:id/ask_radio_button [24,551][212,599]
+  12.032s   tap at (118, 575): the screen changed (sent in 3 ms, waited 38 ms)
+  12.032s ✓ Tap on id: ask_radio_button  160 ms
+  12.032s   --annotate: holding the screen 950ms for the recording
+  12.985s ▶ Press back  (.ci-sad-camera-settings-ask-again.yaml:30)
+  13.040s   the screen changed (sent in 39 ms, waited 0 ms)
+  13.040s ✓ Press back  54 ms
+  13.040s   --annotate: holding the screen 950ms for the recording
+  13.986s ▶ Assert that "App permissions" is visible  (.ci-sad-camera-settings-ask-again.yaml:31)
+  14.009s   found "App permissions": FrameLayout "App permissions" #com.android.permissioncontroller:id/collapsing_toolbar [0,0][320,80]
+  14.009s ✓ Assert that "App permissions" is visible  22 ms
+  14.009s ▶ Press back  (.ci-sad-camera-settings-ask-again.yaml:32)
+  14.046s   the screen changed (sent in 4 ms, waited 25 ms)
+  14.046s ✓ Press back  36 ms
+  14.046s   --annotate: holding the screen 960ms for the recording
+  15.010s ▶ Assert that "Permissions" is visible  (.ci-sad-camera-settings-ask-again.yaml:33)
+  15.027s   found "Permissions": TextView "Permissions" [24,526][140,550]
+  15.027s ✓ Assert that "Permissions" is visible  16 ms
+  15.027s ▶ Press back  (.ci-sad-camera-settings-ask-again.yaml:34)
+  15.063s   the screen changed (sent in 3 ms, waited 25 ms)
+  15.063s ✓ Press back  35 ms
+  15.063s   --annotate: holding the screen 960ms for the recording
+  16.028s ▶ Wait until id: permission_allow_foreground_only_button|permission_allow_button is visible  (.ci-sad-camera-settings-ask-again.yaml:35)
+  16.237s   snapshot history: screen context changed; discarding 1 snapshots
+  16.238s   found id: permission_allow_foreground_only_button|permission_allow_button: Button "While using the app" #com.android.permissioncontroller:id/permission_allow_foreground_only_button [48,317][272,373], after 209 ms and 2 reads
+  16.238s   the device's read had no app window yet (the app's window being replaced, or not listed yet); waits for absence do not judge on it
+  16.238s ✓ Wait until id: permission_allow_foreground_only_button|permission_allow_button is visible  209 ms
+  16.238s ▶ Tap on id: permission_allow_foreground_only_button|permission_allow_button  (.ci-sad-camera-settings-ask-again.yaml:38)
+  16.341s   waited 103 ms for the last action's change to settle
+  16.345s   found id: permission_allow_foreground_only_button|permission_allow_button: Button "While using the app" #com.android.permissioncontroller:id/permission_allow_foreground_only_button [48,317][272,373]
+  16.395s   found id: permission_allow_foreground_only_button|permission_allow_button: Button "While using the app" #com.android.permissioncontroller:id/permission_allow_foreground_only_button [48,317][272,373]
+  16.443s   found id: permission_allow_foreground_only_button|permission_allow_button: Button "While using the app" #com.android.permissioncontroller:id/permission_allow_foreground_only_button [48,317][272,373]
+  16.622s   tap at (160, 345): the screen changed (sent in 2 ms, waited 15 ms, held 116 ms for its new window to take input)
+  16.622s ✓ Tap on id: permission_allow_foreground_only_button|permission_allow_button  384 ms
+  16.622s   --annotate: holding the screen 820ms for the recording
+  17.444s ▶ Run flow when id: permission_allow_button is visible  (.ci-sad-camera-settings-ask-again.yaml:40)
+  17.458s   snapshot history: screen context changed; discarding 1 snapshots
+  17.458s   found id: permission_allow_button: Button "Allow" #com.android.permissioncontroller:id/permission_allow_button [48,347][272,403]
+  17.458s   ▶ Tap on id: permission_allow_button  (.ci-sad-camera-settings-ask-again.yaml:43)
+  17.458s     found id: permission_allow_button: Button "Allow" #com.android.permissioncontroller:id/permission_allow_button [48,347][272,403]
+  17.509s     found id: permission_allow_button: Button "Allow" #com.android.permissioncontroller:id/permission_allow_button [48,347][272,403]
+  17.747s     tap at (160, 375): the screen changed (sent in 2 ms, waited 111 ms, held 120 ms for its new window to take input)
+  17.747s   ✓ Tap on id: permission_allow_button  288 ms
+  17.747s     --annotate: holding the screen 760ms for the recording
+  18.510s ✓ Run flow when id: permission_allow_button is visible  1065 ms
+  18.510s ▶ Wait until id: LanguageOption_ENGLISH is visible  (.ci-sad-camera-settings-ask-again.yaml:44)
+  18.529s   snapshot history: screen context changed; discarding 1 snapshots
+  18.946s   snapshot history: screen context changed; discarding 1 snapshots
+  18.946s   found id: LanguageOption_ENGLISH: View #LanguageOption_ENGLISH [82,224][238,304], after 436 ms and 2 reads
+  18.946s ✓ Wait until id: LanguageOption_ENGLISH is visible  436 ms
+  18.947s ▶ Assert that id: PermissionSettingsDialog is not visible  (.ci-sad-camera-settings-ask-again.yaml:47)
+  19.209s   gone: id: PermissionSettingsDialog (262 ms)
+  19.209s ✓ Assert that id: PermissionSettingsDialog is not visible  262 ms
+  19.209s ▶ Take screenshot step-23-end-assertNotVisible-PermissionSettingsDialog  (.ci-sad-camera-settings-ask-again.yaml:48)
+  19.348s ✓ Take screenshot step-23-end-assertNotVisible-PermissionSettingsDialog  139 ms
+  19.681s --annotate: recording.mp4 is in sync (its frame times say so, within -40 ms)
+  20.624s --annotate: drew 24 captions and 10 touches on recording.mp4 in 943 ms
+  20.624s PASSED in 20.624s

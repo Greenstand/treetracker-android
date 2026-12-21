@@ -1,0 +1,30 @@
+▶ H2 Camera set to ask every time in the settings on sdk gphone64 x86 64
+  ✓ Launch app "org.greenstand.android.TreeTracker.debug"  2.3s
+  ✓ Wait until id: permission_deny_button is visible  1.2s
+  ✓ Tap on id: permission_deny_button  423ms
+  ✓ Assert that id: CameraRationaleDialog is visible  17ms
+  ✓ Tap on id: DialogPositiveButton  377ms
+  ✓ Wait until id: permission_deny_and_dont_ask_again_button is visible  10ms
+  ✓ Tap on id: permission_deny_and_dont_ask_again_button  220ms
+  ✓ Assert that id: PermissionSettingsDialog is visible  14ms
+  ✓ Tap on id: DialogPositiveButton  553ms
+  ✓ Tap on "Permissions"  1.5s
+  ✓ Scroll DOWN until "Camera.*" is visible  442ms
+  ✓ Tap on "Camera.*"  253ms
+  ✓ Tap on id: ask_radio_button  163ms
+  ✓ Press back  67ms
+  ✓ Assert that "App permissions" is visible  17ms
+  ✓ Press back  58ms
+  ✓ Assert that "Permissions" is visible  11ms
+  ✓ Press back  38ms
+  ✓ Wait until id: permission_allow_foreground_only_button|permission_allow_button is visible  20ms
+  ✓ Tap on id: permission_allow_foreground_only_button|permission_allow_button  375ms
+    ✓ Tap on id: permission_allow_button  344ms
+  ✓ Run flow when id: permission_allow_button is visible  1.1s
+  ✓ Wait until id: LanguageOption_ENGLISH is visible  470ms
+  ✓ Assert that id: PermissionSettingsDialog is not visible  256ms
+  ✓ Take screenshot step-23-end-assertNotVisible-PermissionSettingsDialog  141ms
+    log: --record: the recording could not be saved: adb pull /sdcard/tb-recording-1.mp4 build/flow-results/validate/after/flows/sad-camera-settings-ask-again/tb/H2_Camera_set_to_ask_every_time_in_the_settings/recording.mp4: exit status 1: 
+✓ H2 Camera set to ask every time in the settings passed in 21.4s
+
+1 passed in 22.7s

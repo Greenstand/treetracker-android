@@ -1,0 +1,50 @@
+▶ H2 Camera denied on capture on sdk gphone64 x86 64
+  ✓ Launch app "org.greenstand.android.TreeTracker.debug"  2.4s
+    ✓ Wait until id: LanguageOption_ENGLISH is visible  2.0s
+    ✓ Tap on id: LanguageOption_ENGLISH  344ms
+    ✓ Tap on id: ArrowForwardButton  267ms
+    ✓ Tap on id: PrivacyPolicyCloseButton  191ms
+    ○ Run flow when "${CREDENTIAL == 'Email'}" is true  3ms
+      ✓ Tap on id: PhoneCredentialButton  1.1s
+      ✓ Tap on id: PhoneField  189ms
+    ✓ Run flow when "${CREDENTIAL != 'Email'}" is true  2.2s
+    ✓ Input text 5551230001  641ms
+    ✓ Hide keyboard  144ms
+    ✓ Tap on id: ArrowForwardButton  121ms
+    ✓ Tap on id: FirstNameField  168ms
+    ✓ Input text Ada  289ms
+    ✓ Tap on id: LastNameField  226ms
+    ✓ Input text Admin  323ms
+    ✓ Hide keyboard  77ms
+    ✓ Tap on id: ArrowForwardButton  185ms
+    ✓ Tap on id: TutorialDoneButton  895ms
+    ✓ Tap on id: CaptureButton  655ms
+    ✓ Wait until id: ApproveButton is visible  13ms
+    ✓ Tap on id: ApproveButton  158ms
+    ✓ Wait until id: TrackButton is visible  13ms
+  ✓ Run Sign up  21.2s
+  ✓ Set permissions  2.5s
+  ✓ Launch app "org.greenstand.android.TreeTracker.debug"  2.9s
+  ✓ Wait until id: permission_deny_button is visible  1.4s
+  ✓ Tap on id: permission_deny_button  320ms
+  ✗ Assert that id: CameraRationaleDialog is visible  17.0s
+      Assertion is false: id: CameraRationaleDialog is visible
+✗ H2 Camera denied on capture failed in 50.2s on sdk gphone64 x86 64
+  Assertion is false: id: CameraRationaleDialog is visible
+  screen was:
+    android 320x640 org.greenstand.android.TreeTracker.debug, 10 elements
+    row:
+      @7 Button "SETTINGS" #SettingsButton
+      @8 Image "Treetracker icon" #TopBarLogo
+      @9 Button "ENGLISH" #TopBarLanguageButton
+    @1 Text "0" #TreesSyncedCount
+    @2 Progress value="0 percent."
+    @3 Text "0" #TreesToSyncCount
+    @4 Button "UPLOAD" #UploadButton
+    @5 Button "MESSAGES" #MessagesButton
+    @6 Button "TRACK" #TrackButton
+    @10 Button "D" #DebugOverlayMenuButton
+  debug: build/flow-results/validate/before/flows/sad-camera-denied/tb/H2_Camera_denied_on_capture (log.txt: what tb did, step by step)
+  video: build/flow-results/validate/before/flows/sad-camera-denied/tb/H2_Camera_denied_on_capture/recording.mp4
+
+0 passed, 1 failed in 51.7s

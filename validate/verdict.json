@@ -1,0 +1,99 @@
+{
+  "beforeSha": "8037aafc7c81fc159f79ce6cb995359bd4db4709",
+  "beforeMissing": null,
+  "counts": {
+    "validated": 3,
+    "not-demonstrated": 0,
+    "broken": 0,
+    "inconclusive": 0
+  },
+  "flows": [
+    {
+      "name": "sad-selfie-camera-denied",
+      "verdict": "validated",
+      "why": null,
+      "before": {
+        "status": "failed",
+        "seconds": 46,
+        "error": "Assertion is false: id: permission_allow_foreground_only_button|permission_allow_button is visible",
+        "ran": true,
+        "video": "before/videos/sad-selfie-camera-denied.mp4",
+        "recording": "saved",
+        "recordingError": null,
+        "screenshots": [
+          "before/screens/sad-selfie-camera-denied/failure.png"
+        ]
+      },
+      "after": {
+        "status": "passed",
+        "seconds": 30,
+        "error": null,
+        "ran": true,
+        "video": "after/videos/sad-selfie-camera-denied.mp4",
+        "recording": "saved",
+        "recordingError": null,
+        "screenshots": [
+          "after/screens/sad-selfie-camera-denied/step-26-end-extendedWaitUntil-TrackButton.png"
+        ]
+      }
+    },
+    {
+      "name": "sad-camera-settings-ask-again",
+      "verdict": "validated",
+      "why": null,
+      "before": {
+        "status": "failed",
+        "seconds": 24,
+        "error": "Assertion is false: id: CameraRationaleDialog is visible",
+        "ran": true,
+        "video": "before/videos/sad-camera-settings-ask-again.mp4",
+        "recording": "saved",
+        "recordingError": null,
+        "screenshots": [
+          "before/screens/sad-camera-settings-ask-again/failure.png"
+        ]
+      },
+      "after": {
+        "status": "passed",
+        "seconds": 22,
+        "error": null,
+        "ran": true,
+        "video": "after/videos/sad-camera-settings-ask-again.mp4",
+        "recording": "saved",
+        "recordingError": null,
+        "screenshots": [
+          "after/screens/sad-camera-settings-ask-again/step-23-end-assertNotVisible-PermissionSettingsDialog.png"
+        ]
+      }
+    },
+    {
+      "name": "sad-camera-denied",
+      "verdict": "validated",
+      "why": null,
+      "before": {
+        "status": "failed",
+        "seconds": 51,
+        "error": "Assertion is false: id: CameraRationaleDialog is visible",
+        "ran": true,
+        "video": "before/videos/sad-camera-denied.mp4",
+        "recording": "saved",
+        "recordingError": null,
+        "screenshots": [
+          "before/screens/sad-camera-denied/failure.png"
+        ]
+      },
+      "after": {
+        "status": "passed",
+        "seconds": 53,
+        "error": null,
+        "ran": true,
+        "video": "after/videos/sad-camera-denied.mp4",
+        "recording": "saved",
+        "recordingError": null,
+        "screenshots": [
+          "after/screens/sad-camera-denied/step-33-end-assertNotVisible-PermissionSettingsDialog.png"
+        ]
+      }
+    }
+  ]
+}
