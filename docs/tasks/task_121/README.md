@@ -21,9 +21,14 @@ closed and the first `CaptureFlowScopeManager.nav` call crashed.
 above the Dashboard is still removed, user select is pushed on it, and Back from user select
 returns to the Dashboard.
 
+Double tap: the capture screen stays tappable while it fades out, after leaving has closed the
+capture scope, so a quick second tap on the profile icon or back arrow crashed with the same error
+(also before this change). `TreeCaptureScreen` now drops it (`navigator.canNavigate`).
+
 ## Tests
 
 - `CaptureFlowNavigationControllerTest`: stack after `goToUserSelect` is `[Dashboard, UserSelect]`;
   new test: profile icon, capture again, back arrow leaves only `[Dashboard]`.
 - `ReturnToUserSelectFromCaptureUiTest`: stack expectation updated.
+- `LeaveCaptureDoubleTapUiTest`: double tap on the profile icon and on the back arrow.
 - Validating flow `e2e/flows/capture-exit-profile-then-back.yaml`.
