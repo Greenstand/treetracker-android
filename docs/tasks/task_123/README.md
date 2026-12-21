@@ -20,6 +20,8 @@ just failed to open it.
 - After Android answered with a denial: `SelfieCameraPermissionDialog` shows the camera rationale
   (Allow asks again) while Android can still ask, or the "open settings" dialog once the denial is
   final. Cancel leaves the selfie (back to the signup form).
+- Coming back from the app settings asks again, so "Ask every time" there leads to Android's dialog
+  instead of the same "open settings" dialog over and over.
 - The capture button asks for the camera while it is not allowed.
 - The CameraX preview enters the composition only once the camera is allowed, so it binds when the
   permission arrives later (dialog or app settings).
@@ -27,4 +29,6 @@ just failed to open it.
 ## Tests
 
 - `SelfieCameraPermissionDialogUiTest`: which dialog shows and what its buttons do.
+- `SelfieScreenUiTest`: the screen with Android's answers faked: asks on open, asks again from the
+  rationale and after the settings, cancel leaves.
 - Validating flow `e2e/flows/sad-selfie-camera-denied.yaml`.

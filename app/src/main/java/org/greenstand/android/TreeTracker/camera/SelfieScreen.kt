@@ -20,6 +20,8 @@ import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
 import androidx.activity.compose.LocalActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Box
@@ -38,6 +40,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import com.google.accompanist.permissions.ExperimentalPermissionsApi
@@ -64,6 +67,7 @@ import org.koin.androidx.compose.getViewModel
 fun SelfieScreen() {
     val navigator = LocalNavigator.current
     val activity = LocalActivity.current
+    val context = LocalContext.current
     val cameraControl = remember { CameraControl() }
     val viewModel = getViewModel<SignupViewModel>()
     val state by viewModel.state.collectAsState()
@@ -75,6 +79,12 @@ fun SelfieScreen() {
     val cameraPermission =
         rememberPermissionState(Manifest.permission.CAMERA) { cameraRequestAnswered = true }
     val cameraGranted = cameraPermission.status.isGranted
+    // Ask again on the way back from the settings: with "Ask every time" picked there, only Android's
+    // dialog can allow the camera. If the camera is allowed or still blocked, no dialog shows.
+    val settingsLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+            cameraPermission.launchPermissionRequest()
+        }
     LaunchedEffect(Unit) {
         if (!cameraPermission.status.isGranted) cameraPermission.launchPermissionRequest()
     }
@@ -84,10 +94,10 @@ fun SelfieScreen() {
             canAskAgain = cameraPermission.status.shouldShowRationale,
             onAskAgain = { cameraPermission.launchPermissionRequest() },
             onOpenSettings = {
-                activity?.startActivity(
+                settingsLauncher.launch(
                     Intent(
                         Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                        Uri.fromParts("package", activity.packageName, null),
+                        Uri.fromParts("package", context.packageName, null),
                     ),
                 )
             },
