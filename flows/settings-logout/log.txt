@@ -1,0 +1,266 @@
+   0.000s tb 0.6.3: "E6 Logout" (/home/runner/work/treetracker-android/treetracker-android/e2e/flows/.ci-settings-logout.yaml)
+   0.000s device: android sdk gphone64 x86 64 (emulator-5554)
+   0.000s ▶ Launch app "org.greenstand.android.TreeTracker.debug"  (.ci-settings-logout.yaml:7)
+   2.910s ✓ Launch app "org.greenstand.android.TreeTracker.debug"  2909 ms
+   2.910s ▶ Take screenshot step-01-launchApp  (.ci-settings-logout.yaml:8)
+   3.195s ✓ Take screenshot step-01-launchApp  285 ms
+   3.195s ▶ Run Sign up  (.ci-settings-logout.yaml:9)
+   3.195s   ▶ Wait until id: LanguageOption_ENGLISH is visible  (signup.yaml:6)
+   3.656s     snapshot history: screen context changed; discarding 1 snapshots
+   5.247s     snapshot history: screen context changed; discarding 1 snapshots
+   5.247s     found id: LanguageOption_ENGLISH: View #LanguageOption_ENGLISH [82,224][238,304], after 2052 ms and 3 reads
+   5.247s   ✓ Wait until id: LanguageOption_ENGLISH is visible  2052 ms
+   5.247s   ▶ Tap on id: LanguageOption_ENGLISH  (signup.yaml:9)
+   5.264s     found id: LanguageOption_ENGLISH: View #LanguageOption_ENGLISH [82,224][238,304]
+   5.428s     waited 163 ms for a still screen
+   5.445s     found id: LanguageOption_ENGLISH: View #LanguageOption_ENGLISH [82,224][238,304]
+   5.527s     tap at (160, 264): the screen changed (sent in 26 ms, waited 50 ms)
+   5.527s   ✓ Tap on id: LanguageOption_ENGLISH  279 ms
+   5.527s   ▶ Tap on id: ArrowForwardButton  (signup.yaml:10)
+   5.675s     waited 148 ms for the last action's change to settle
+   5.692s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+   5.747s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+   5.796s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+   5.952s     tap at (264, 572): the screen changed (sent in 18 ms, waited 93 ms)
+   5.952s   ✓ Tap on id: ArrowForwardButton  425 ms
+   5.952s   ▶ Tap on id: PrivacyPolicyCloseButton  (signup.yaml:11)
+   6.102s     waited 149 ms for the last action's change to settle
+   6.520s     snapshot history: screen context changed; discarding 2 snapshots
+   6.521s     found id: PrivacyPolicyCloseButton: View #PrivacyPolicyCloseButton [135,547][185,595]
+   6.615s     waited 94 ms for a still screen
+   6.627s     found id: PrivacyPolicyCloseButton: View #PrivacyPolicyCloseButton [135,547][185,595]
+   6.667s     tap at (160, 571): the screen changed (sent in 9 ms, waited 26 ms)
+   6.667s   ✓ Tap on id: PrivacyPolicyCloseButton  714 ms
+   6.667s   ▶ Run flow when "${CREDENTIAL == 'Email'}" is true  (signup.yaml:12)
+   6.891s     waited 223 ms for the last action's change to settle
+   6.899s     condition not met ("${CREDENTIAL == 'Email'}" is true): skipped
+   6.899s   ○ Run flow when "${CREDENTIAL == 'Email'}" is true  231 ms
+   6.899s   ▶ Run flow when "${CREDENTIAL != 'Email'}" is true  (signup.yaml:17)
+   6.899s     ▶ Tap on id: PhoneCredentialButton  (signup.yaml:20)
+   6.910s       snapshot history: screen context changed; discarding 1 snapshots
+   6.910s       found id: PhoneCredentialButton: View #PhoneCredentialButton [28,219][148,269]
+   6.962s       found id: PhoneCredentialButton: View #PhoneCredentialButton [28,219][148,269]
+   7.975s       tap at (88, 244): nothing changed (sent in 6 ms, waited 1004 ms)
+   7.976s     ✓ Tap on id: PhoneCredentialButton  1076 ms
+   7.976s     ▶ Tap on id: PhoneField  (signup.yaml:21)
+   7.985s       found id: PhoneField: EditText #PhoneField [24,285][296,341]
+   8.036s       found id: PhoneField: EditText #PhoneField [24,285][296,341]
+   8.161s       tap at (160, 313): the screen changed (sent in 27 ms, waited 91 ms)
+   8.161s     ✓ Tap on id: PhoneField  185 ms
+   8.161s   ✓ Run flow when "${CREDENTIAL != 'Email'}" is true  1262 ms
+   8.161s   ▶ Input text ${IDENTIFIER}  (signup.yaml:22)
+   8.294s     waited 132 ms for the last action's change to settle
+   8.294s     typing 10 characters
+   9.458s     typed with device verification: the screen changed (sent in 994 ms, waited 153 ms)
+   9.458s   ✓ Input text 5551230001  1296 ms
+   9.458s   ▶ Hide keyboard  (signup.yaml:23)
+   9.572s     snapshot history: screen context changed; discarding 1 snapshots
+   9.572s   ✓ Hide keyboard  114 ms
+   9.572s   ▶ Tap on id: ArrowForwardButton  (signup.yaml:24)
+   9.572s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+   9.642s     waited 69 ms for a still screen
+   9.696s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+   9.770s     tap at (264, 572): the screen changed (sent in 7 ms, waited 60 ms)
+   9.770s   ✓ Tap on id: ArrowForwardButton  197 ms
+   9.770s   ▶ Tap on id: FirstNameField  (signup.yaml:25)
+  10.088s     waited 318 ms for the last action's change to settle
+  10.097s     snapshot history: screen context changed; discarding 1 snapshots
+  10.097s     found id: FirstNameField: EditText #FirstNameField [12,199][308,255]
+  10.149s     found id: FirstNameField: EditText #FirstNameField [12,199][308,255]
+  10.198s     found id: FirstNameField: EditText #FirstNameField [12,199][308,255]
+  10.244s     tap at (160, 227): the screen changed (sent in 13 ms, waited 30 ms)
+  10.244s   ✓ Tap on id: FirstNameField  473 ms
+  10.244s   ▶ Input text ${FIRST_NAME}  (signup.yaml:26)
+  10.485s     waited 241 ms for the last action's change to settle
+  10.485s     typing 3 characters
+  10.896s     typed with device verification: the screen changed (sent in 379 ms, waited 14 ms)
+  10.896s   ✓ Input text Ada  652 ms
+  10.896s   ▶ Tap on id: LastNameField  (signup.yaml:27)
+  10.996s     snapshot history: screen context changed; discarding 1 snapshots
+  10.997s     found id: LastNameField: EditText #LastNameField [12,287][308,343]
+  11.076s     found id: LastNameField: EditText #LastNameField [12,287][308,343]
+  11.133s     tap at (160, 315): the screen changed (sent in 10 ms, waited 26 ms)
+  11.133s   ✓ Tap on id: LastNameField  237 ms
+  11.133s   ▶ Input text ${LAST_NAME}  (signup.yaml:28)
+  11.309s     waited 175 ms for the last action's change to settle
+  11.359s     typing 5 characters
+  11.664s     typed with device verification: the screen changed (sent in 130 ms, waited 170 ms)
+  11.664s   ✓ Input text Admin  530 ms
+  11.664s   ▶ Hide keyboard  (signup.yaml:29)
+  11.762s     snapshot history: screen context changed; discarding 3 snapshots
+  11.762s   ✓ Hide keyboard  98 ms
+  11.762s   ▶ Tap on id: ArrowForwardButton  (signup.yaml:30)
+  11.762s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  11.881s     waited 118 ms for a still screen
+  11.930s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  12.056s     tap at (264, 572): the screen changed (sent in 10 ms, waited 113 ms)
+  12.056s   ✓ Tap on id: ArrowForwardButton  294 ms
+  12.056s   ▶ Tap on id: TutorialDoneButton  (signup.yaml:31)
+  12.181s     waited 124 ms for the last action's change to settle
+  13.566s     snapshot history: screen context changed; discarding 1 snapshots
+  13.859s     snapshot history: screen context changed; discarding 1 snapshots
+  13.859s     found id: TutorialDoneButton: View #TutorialDoneButton [136,450][184,498], after 1678 ms and 2 reads
+  13.862s     found id: TutorialDoneButton: View #TutorialDoneButton [136,450][184,498]
+  13.967s     found id: TutorialDoneButton: View #TutorialDoneButton [136,450][184,498]
+  14.035s     tap at (160, 474): the screen changed (sent in 4 ms, waited 20 ms)
+  14.035s     the device's read had no app window yet (the app's window being replaced, or not listed yet); waits for absence do not judge on it
+  14.035s   ✓ Tap on id: TutorialDoneButton  1978 ms
+  14.035s   ▶ Tap on id: CaptureButton  (signup.yaml:32)
+  14.146s     waited 110 ms for the last action's change to settle
+  14.159s     snapshot history: screen context changed; discarding 1 snapshots
+  14.160s     found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  14.220s     found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  14.275s     found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  14.843s     tap at (160, 572): the screen changed (sent in 22 ms, waited 412 ms, held 128 ms for its new window to take input)
+  14.843s   ✓ Tap on id: CaptureButton  808 ms
+  14.843s   ▶ Wait until id: ApproveButton is visible  (signup.yaml:33)
+  14.911s     snapshot history: screen context changed; discarding 1 snapshots
+  14.911s     found id: ApproveButton: View #ApproveButton [172,544][232,604]
+  14.911s   ✓ Wait until id: ApproveButton is visible  68 ms
+  14.911s   ▶ Tap on id: ApproveButton  (signup.yaml:36)
+  15.064s     waited 152 ms for the last action's change to settle
+  15.071s     found id: ApproveButton: View #ApproveButton [172,544][232,604]
+  15.119s     found id: ApproveButton: View #ApproveButton [172,544][232,604]
+  15.167s     found id: ApproveButton: View #ApproveButton [172,544][232,604]
+  15.234s     tap at (202, 574): the screen changed (sent in 5 ms, waited 31 ms)
+  15.234s   ✓ Tap on id: ApproveButton  322 ms
+  15.234s   ▶ Wait until id: TrackButton is visible  (signup.yaml:37)
+  15.360s     snapshot history: screen context changed; discarding 1 snapshots
+  15.543s     snapshot history: screen context changed; discarding 1 snapshots
+  15.543s     found id: TrackButton: View #TrackButton [20,473][300,606], after 308 ms and 2 reads
+  15.543s     the device's read had no app window yet (the app's window being replaced, or not listed yet); waits for absence do not judge on it
+  15.543s   ✓ Wait until id: TrackButton is visible  308 ms
+  15.543s ✓ Run Sign up  12347 ms
+  15.543s ▶ Take screenshot step-02-runFlow-signup  (.ci-settings-logout.yaml:12)
+  15.689s   waited 146 ms for the last action's change to settle
+  15.707s ✓ Take screenshot step-02-runFlow-signup  164 ms
+  15.707s ▶ Tap on id: SettingsButton  (.ci-settings-logout.yaml:13)
+  15.715s   found id: SettingsButton: ImageView "SETTINGS" #SettingsButton [14,43][64,93]
+  15.765s   found id: SettingsButton: ImageView "SETTINGS" #SettingsButton [14,43][64,93]
+  15.923s   tap at (39, 68): the screen changed (sent in 7 ms, waited 147 ms)
+  15.923s ✓ Tap on id: SettingsButton  215 ms
+  15.923s ▶ Take screenshot step-03-tapOn-SettingsButton  (.ci-settings-logout.yaml:14)
+  15.946s ✓ Take screenshot step-03-tapOn-SettingsButton  23 ms
+  15.946s ▶ Tap on id: SettingsLogout  (.ci-settings-logout.yaml:15)
+  16.003s   snapshot history: screen context changed; discarding 1 snapshots
+  16.003s   found id: SettingsLogout: View #SettingsLogout [20,428][300,476]
+  16.184s   waited 180 ms for a still screen
+  16.196s   found id: SettingsLogout: View #SettingsLogout [20,428][300,476]
+  16.653s   tap at (160, 452): the screen changed (sent in 3 ms, waited 450 ms)
+  16.653s ✓ Tap on id: SettingsLogout  707 ms
+  16.654s ▶ Take screenshot step-04-tapOn-SettingsLogout  (.ci-settings-logout.yaml:16)
+  16.780s   waited 126 ms for the last action's change to settle
+  16.795s ✓ Take screenshot step-04-tapOn-SettingsLogout  141 ms
+  16.795s ▶ Assert that id: DialogUserButton is visible  (.ci-settings-logout.yaml:17)
+  16.801s   snapshot history: screen context changed; discarding 1 snapshots
+  16.801s   found id: DialogUserButton: View #DialogUserButton [82,206][238,476]
+  16.801s ✓ Assert that id: DialogUserButton is visible  6 ms
+  16.801s ▶ Tap on id: DialogNegativeButton  (.ci-settings-logout.yaml:18)
+  16.802s   found id: DialogNegativeButton: View #DialogNegativeButton [104,508][152,556]
+  16.849s   found id: DialogNegativeButton: View #DialogNegativeButton [104,508][152,556]
+  16.907s   tap at (128, 532): the screen changed (sent in 2 ms, waited 14 ms)
+  16.907s ✓ Tap on id: DialogNegativeButton  105 ms
+  16.907s ▶ Take screenshot step-06-tapOn-DialogNegativeButton  (.ci-settings-logout.yaml:19)
+  17.065s   waited 157 ms for the last action's change to settle
+  17.170s ✓ Take screenshot step-06-tapOn-DialogNegativeButton  263 ms
+  17.170s ▶ Assert that id: DialogTitle is not visible  (.ci-settings-logout.yaml:20)
+  17.347s   snapshot history: screen context changed; discarding 1 snapshots
+  17.348s   gone: id: DialogTitle (checked on a settled screen, 177 ms)
+  17.348s ✓ Assert that id: DialogTitle is not visible  177 ms
+  17.348s ▶ Assert that id: SettingsLogout is visible  (.ci-settings-logout.yaml:21)
+  17.412s   found id: SettingsLogout: View #SettingsLogout [20,428][300,476]
+  17.412s ✓ Assert that id: SettingsLogout is visible  64 ms
+  17.412s ▶ Tap on id: SettingsLogout  (.ci-settings-logout.yaml:22)
+  17.412s   found id: SettingsLogout: View #SettingsLogout [20,428][300,476]
+  17.464s   found id: SettingsLogout: View #SettingsLogout [20,428][300,476]
+  17.550s   tap at (160, 452): the screen changed (sent in 3 ms, waited 77 ms)
+  17.550s ✓ Tap on id: SettingsLogout  137 ms
+  17.550s ▶ Take screenshot step-09-tapOn-SettingsLogout  (.ci-settings-logout.yaml:23)
+  17.743s   waited 193 ms for the last action's change to settle
+  17.784s ✓ Take screenshot step-09-tapOn-SettingsLogout  234 ms
+  17.784s ▶ Tap on id: DialogPositiveButton  (.ci-settings-logout.yaml:24)
+  17.792s   snapshot history: screen context changed; discarding 2 snapshots
+  17.792s   found id: DialogPositiveButton: View #DialogPositiveButton [168,508][216,556]
+  17.843s   found id: DialogPositiveButton: View #DialogPositiveButton [168,508][216,556]
+  17.988s   tap at (192, 532): the screen changed (sent in 4 ms, waited 19 ms, held 118 ms for its new window to take input)
+  17.988s ✓ Tap on id: DialogPositiveButton  203 ms
+  17.988s ▶ Take screenshot step-10-tapOn-DialogPositiveButton  (.ci-settings-logout.yaml:25)
+  18.282s   waited 294 ms for the last action's change to settle
+  18.297s ✓ Take screenshot step-10-tapOn-DialogPositiveButton  309 ms
+  18.297s ▶ Tap on id: PrivacyPolicyCloseButton  (.ci-settings-logout.yaml:27)
+  18.305s   snapshot history: screen context changed; discarding 1 snapshots
+  18.305s   found id: PrivacyPolicyCloseButton: View #PrivacyPolicyCloseButton [135,547][185,595]
+  18.359s   found id: PrivacyPolicyCloseButton: View #PrivacyPolicyCloseButton [135,547][185,595]
+  18.439s   tap at (160, 571): the screen changed (sent in 4 ms, waited 40 ms, held 30 ms for its new window to take input)
+  18.439s ✓ Tap on id: PrivacyPolicyCloseButton  141 ms
+  18.439s ▶ Take screenshot step-11-tapOn-PrivacyPolicyCloseButton  (.ci-settings-logout.yaml:28)
+  18.660s   waited 220 ms for the last action's change to settle
+  18.673s ✓ Take screenshot step-11-tapOn-PrivacyPolicyCloseButton  233 ms
+  18.673s ▶ Assert that id: PhoneField is visible  (.ci-settings-logout.yaml:29)
+  18.681s   snapshot history: screen context changed; discarding 1 snapshots
+  18.681s   found id: PhoneField: EditText #PhoneField [24,285][296,341]
+  18.682s ✓ Assert that id: PhoneField is visible  8 ms
+  18.682s ▶ Assert that id: TrackButton is not visible  (.ci-settings-logout.yaml:30)
+  18.689s   gone: id: TrackButton (checked on a settled screen, 7 ms)
+  18.689s ✓ Assert that id: TrackButton is not visible  7 ms
+  18.689s ▶ Assert that id: SettingsButton is not visible  (.ci-settings-logout.yaml:31)
+  18.695s   gone: id: SettingsButton (checked on a settled screen, 6 ms)
+  18.695s ✓ Assert that id: SettingsButton is not visible  6 ms
+  18.695s ▶ Tap on id: PhoneField  (.ci-settings-logout.yaml:33)
+  18.696s   found id: PhoneField: EditText #PhoneField [24,285][296,341]
+  18.744s   found id: PhoneField: EditText #PhoneField [24,285][296,341]
+  18.785s   tap at (160, 313): the screen changed (sent in 7 ms, waited 28 ms)
+  18.785s ✓ Tap on id: PhoneField  89 ms
+  18.785s ▶ Take screenshot step-15-tapOn-PhoneField  (.ci-settings-logout.yaml:34)
+  19.011s   waited 225 ms for the last action's change to settle
+  19.026s ✓ Take screenshot step-15-tapOn-PhoneField  240 ms
+  19.026s ▶ Input text 5551230001  (.ci-settings-logout.yaml:35)
+  19.026s   typing 10 characters
+  19.417s   typed with device verification: the screen changed (sent in 345 ms, waited 43 ms)
+  19.417s ✓ Input text 5551230001  391 ms
+  19.417s ▶ Take screenshot step-16-inputText-5551230001  (.ci-settings-logout.yaml:36)
+  19.432s ✓ Take screenshot step-16-inputText-5551230001  14 ms
+  19.432s ▶ Hide keyboard  (.ci-settings-logout.yaml:37)
+  19.528s   snapshot history: screen context changed; discarding 1 snapshots
+  19.528s ✓ Hide keyboard  95 ms
+  19.528s ▶ Take screenshot step-17-hideKeyboard  (.ci-settings-logout.yaml:38)
+  19.542s ✓ Take screenshot step-17-hideKeyboard  13 ms
+  19.542s ▶ Tap on id: ArrowForwardButton  (.ci-settings-logout.yaml:39)
+  19.542s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  19.648s   waited 106 ms for a still screen
+  19.699s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  19.723s   tap at (264, 572): the screen changed (sent in 3 ms, waited 17 ms)
+  19.723s ✓ Tap on id: ArrowForwardButton  181 ms
+  19.723s ▶ Take screenshot step-18-tapOn-ArrowForwardButton  (.ci-settings-logout.yaml:40)
+  19.986s   waited 262 ms for the last action's change to settle
+  20.001s ✓ Take screenshot step-18-tapOn-ArrowForwardButton  277 ms
+  20.001s ▶ Tap on id: ExistingUserButton  (.ci-settings-logout.yaml:41)
+  20.007s   snapshot history: screen context changed; discarding 1 snapshots
+  20.007s   found id: ExistingUserButton: View #ExistingUserButton [82,196][238,466]
+  20.059s   found id: ExistingUserButton: View #ExistingUserButton [82,196][238,466]
+  20.268s   tap at (160, 331): the screen changed (sent in 4 ms, waited 71 ms, held 130 ms for its new window to take input)
+  20.268s ✓ Tap on id: ExistingUserButton  267 ms
+  20.268s ▶ Take screenshot step-19-tapOn-ExistingUserButton  (.ci-settings-logout.yaml:42)
+  20.474s   waited 205 ms for the last action's change to settle
+  20.516s ✓ Take screenshot step-19-tapOn-ExistingUserButton  247 ms
+  20.516s ▶ Wait until id: TrackButton is visible  (.ci-settings-logout.yaml:43)
+  20.523s   snapshot history: screen context changed; discarding 1 snapshots
+  20.524s   found id: TrackButton: View #TrackButton [20,473][300,606]
+  20.524s ✓ Wait until id: TrackButton is visible  7 ms
+  20.524s ▶ Take screenshot step-20-extendedWaitUntil-TrackButton  (.ci-settings-logout.yaml:46)
+  20.537s ✓ Take screenshot step-20-extendedWaitUntil-TrackButton  13 ms
+  20.537s ▶ Press back  (.ci-settings-logout.yaml:48)
+  20.586s   the screen changed (sent in 2 ms, waited 39 ms)
+  20.586s ✓ Press back  48 ms
+  20.586s ▶ Take screenshot step-21-back  (.ci-settings-logout.yaml:49)
+  20.843s   waited 257 ms for the last action's change to settle
+  20.937s ✓ Take screenshot step-21-back  351 ms
+  20.937s ▶ Assert that id: TrackButton is not visible  (.ci-settings-logout.yaml:50)
+  20.946s   gone: id: TrackButton (checked on a settled screen, 8 ms)
+  20.946s ✓ Assert that id: TrackButton is not visible  8 ms
+  20.946s ▶ Assert that id: ExistingUserButton is not visible  (.ci-settings-logout.yaml:51)
+  20.952s   gone: id: ExistingUserButton (checked on a settled screen, 6 ms)
+  20.952s ✓ Assert that id: ExistingUserButton is not visible  6 ms
+  20.952s ▶ Take screenshot step-23-end-assertNotVisible-ExistingUserButton  (.ci-settings-logout.yaml:52)
+  21.049s ✓ Take screenshot step-23-end-assertNotVisible-ExistingUserButton  96 ms
+  21.049s PASSED in 21.049s
