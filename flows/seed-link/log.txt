@@ -1,0 +1,22 @@
+   0.000s tb 0.6.3: "Seed link" (/home/runner/work/treetracker-android/treetracker-android/e2e/flows/.ci-seed-link.yaml)
+   0.000s device: android sdk gphone64 x86 64 (emulator-5554)
+   0.923s recording the screen to recording.mp4
+   0.952s ▶ Launch app "org.greenstand.android.TreeTracker.debug"  (.ci-seed-link.yaml:9)
+   4.547s ✓ Launch app "org.greenstand.android.TreeTracker.debug"  3595 ms
+   4.548s ▶ Stop app "org.greenstand.android.TreeTracker.debug"  (.ci-seed-link.yaml:11)
+   4.976s ✓ Stop app "org.greenstand.android.TreeTracker.debug"  428 ms
+   4.988s   --annotate: holding the screen 570ms for the recording
+   5.560s ▶ Open treetracker-e2e://seed?org=e2e-seed,E2E%20Seed&orgSetup=user-select,session-note&user=Ada,Admin,5551230001&user=Bob,Planter,5551230002&trees=3&trees=5551230002:2  (.ci-seed-link.yaml:12)
+   7.640s ✓ Open treetracker-e2e://seed?org=e2e-seed,E2E%20Seed&orgSetup=user-select,session-note&user=Ada,Admin,5551230001&user=Bob,Planter,5551230002&trees=3&trees=5551230002:2  2080 ms
+   7.640s ▶ Wait until id: TrackButton is visible  (.ci-seed-link.yaml:13)
+   9.748s   snapshot history: screen context changed; discarding 1 snapshots
+   9.748s   found id: TrackButton: View #TrackButton [20,473][300,606], after 2107 ms and 2 reads
+   9.749s ✓ Wait until id: TrackButton is visible  2108 ms
+   9.749s ▶ Assert that "5", id: TreesToSyncCount is visible  (.ci-seed-link.yaml:16)
+   9.804s   found "5", id: TreesToSyncCount: TextView "5" #TreesToSyncCount [81,233][91,300]
+   9.804s ✓ Assert that "5", id: TreesToSyncCount is visible  54 ms
+   9.804s ▶ Take screenshot step-05-end-assertVisible-TreesToSyncCount  (.ci-seed-link.yaml:17)
+   9.962s ✓ Take screenshot step-05-end-assertVisible-TreesToSyncCount  158 ms
+  10.340s --annotate: recording.mp4 is in sync (its frame times say so, within -58 ms)
+  12.681s --annotate: drew 6 captions and 0 touches on recording.mp4 in 2341 ms
+  12.681s PASSED in 12.681s
