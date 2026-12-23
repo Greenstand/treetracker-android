@@ -1,0 +1,55 @@
+▶ B3b System back on image review on sdk gphone64 x86 64
+  ✓ Launch app "org.greenstand.android.TreeTracker.debug"  2.0s
+    ✓ Wait until id: LanguageOption_ENGLISH is visible  1.9s
+    ✓ Tap on id: LanguageOption_ENGLISH  292ms
+    ✓ Tap on id: ArrowForwardButton  219ms
+    ✓ Tap on id: PrivacyPolicyCloseButton  183ms
+    ○ Run flow when "${CREDENTIAL == 'Email'}" is true  1ms
+      ✓ Tap on id: PhoneCredentialButton  1.1s
+      ✓ Tap on id: PhoneField  139ms
+    ✓ Run flow when "${CREDENTIAL != 'Email'}" is true  2.1s
+    ✓ Input text 5551230001  511ms
+    ✓ Hide keyboard  70ms
+    ✓ Tap on id: ArrowForwardButton  123ms
+    ✓ Tap on id: FirstNameField  149ms
+    ✓ Input text Ada  256ms
+    ✓ Tap on id: LastNameField  183ms
+    ✓ Input text Admin  298ms
+    ✓ Hide keyboard  61ms
+    ✓ Tap on id: ArrowForwardButton  142ms
+    ✓ Tap on id: TutorialDoneButton  458ms
+    ✓ Tap on id: CaptureButton  553ms
+    ✓ Wait until id: ApproveButton is visible  8ms
+    ✓ Tap on id: ApproveButton  123ms
+    ✓ Wait until id: TrackButton is visible  17ms
+  ✓ Run Sign up  20.5s
+    ✓ Tap on id: TrackButton  128ms
+    ✓ Wait until id: UserButton_${WALLET} is visible  8ms
+    ✓ Tap on id: UserButton_5551230001  131ms
+    ✓ Tap on id: ArrowForwardButton  160ms
+    ✓ Wait until id: OrgNameField is visible  9ms
+    ✓ Tap on id: ArrowForwardButton  162ms
+      ✓ Tap on id: TutorialDoneButton  170ms
+    ✓ Run flow when id: TutorialDoneButton is visible  1.1s
+    ✓ Wait until id: CaptureButton is visible  18ms
+  ✓ Run Start capture  5.5s
+  ✓ Tap on id: CaptureButton  320ms
+  ✓ Wait until id: TutorialDoneButton is visible  6.3s
+  ✓ Tap on id: TutorialDoneButton  272ms
+  ✓ Assert that id: ApproveButton is visible  8ms
+  ✓ Press back  47ms
+  ✓ Wait until id: CaptureButton is visible  27ms
+  ✓ Tap on id: CaptureButton  621ms
+  ✓ Wait until id: TutorialDoneButton is visible  287ms
+  ✓ Tap on id: TutorialDoneButton  315ms
+  ✓ Assert that id: ApproveButton is visible  11ms
+  ✓ Tap on id: DeclineButton  129ms
+  ✓ Wait until id: CaptureButton is visible  16ms
+  ✓ Tap on id: ArrowBackButton  183ms
+  ✓ Wait until id: TrackButton is visible  9ms
+  ✓ Assert that "0", id: TreesToSyncCount is visible  6ms
+  ✓ Take screenshot step-18-end-assertVisible-TreesToSyncCount  145ms
+✓ B3b System back on image review passed in 45.6s
+  video: build/flow-results/validate/after/flows/capture-back-on-review/tb/B3b_System_back_on_image_review/recording.mp4
+
+1 passed in 46.8s
