@@ -1,0 +1,47 @@
+# H2 (#1480): camera denied for good, then set to "Ask every time" in the app settings. The app must
+# ask for the camera again on the way back, not show the same "open settings" dialog over and over.
+# Runs on the splash screen; the selfie and capture screens use the same camera permission code.
+appId: org.greenstand.android.TreeTracker.debug
+name: H2 Camera set to ask every time in the settings
+tags: [sad-path]
+---
+- launchApp:
+    clearState: true
+    permissions: {location: allow, notifications: allow, camera: deny}
+- extendedWaitUntil:
+    visible: {id: permission_deny_button}
+    timeout: 15000
+- tapOn: {id: permission_deny_button}
+# The rationale asks once more; "Don't allow" is then final.
+- assertVisible: {id: CameraRationaleDialog}
+- tapOn: {id: DialogPositiveButton}
+- extendedWaitUntil:
+    visible: {id: permission_deny_and_dont_ask_again_button}
+    timeout: 15000
+- tapOn: {id: permission_deny_and_dont_ask_again_button}
+- assertVisible: {id: PermissionSettingsDialog}
+- tapOn: {id: DialogPositiveButton}
+# Android's app settings: Permissions > Camera > Ask every time, then back to the app.
+- tapOn: "Permissions"
+- scrollUntilVisible:
+    element: "Camera.*"
+- tapOn: "Camera.*"
+- tapOn: {id: ask_radio_button}
+- back
+- assertVisible: "App permissions"
+- back
+- assertVisible: "Permissions"
+- back
+- extendedWaitUntil:
+    visible: {id: "permission_allow_foreground_only_button|permission_allow_button"}
+    timeout: 15000
+- tapOn: {id: "permission_allow_foreground_only_button|permission_allow_button"}
+# Physical activity may be asked for next; allow it.
+- runFlow:
+    when: {visible: {id: permission_allow_button}}
+    commands:
+      - tapOn: {id: permission_allow_button}
+- extendedWaitUntil:
+    visible: {id: LanguageOption_ENGLISH}
+    timeout: 30000
+- assertNotVisible: {id: PermissionSettingsDialog}
