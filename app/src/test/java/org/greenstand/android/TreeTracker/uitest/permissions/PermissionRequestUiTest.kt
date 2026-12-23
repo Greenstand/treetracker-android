@@ -20,7 +20,6 @@ import android.content.Intent
 import android.location.LocationManager
 import android.net.Uri
 import android.provider.Settings
-import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
@@ -131,11 +130,6 @@ class PermissionRequestUiTest : ComposeUiTest() {
         CaptureFlowScopeManager.open()
     }
 
-    private fun showCameraRationale() {
-        shadowOf(application).denyPermissions(Manifest.permission.CAMERA)
-        shadowOf(application.packageManager).setShouldShowRequestPermissionRationale(Manifest.permission.CAMERA, true)
-    }
-
     private fun clickDialogButton(tag: String) {
         composeTestRule.onNode(hasTestTag(tag) and hasAnyAncestor(isDialog())).performClick()
         composeTestRule.waitForIdle()
@@ -166,8 +160,6 @@ class PermissionRequestUiTest : ComposeUiTest() {
 
     @Test
     fun `no dialog is shown when every permission is granted and gps is on`() {
-        shadowOf(application).grantPermissions(Manifest.permission.CAMERA)
-
         render()
 
         composeTestRule.onNodeWithText(string(R.string.open_settings_header)).assertDoesNotExist()
@@ -177,7 +169,6 @@ class PermissionRequestUiTest : ComposeUiTest() {
 
     @Test
     fun `location settings are opened when location is granted but gps is off`() {
-        shadowOf(application).grantPermissions(Manifest.permission.CAMERA)
         every { locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER) } returns false
 
         render()
@@ -187,19 +178,8 @@ class PermissionRequestUiTest : ComposeUiTest() {
     }
 
     @Test
-    fun `denied camera permission shows the open settings dialog once`() {
-        shadowOf(application).denyPermissions(Manifest.permission.CAMERA)
-
-        render()
-
-        composeTestRule.onAllNodesWithText(string(R.string.open_settings_header)).assertCountEquals(1)
-        composeTestRule.onNodeWithText(string(R.string.open_settings_header)).assertIsDisplayed()
-        composeTestRule.onNodeWithText(string(R.string.open_settings_message)).assertIsDisplayed()
-    }
-
-    @Test
     fun `declining the open settings dialog leaves the screen`() {
-        shadowOf(application).denyPermissions(Manifest.permission.CAMERA)
+        shadowOf(application).denyPermissions(Manifest.permission.ACCESS_COARSE_LOCATION)
         render()
 
         composeTestRule.onNode(hasTestTag(TestTags.DIALOG_NEGATIVE_BUTTON) and hasAnyAncestor(isDialog())).performClick()
@@ -210,7 +190,7 @@ class PermissionRequestUiTest : ComposeUiTest() {
 
     @Test
     fun `approving the open settings dialog opens the app settings`() {
-        shadowOf(application).denyPermissions(Manifest.permission.CAMERA)
+        shadowOf(application).denyPermissions(Manifest.permission.ACCESS_COARSE_LOCATION)
         render()
         drainStartedActivities()
 
@@ -224,7 +204,6 @@ class PermissionRequestUiTest : ComposeUiTest() {
 
     @Test
     fun `denied location permission shows the open settings dialog and skips the gps check`() {
-        shadowOf(application).grantPermissions(Manifest.permission.CAMERA)
         shadowOf(application).denyPermissions(*LOCATION_PERMISSIONS)
 
         render()
@@ -235,9 +214,7 @@ class PermissionRequestUiTest : ComposeUiTest() {
     }
 
     @Test
-    fun `granted permissions never show the camera rationale`() {
-        shadowOf(application).grantPermissions(Manifest.permission.CAMERA)
-
+    fun `granted permissions never show a rationale`() {
         render()
 
         composeTestRule.onNodeWithText(string(R.string.accept_camera_permission_header)).assertDoesNotExist()
@@ -245,34 +222,8 @@ class PermissionRequestUiTest : ComposeUiTest() {
     }
 
     @Test
-    fun `cancelling the camera rationale ends the capture session`() {
-        backStack.add(1, AddOrgRoute)
-        showCameraRationale()
-        render()
-        composeTestRule.onNode(hasTestTag(TestTags.CAMERA_RATIONALE_DIALOG)).assertExists()
-
-        clickDialogButton(TestTags.DIALOG_NEGATIVE_BUTTON)
-
-        assertEquals(listOf(DashboardRoute, AddOrgRoute), backStack.toList())
-        assertCaptureSessionEnded("Cancel on the camera rationale")
-    }
-
-    @Test
-    fun `accepting the camera rationale ends the capture session`() {
-        backStack.add(1, AddOrgRoute)
-        showCameraRationale()
-        render()
-        composeTestRule.onNode(hasTestTag(TestTags.CAMERA_RATIONALE_DIALOG)).assertExists()
-
-        clickDialogButton(TestTags.DIALOG_POSITIVE_BUTTON)
-
-        assertEquals(listOf(DashboardRoute, AddOrgRoute), backStack.toList())
-        assertCaptureSessionEnded("OK on the camera rationale")
-    }
-
-    @Test
     fun `declining the open settings dialog ends the capture session`() {
-        shadowOf(application).denyPermissions(Manifest.permission.CAMERA)
+        shadowOf(application).denyPermissions(Manifest.permission.ACCESS_COARSE_LOCATION)
         render()
 
         clickDialogButton(TestTags.DIALOG_NEGATIVE_BUTTON)
@@ -283,7 +234,7 @@ class PermissionRequestUiTest : ComposeUiTest() {
 
     @Test
     fun `opening the app settings keeps the capture session`() {
-        shadowOf(application).denyPermissions(Manifest.permission.CAMERA)
+        shadowOf(application).denyPermissions(Manifest.permission.ACCESS_COARSE_LOCATION)
         render()
 
         clickDialogButton(TestTags.DIALOG_POSITIVE_BUTTON)
@@ -299,7 +250,6 @@ class PermissionRequestUiTest : ComposeUiTest() {
     @Test
     fun `cancelling the location rationale ends the capture session`() {
         backStack.add(1, AddOrgRoute)
-        shadowOf(application).grantPermissions(Manifest.permission.CAMERA)
         shadowOf(application).denyPermissions(Manifest.permission.ACCESS_FINE_LOCATION)
         shadowOf(application.packageManager)
             .setShouldShowRequestPermissionRationale(Manifest.permission.ACCESS_FINE_LOCATION, true)
@@ -315,7 +265,7 @@ class PermissionRequestUiTest : ComposeUiTest() {
     @Test
     fun `declining the open settings dialog without a capture scope still leaves the screen`() {
         CaptureFlowScopeManager.close()
-        shadowOf(application).denyPermissions(Manifest.permission.CAMERA)
+        shadowOf(application).denyPermissions(Manifest.permission.ACCESS_COARSE_LOCATION)
         render()
 
         clickDialogButton(TestTags.DIALOG_NEGATIVE_BUTTON)
