@@ -264,6 +264,24 @@ The 4 are again the files this branch changes on purpose. `ktlintCheck`, `detekt
 tests and the session tracker, uploader and serialization tests pass. The removed comments' text
 is in `removed-in-merge-of-1477.tsv`.
 
+## Merge of master on 23 Dec
+
+Master gained #1484 (the selfie screen asks for the camera again). No conflict. It brought 8
+comments in 6 files (`CameraPermission.kt`, `Permissions.kt`, `SplashScreen.kt` and three test
+files), removed with the tool as before.
+
+```
+$ docs/tasks/task_122/tools/kotlin-comments.sh verify origin/master
+verified 519 files, 410310 significant tokens, 4 failures
+$ docs/tasks/task_122/tools/kotlin-comments.sh check --keep-headers
+0 comments in 519 files
+```
+
+The 4 are again the files this branch changes on purpose. `ktlintFormat` and `ktlintCheck` pass.
+`detekt` and the unit tests were **not** run locally this time: the session's container was new
+and Maven Central refused the detekt jars on every attempt. They were left to CI. The removed
+comments' text is in `removed-in-merge-of-1484.tsv`.
+
 ## Compiled code: master against this branch (3 Dec)
 
 The end-to-end job failed on its first attempt three times on this PR (E10 once, an H2 camera

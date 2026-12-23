@@ -48,6 +48,14 @@ import org.greenstand.android.TreeTracker.splash.SplashScreen
 import org.greenstand.android.TreeTracker.splash.SplashScreenViewModel
 import org.greenstand.android.TreeTracker.uitest.ComposeUiTest
 import org.greenstand.android.TreeTracker.usecases.CheckForInternetUseCase
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.isDialog
+import androidx.compose.ui.test.performClick
+import org.greenstand.android.TreeTracker.uitest.support.FakeActivityResultRegistry
+import org.greenstand.android.TreeTracker.view.TestTags
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
@@ -140,6 +148,9 @@ class SplashUiTest : ComposeUiTest() {
         orgName: String? = null,
         permissionResult: Map<String, Boolean>? = null,
     ) {
+        if (permissionResult != null) {
+            shadowOf(RuntimeEnvironment.getApplication()).grantPermissions(Manifest.permission.CAMERA)
+        }
         val viewModel = createViewModel(orgId, orgName)
         setContent(inspectionMode = false) {
             if (permissionResult == null) {
@@ -193,7 +204,6 @@ class SplashUiTest : ComposeUiTest() {
         launchSplash(
             permissionResult =
                 mapOf(
-                    Manifest.permission.CAMERA to true,
                     Manifest.permission.ACCESS_COARSE_LOCATION to false,
                     Manifest.permission.ACCESS_FINE_LOCATION to false,
                 ),
@@ -212,7 +222,6 @@ class SplashUiTest : ComposeUiTest() {
         launchSplash(
             permissionResult =
                 mapOf(
-                    Manifest.permission.CAMERA to true,
                     Manifest.permission.ACCESS_COARSE_LOCATION to true,
                     Manifest.permission.ACCESS_FINE_LOCATION to false,
                 ),
@@ -221,6 +230,37 @@ class SplashUiTest : ComposeUiTest() {
         composeTestRule.waitUntil(WAIT_TIMEOUT_MS) { backStack.lastOrNull() == DashboardRoute }
         assertEquals(listOf(DashboardRoute), backStack.toList())
         coVerify { deviceConfigUpdater.saveLatestConfig() }
+    }
+
+    @Test
+    fun `cancelling the camera dialog asks for the other permissions and moves on`() {
+        coEvery { userRepo.getPowerUser() } returns null
+        val registry = FakeActivityResultRegistry()
+        val viewModel = createViewModel()
+        setContent(inspectionMode = false) {
+            CompositionLocalProvider(LocalActivityResultRegistryOwner provides registry) {
+                SplashScreen(orgId = null, viewModel = viewModel, navigator = navigator)
+            }
+        }
+        composeTestRule.waitForIdle()
+        composeTestRule.runOnUiThread { registry.answer(false) }
+        composeTestRule.waitForIdle()
+        assertEquals(listOf<Any?>(Manifest.permission.CAMERA), registry.launched)
+
+        composeTestRule
+            .onNode(hasTestTag(TestTags.DIALOG_NEGATIVE_BUTTON) and hasAnyAncestor(isDialog()))
+            .performClick()
+        composeTestRule.waitForIdle()
+
+        composeTestRule.onNode(isDialog()).assertDoesNotExist()
+        assertEquals(2, registry.launched.size)
+        val others = (registry.launched.last() as Array<*>).toList()
+        assertTrue(Manifest.permission.ACCESS_FINE_LOCATION in others)
+        assertFalse(Manifest.permission.CAMERA in others)
+
+        composeTestRule.runOnUiThread { registry.answer(emptyMap<String, Boolean>()) }
+        composeTestRule.mainClock.advanceTimeBy(SPLASH_DELAY_MS)
+        composeTestRule.waitUntil(WAIT_TIMEOUT_MS) { backStack.lastOrNull() is LanguageRoute }
     }
 
     @Test

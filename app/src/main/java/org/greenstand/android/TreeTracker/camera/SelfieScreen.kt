@@ -15,6 +15,7 @@
  */
 package org.greenstand.android.TreeTracker.camera
 
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Box
@@ -32,6 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import org.greenstand.android.TreeTracker.navigation.ImageReviewRoute
 import org.greenstand.android.TreeTracker.navigation.LocalNavigator
+import org.greenstand.android.TreeTracker.permissions.requestCameraPermissionIfNeeded
 import org.greenstand.android.TreeTracker.signup.SignupAction
 import org.greenstand.android.TreeTracker.signup.SignupViewModel
 import org.greenstand.android.TreeTracker.view.ActionBar
@@ -47,6 +49,11 @@ fun SelfieScreen() {
     val cameraControl = remember { CameraControl() }
     val viewModel = getViewModel<SignupViewModel>()
     val state by viewModel.state.collectAsState()
+    val activity = LocalActivity.current
+    val cameraAllowed =
+        requestCameraPermissionIfNeeded(
+            onCancel = { if (!navigator.popBackStack()) activity?.finish() },
+        )
 
     Selfie(
         showSelfieTutorial = state.showSelfieTutorial == true,
@@ -60,14 +67,16 @@ fun SelfieScreen() {
             viewModel.handleAction(SignupAction.UpdateSelfieTutorialDialog(false))
         },
         cameraPreview = { modifier ->
-            Camera(
-                isSelfieMode = true,
-                cameraControl = cameraControl,
-                modifier = modifier,
-                onImageCaptured = {
-                    navigator.navigate(ImageReviewRoute(photoPath = it.path))
-                },
-            )
+            if (cameraAllowed) {
+                Camera(
+                    isSelfieMode = true,
+                    cameraControl = cameraControl,
+                    modifier = modifier,
+                    onImageCaptured = {
+                        navigator.navigate(ImageReviewRoute(photoPath = it.path))
+                    },
+                )
+            }
         },
     )
 }

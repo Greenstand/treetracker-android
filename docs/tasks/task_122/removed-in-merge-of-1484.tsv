@@ -1,0 +1,8 @@
+app/src/main/java/org/greenstand/android/TreeTracker/permissions/CameraPermission.kt	42	kdoc	kdoc	/**\n * Asks for the camera if it is not allowed and returns whether it is. After a denial it shows a\n * dialog that asks again, or opens the app settings once Android no longer asks. [onCancel] is\n * called when the user cancels that dialog.\n */
+app/src/main/java/org/greenstand/android/TreeTracker/permissions/CameraPermission.kt	52	line	plain	// Ask again on the way back from the settings: with "Ask every time" picked there, only
+app/src/main/java/org/greenstand/android/TreeTracker/permissions/CameraPermission.kt	53	line	plain	// Android's dialog can allow the camera.
+app/src/main/java/org/greenstand/android/TreeTracker/permissions/Permissions.kt	52	kdoc	kdoc	/**\n * Asks for the location (and activity recognition) the capture screen needs. The camera is asked\n * for separately, by `requestCameraPermissionIfNeeded`.\n */
+app/src/main/java/org/greenstand/android/TreeTracker/splash/SplashScreen.kt	101	line	plain	// The camera is asked for first, on its own: Android handles one request at a time.
+app/src/test/java/org/greenstand/android/TreeTracker/uitest/camera/SelfieScreenUiTest.kt	44	kdoc	kdoc	/** The selfie screen while the camera is not allowed (#1480), with Android's answers faked. */
+app/src/test/java/org/greenstand/android/TreeTracker/uitest/permissions/CameraPermissionUiTest.kt	42	kdoc	kdoc	/** [requestCameraPermissionIfNeeded] with Android's answers faked. */
+app/src/test/java/org/greenstand/android/TreeTracker/uitest/support/FakeActivityResultRegistry.kt	23	kdoc	kdoc	/** Records what a screen launches (permission requests, activities) and lets a test [answer] the last one. */
