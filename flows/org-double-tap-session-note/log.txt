@@ -1,0 +1,71 @@
+   0.000s tb 0.6.3: "H8 Double tap Next onto the session note" (/home/runner/work/treetracker-android/treetracker-android/e2e/flows/.ci-org-double-tap-session-note.yaml)
+   0.000s device: android sdk gphone64 x86 64 (emulator-5554)
+   0.134s recording the screen to recording.mp4
+   0.134s ▶ Launch app "org.greenstand.android.TreeTracker.debug"  (.ci-org-double-tap-session-note.yaml:10)
+   1.489s ✓ Launch app "org.greenstand.android.TreeTracker.debug"  1354 ms
+   1.489s ▶ Wait until id: TrackButton is visible  (.ci-org-double-tap-session-note.yaml:11)
+   1.835s   snapshot history: screen context changed; discarding 1 snapshots
+   3.509s   snapshot history: screen context changed; discarding 1 snapshots
+   3.509s   found id: TrackButton: View #TrackButton [20,473][300,606], after 2019 ms and 4 reads
+   3.509s ✓ Wait until id: TrackButton is visible  2019 ms
+   3.509s ▶ Tap on id: TrackButton  (.ci-org-double-tap-session-note.yaml:14)
+   3.521s   found id: TrackButton: View #TrackButton [20,473][300,606]
+   3.651s   waited 130 ms for a still screen
+   3.703s   found id: TrackButton: View #TrackButton [20,473][300,606]
+   3.903s   tap at (160, 539): the screen changed (sent in 19 ms, waited 135 ms)
+   3.903s ✓ Tap on id: TrackButton  394 ms
+   3.903s   --annotate: holding the screen 800ms for the recording
+   4.704s ▶ Wait until id: UserButton_5551230001 is visible  (.ci-org-double-tap-session-note.yaml:15)
+   4.715s   snapshot history: screen context changed; discarding 1 snapshots
+   4.715s   found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+   4.715s ✓ Wait until id: UserButton_5551230001 is visible  11 ms
+   4.715s ▶ Tap on id: UserButton_5551230001  (.ci-org-double-tap-session-note.yaml:18)
+   4.715s   found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+   4.770s   found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+   4.819s   found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+   4.907s   tap at (84, 177): the screen changed (sent in 7 ms, waited 76 ms)
+   4.907s ✓ Tap on id: UserButton_5551230001  192 ms
+   4.907s   --annotate: holding the screen 910ms for the recording
+   5.820s ▶ Double tap on id: ArrowForwardButton  (.ci-org-double-tap-session-note.yaml:19)
+   5.834s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+   5.885s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+   5.933s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+   6.091s   double tap at (264, 572): the screen changed (sent in 133 ms, waited 0 ms)
+   6.091s ✓ Double tap on id: ArrowForwardButton  271 ms
+   6.091s   --annotate: holding the screen 840ms for the recording
+   6.934s ▶ Wait until id: SessionNoteField is visible  (.ci-org-double-tap-session-note.yaml:20)
+   6.941s   snapshot history: screen context changed; discarding 2 snapshots
+   6.941s   found id: SessionNoteField: EditText #SessionNoteField [12,132][308,516]
+   6.941s ✓ Wait until id: SessionNoteField is visible  6 ms
+   6.941s ▶ Assert that id: TutorialDoneButton is not visible  (.ci-org-double-tap-session-note.yaml:24)
+   6.947s   gone: id: TutorialDoneButton (checked on a settled screen, 5 ms)
+   6.947s ✓ Assert that id: TutorialDoneButton is not visible  5 ms
+   6.947s ▶ Assert that id: CaptureButton is not visible  (.ci-org-double-tap-session-note.yaml:25)
+   6.954s   gone: id: CaptureButton (checked on a settled screen, 6 ms)
+   6.954s ✓ Assert that id: CaptureButton is not visible  6 ms
+   6.954s ▶ Assert that id: SessionNoteField is visible  (.ci-org-double-tap-session-note.yaml:26)
+   6.958s   found id: SessionNoteField: EditText #SessionNoteField [12,132][308,516]
+   6.959s ✓ Assert that id: SessionNoteField is visible  4 ms
+   6.959s ▶ Tap on id: ArrowForwardButton  (.ci-org-double-tap-session-note.yaml:28)
+   6.959s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+   7.007s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+   7.053s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+   7.125s   tap at (264, 572): the screen changed (sent in 4 ms, waited 66 ms)
+   7.125s ✓ Tap on id: ArrowForwardButton  166 ms
+   7.125s   --annotate: holding the screen 930ms for the recording
+   8.054s ▶ Run flow when id: TutorialDoneButton is visible  (.ci-org-double-tap-session-note.yaml:29)
+   8.220s   snapshot history: screen context changed; discarding 1 snapshots
+   9.720s   no change reported by the device for 1.5s while looking for id: TutorialDoneButton: reading the screen again
+  13.823s   no change reported by the device for 1.5s while looking for id: TutorialDoneButton: reading the screen again
+  15.055s   deadline reached 1.214s after the last read: reading the screen once more
+  15.076s   not found: id: TutorialDoneButton, after 7019 ms and 6 reads (screen: org.greenstand.android.TreeTracker.debug, 65 elements, allowed 6.997s)
+  15.076s   condition not met (id: TutorialDoneButton is visible): skipped
+  15.076s ○ Run flow when id: TutorialDoneButton is visible  7022 ms
+  15.076s ▶ Wait until id: CaptureButton is visible  (.ci-org-double-tap-session-note.yaml:33)
+  15.102s   found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  15.102s ✓ Wait until id: CaptureButton is visible  26 ms
+  15.102s ▶ Take screenshot step-13-end-extendedWaitUntil-CaptureButton  (.ci-org-double-tap-session-note.yaml:36)
+  15.239s ✓ Take screenshot step-13-end-extendedWaitUntil-CaptureButton  136 ms
+  15.419s --annotate: recording.mp4 is in sync (its frame times say so, within -20 ms)
+  15.939s --annotate: drew 13 captions and 4 touches on recording.mp4 in 520 ms
+  15.939s PASSED in 15.939s
