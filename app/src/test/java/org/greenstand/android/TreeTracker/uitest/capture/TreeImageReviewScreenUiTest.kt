@@ -15,6 +15,8 @@
  */
 package org.greenstand.android.TreeTracker.uitest.capture
 
+import androidx.activity.OnBackPressedDispatcher
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
@@ -73,10 +75,13 @@ class TreeImageReviewScreenUiTest : ComposeUiTest() {
         unmockkObject(CaptureFlowScopeManager)
     }
 
+    private var backDispatcher: OnBackPressedDispatcher? = null
+
     private fun render(forceNote: Boolean = false) {
         every { featureResolver.isCaptureFlowFeatureEnabled(any(), any()) } returns forceNote
         val viewModel = TreeImageReviewViewModel(treeCapturer, userRepo, featureResolver)
         setContent(inspectionMode = false) {
+            backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
             TreeImageReviewScreen(viewModel = viewModel)
         }
         composeTestRule.waitForIdle()
@@ -108,6 +113,18 @@ class TreeImageReviewScreenUiTest : ComposeUiTest() {
         render()
 
         composeTestRule.onNodeWithTag(DECLINE_BUTTON_TAG).performClick()
+        composeTestRule.waitForIdle()
+
+        verify { flowNav.navBackward(navigator) }
+    }
+
+    @Test
+    fun `system back steps back in the capture flow like declining`() {
+        // #1479: system back used to pop the screen without stepping the flow back, so the next
+        // photo was saved without review.
+        render()
+
+        composeTestRule.runOnIdle { backDispatcher!!.onBackPressed() }
         composeTestRule.waitForIdle()
 
         verify { flowNav.navBackward(navigator) }

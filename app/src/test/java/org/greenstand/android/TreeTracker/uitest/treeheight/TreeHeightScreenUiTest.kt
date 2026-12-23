@@ -15,6 +15,8 @@
  */
 package org.greenstand.android.TreeTracker.uitest.treeheight
 
+import androidx.activity.OnBackPressedDispatcher
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.ui.test.assertWidthIsEqualTo
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -43,12 +45,15 @@ class TreeHeightScreenUiTest : ComposeUiTest() {
     private val treeCapturer = mockk<TreeCapturer>(relaxed = true)
     private val flowNav = mockk<CaptureFlowNavigationController>(relaxed = true)
 
+    private var backDispatcher: OnBackPressedDispatcher? = null
+
     @Before
     fun setUp() {
         mockkObject(CaptureFlowScopeManager)
         every { CaptureFlowScopeManager.nav } returns flowNav
         val viewModel = TreeHeightSelectionViewModel(treeCapturer)
         setContent(inspectionMode = false) {
+            backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
             TreeHeightScreen(viewModel = viewModel)
         }
     }
@@ -74,6 +79,14 @@ class TreeHeightScreenUiTest : ComposeUiTest() {
         composeTestRule.waitForIdle()
 
         coVerify { flowNav.navForward(navigator) }
+    }
+
+    @Test
+    fun `system back steps back in the capture flow`() {
+        composeTestRule.runOnIdle { backDispatcher!!.onBackPressed() }
+        composeTestRule.waitForIdle()
+
+        verify { flowNav.navBackward(navigator) }
     }
 
     @Test

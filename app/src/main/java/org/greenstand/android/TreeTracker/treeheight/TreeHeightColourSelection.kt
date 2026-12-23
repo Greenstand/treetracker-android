@@ -15,6 +15,7 @@
  */
 package org.greenstand.android.TreeTracker.treeheight
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
@@ -65,6 +66,12 @@ fun TreeHeightScreen(
     val state by viewModel.state.collectAsState()
     val scope = rememberCoroutineScope()
     HandleUIEvents(viewModel)
+
+    // System back must step the capture flow back too, or the flow's index stays on this screen
+    // and the next approve on image review saves the tree without a height (as #1479).
+    BackHandler {
+        CaptureFlowScopeManager.nav.navBackward(navigator)
+    }
 
     TreeHeight(
         state = state,

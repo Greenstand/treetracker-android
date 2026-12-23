@@ -255,6 +255,7 @@ class CaptureFlowNavigationControllerTest {
             controller.navForward(navigator)
             settle()
             controller.navForward(navigator)
+            settle()
 
             controller.navForward(navigator)
 
@@ -271,6 +272,7 @@ class CaptureFlowNavigationControllerTest {
             controller.navForward(navigator)
             settle()
             controller.navForward(navigator)
+            settle()
 
             controller.navForward(navigator)
 
@@ -287,6 +289,7 @@ class CaptureFlowNavigationControllerTest {
             controller.navForward(navigator)
             settle()
             controller.navForward(navigator)
+            settle()
             var topWhenSaved: Any? = null
             coEvery { treeCapturer.saveTree() } coAnswers {
                 topWhenSaved = navigator.topKey
@@ -296,21 +299,6 @@ class CaptureFlowNavigationControllerTest {
             controller.navForward(navigator)
 
             assertEquals(TreeHeightScreenRoute, topWhenSaved)
-        }
-
-    @Test
-    fun `navForward past the last step is not throttled`() =
-        runTest {
-            val controller = controllerFor(standardFlow)
-            val navigator = fakeNavigator(DashboardRoute, capture, clock = clock)
-            controller.navForward(navigator)
-            settle()
-            controller.navForward(navigator)
-
-            // No settle(): the loop back uses the non-throttled popBackStackTo.
-            controller.navForward(navigator)
-
-            assertEquals(listOf(DashboardRoute, capture), navigator.backStack)
         }
 
     @Test
@@ -341,6 +329,7 @@ class CaptureFlowNavigationControllerTest {
             controller.navForward(navigator)
             settle()
             controller.navForward(navigator)
+            settle()
 
             controller.navForward(navigator)
 
@@ -358,6 +347,84 @@ class CaptureFlowNavigationControllerTest {
 
             coVerify(exactly = 1) { treeCapturer.saveTree() }
             assertEquals(listOf(DashboardRoute, capture), navigator.backStack)
+        }
+
+    // --- repeat calls from one screen ---
+
+    /** Walks [controller] to tree height, the last step, and returns the navigator that screen gets. */
+    private suspend fun openTreeHeight(
+        controller: CaptureFlowNavigationController,
+        navigator: Navigator,
+    ): Navigator {
+        controller.navForward(navigator)
+        settle()
+        controller.navForward(navigator)
+        return navigator.scopedTo(TreeHeightScreenRoute.toString())
+    }
+
+    @Test
+    fun `a second navForward after the tree is saved keeps the flow on capture`() =
+        runTest {
+            val controller = controllerFor(standardFlow)
+            val navigator = fakeNavigator(DashboardRoute, capture, clock = clock)
+            val treeHeight = openTreeHeight(controller, navigator)
+
+            controller.navForward(treeHeight)
+            controller.navForward(treeHeight)
+
+            // An index past capture would save the next photo without review (#1479).
+            assertTrue(controller.isAtStart)
+            assertEquals(listOf(DashboardRoute, capture), navigator.backStack)
+            coVerify(exactly = 1) { treeCapturer.saveTree() }
+        }
+
+    @Test
+    fun `navForward while the tree is being saved is dropped`() =
+        runTest {
+            val controller = controllerFor(standardFlow)
+            val navigator = fakeNavigator(DashboardRoute, capture, clock = clock)
+            val treeHeight = openTreeHeight(controller, navigator)
+            coEvery { treeCapturer.saveTree() } coAnswers {
+                controller.navForward(treeHeight)
+                true
+            }
+
+            controller.navForward(treeHeight)
+
+            assertTrue(controller.isAtStart)
+            assertEquals(listOf(DashboardRoute, capture), navigator.backStack)
+        }
+
+    @Test
+    fun `navBackward while the tree is being saved does not end the session`() =
+        runTest {
+            val controller = controllerFor(standardFlow)
+            val navigator = fakeNavigator(DashboardRoute, capture, clock = clock)
+            val treeHeight = openTreeHeight(controller, navigator)
+            coEvery { treeCapturer.saveTree() } coAnswers {
+                controller.navBackward(treeHeight)
+                true
+            }
+
+            controller.navForward(treeHeight)
+
+            assertTrue(CaptureFlowScopeManager.isOpen)
+            assertTrue(controller.isAtStart)
+            assertEquals(listOf(DashboardRoute, capture), navigator.backStack)
+        }
+
+    @Test
+    fun `a second navBackward from the same screen is dropped`() =
+        runTest {
+            val controller = controllerFor(standardFlow)
+            val navigator = fakeNavigator(DashboardRoute, capture, clock = clock)
+            val treeHeight = openTreeHeight(controller, navigator)
+
+            controller.navBackward(treeHeight)
+            controller.navBackward(treeHeight)
+
+            assertEquals(Destination("tree-image-review/{photoPath}"), controller.currentDestination)
+            assertEquals(TreeImageReviewRoute("/trees/1.jpg"), navigator.topKey)
         }
 
     // --- navBackward ---
