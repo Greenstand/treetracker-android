@@ -54,7 +54,15 @@ import org.greenstand.android.TreeTracker.view.dialogs.CustomDialog
 @Composable
 fun requestCaptureCameraPermission(): Boolean {
     val navigator = LocalNavigator.current
-    return requestCameraPermissionIfNeeded(onCancel = { navigator.throttledPopBackStack() })
+    return requestCameraPermissionIfNeeded(onCancel = { leaveCapture(navigator) })
+}
+
+private fun leaveCapture(navigator: Navigator) {
+    if (CaptureFlowScopeManager.isOpen) {
+        CaptureFlowScopeManager.nav.leaveToSetup(navigator)
+    } else {
+        navigator.throttledPopBackStack()
+    }
 }
 
 /**
@@ -67,13 +75,6 @@ fun PermissionRequest(
     viewModel: PermissionViewModel = viewModel(factory = LocalViewModelFactory.current),
 ) {
     val navigator = LocalNavigator.current
-    val leaveCapture: () -> Unit = {
-        if (CaptureFlowScopeManager.isOpen) {
-            CaptureFlowScopeManager.nav.leaveToSetup(navigator)
-        } else {
-            navigator.throttledPopBackStack()
-        }
-    }
     val state by viewModel.state.collectAsState()
     val permissions =
         buildList {
@@ -115,10 +116,10 @@ fun PermissionRequest(
                         }
                     }
                     perm.status.shouldShowRationale -> {
-                        LocationRationaleDialog(navigator = navigator, perm = perm, onLeave = leaveCapture)
+                        LocationRationaleDialog(navigator = navigator, perm = perm, onLeave = { leaveCapture(navigator) })
                     }
                     else -> {
-                        PermissionDeniedPermanentlyDialog(navigator, onLeave = leaveCapture)
+                        PermissionDeniedPermanentlyDialog(navigator, onLeave = { leaveCapture(navigator) })
                     }
                 }
             }
@@ -131,10 +132,10 @@ fun PermissionRequest(
                         }
                     }
                     perm.status.shouldShowRationale -> {
-                        LocationRationaleDialog(navigator = navigator, perm = perm, onLeave = leaveCapture)
+                        LocationRationaleDialog(navigator = navigator, perm = perm, onLeave = { leaveCapture(navigator) })
                     }
                     else -> {
-                        PermissionDeniedPermanentlyDialog(navigator, onLeave = leaveCapture)
+                        PermissionDeniedPermanentlyDialog(navigator, onLeave = { leaveCapture(navigator) })
                     }
                 }
             }

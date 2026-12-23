@@ -11,6 +11,29 @@ no end time, the step counter, orientation sensor and GPS stay on, and the captu
 open. Leaving setup afterwards with the back arrows reaches the Dashboard without ending the
 session, so the next cold start reports an interrupted session.
 
+## After #1484 (23 Dec)
+
+Master (#1484) moved the camera request out of `PermissionRequest` into
+`requestCameraPermissionIfNeeded` (CameraPermission.kt), shared by splash, selfie and capture. The
+capture screen passed it `onCancel = { navigator.throttledPopBackStack() }`, so the leak moved
+there: Cancel on the camera rationale or on the camera "open settings" dialog still left capture
+without ending the session. The rationale's OK now asks again instead of leaving, so it no longer
+leaks.
+
+- Merge: took master's `PermissionRequest` (location only, still routed through `leaveCapture`)
+  and pointed the settings-dialog session tests at the location permission, which still uses
+  `PermissionDeniedPermanentlyDialog`.
+- Test (15fcec4): capture's camera request moved, unchanged, into
+  `requestCaptureCameraPermission()` (Permissions.kt), which `TreeCaptureScreen` calls. New
+  `PermissionRequestUiTest` tests, with Android's answers faked through
+  `FakeActivityResultRegistry`: `cancelling the camera rationale on capture ends the capture
+  session` and `declining the camera settings dialog on capture ends the capture session`.
+- Fix: `leaveCapture(navigator)` is a top-level function used by both
+  `requestCaptureCameraPermission` and `PermissionRequest`. Splash and selfie keep their own cancel.
+
+The sections below describe the PR before #1484; the camera tests they name were replaced by the
+ones above.
+
 ## Test (step 1)
 
 `PermissionRequestUiTest` now runs inside a capture session (setup and capture scopes open with a
