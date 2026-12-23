@@ -59,6 +59,7 @@ import org.greenstand.android.TreeTracker.camera.CameraControl
 import org.greenstand.android.TreeTracker.models.FeatureFlags
 import org.greenstand.android.TreeTracker.models.PermissionRequest
 import org.greenstand.android.TreeTracker.models.captureflowdata.CaptureFlowScopeManager
+import org.greenstand.android.TreeTracker.navigation.CaptureFlowNavigationController
 import org.greenstand.android.TreeTracker.navigation.LocalNavigator
 import org.greenstand.android.TreeTracker.permissions.requestCameraPermissionIfNeeded
 import org.greenstand.android.TreeTracker.theme.CustomTheme
@@ -98,18 +99,20 @@ fun TreeCaptureScreen(
 
     HandleUIEvents(viewModel)
 
+    // Leaving closes the capture scope, but this screen stays tappable while it fades out. Drop
+    // the second tap of a double tap, which would find the scope closed and crash.
+    val leaveCapture = { leave: CaptureFlowNavigationController.() -> Unit ->
+        if (navigator.canNavigate) CaptureFlowScopeManager.nav.leave()
+    }
+
     BackHandler(enabled = true) {
-        scope.launch {
-            CaptureFlowScopeManager.nav.goToDashboard(navigator)
-        }
+        leaveCapture { goToDashboard(navigator) }
     }
 
     TreeCapture(
         state = state,
         onBackClicked = {
-            scope.launch {
-                CaptureFlowScopeManager.nav.goToDashboard(navigator)
-            }
+            leaveCapture { goToDashboard(navigator) }
         },
         onCaptureClicked = {
             viewModel.handleAction(TreeCaptureAction.CaptureLocation)
@@ -122,15 +125,13 @@ fun TreeCaptureScreen(
             viewModel.handleAction(TreeCaptureAction.UpdateBadGpsDialogState(null))
         },
         onBadGpsExitClicked = {
-            CaptureFlowScopeManager.nav.goToDashboard(navigator)
+            leaveCapture { goToDashboard(navigator) }
         },
         onTutorialCompleted = {
             viewModel.handleAction(TreeCaptureAction.UpdateCaptureTutorialDialog(false))
         },
         onProfileClicked = {
-            scope.launch {
-                CaptureFlowScopeManager.nav.goToUserSelect(navigator)
-            }
+            leaveCapture { goToUserSelect(navigator) }
         },
         onCreateFakeTreesClicked = {
             viewModel.handleAction(TreeCaptureAction.CreateFakeTrees)
