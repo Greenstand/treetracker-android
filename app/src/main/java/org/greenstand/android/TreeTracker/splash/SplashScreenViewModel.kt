@@ -28,7 +28,7 @@ import org.greenstand.android.TreeTracker.models.location.LocationDataCapturer
 import org.greenstand.android.TreeTracker.models.messages.MessagesRepo
 import org.greenstand.android.TreeTracker.models.organization.InstallReferrerOrgProvider
 import org.greenstand.android.TreeTracker.models.organization.OrgLink
-import org.greenstand.android.TreeTracker.models.organization.OrgConfigProvider
+import org.greenstand.android.TreeTracker.models.organization.OrgLinkApplier
 import org.greenstand.android.TreeTracker.models.organization.OrgRepo
 import org.greenstand.android.TreeTracker.usecases.CheckForInternetUseCase
 import org.greenstand.android.TreeTracker.viewmodel.Action
@@ -56,7 +56,7 @@ class SplashScreenViewModel(
     private val messagesRepo: MessagesRepo,
     private val checkForInternetUseCase: CheckForInternetUseCase,
     private val orgRepo: OrgRepo,
-    private val orgConfigProvider: OrgConfigProvider,
+    private val orgLinkApplier: OrgLinkApplier,
     private val installReferrerOrgProvider: InstallReferrerOrgProvider,
     private val exceptionDataCollector: ExceptionDataCollector,
 ) : BaseViewModel<SplashState, SplashAction>(SplashState()) {
@@ -77,14 +77,7 @@ class SplashScreenViewModel(
         orgRepo.ensureInitialized()
         val link = linkedOrg()
         if (link != null) {
-            val configJson = orgConfigProvider.fetchOrgConfig(link.id)
-            if (configJson != null) {
-                Timber.tag(ORG_LINK_TAG).i("Remote Config found for org ${link.id}, applying full config")
-                orgRepo.addOrgFromRemoteConfig(link.id, link.name, configJson)
-            } else {
-                Timber.tag(ORG_LINK_TAG).i("No Remote Config for org ${link.id}, creating minimal org with defaults")
-                orgRepo.addMinimalOrg(link.id, link.name)
-            }
+            orgLinkApplier.apply(link)
         } else {
             Timber.tag(ORG_LINK_TAG).d("No org deeplink, using existing org")
         }

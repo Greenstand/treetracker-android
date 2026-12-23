@@ -37,6 +37,7 @@ import org.greenstand.android.TreeTracker.models.location.LocationDataCapturer
 import org.greenstand.android.TreeTracker.models.messages.MessagesRepo
 import org.greenstand.android.TreeTracker.models.organization.InstallReferrerOrgProvider
 import org.greenstand.android.TreeTracker.models.organization.OrgConfigProvider
+import org.greenstand.android.TreeTracker.models.organization.OrgLinkApplier
 import org.greenstand.android.TreeTracker.models.organization.OrgLink
 import org.greenstand.android.TreeTracker.models.organization.OrgRepo
 import org.greenstand.android.TreeTracker.models.user.User
@@ -112,7 +113,7 @@ class SplashUiTest : ComposeUiTest() {
             messagesRepo = messagesRepo,
             checkForInternetUseCase = checkForInternetUseCase,
             orgRepo = orgRepo,
-            orgConfigProvider = orgConfigProvider,
+            orgLinkApplier = OrgLinkApplier(orgRepo, orgConfigProvider),
             installReferrerOrgProvider = installReferrerOrgProvider,
             exceptionDataCollector = exceptionDataCollector,
         )

@@ -65,6 +65,7 @@ import org.greenstand.android.TreeTracker.models.messages.MessagesRepo
 import org.greenstand.android.TreeTracker.models.organization.InstallReferrerDataSource
 import org.greenstand.android.TreeTracker.models.organization.InstallReferrerOrgProvider
 import org.greenstand.android.TreeTracker.models.organization.OrgConfigProvider
+import org.greenstand.android.TreeTracker.models.organization.OrgLinkApplier
 import org.greenstand.android.TreeTracker.models.organization.PlayInstallReferrerDataSource
 import org.greenstand.android.TreeTracker.models.organization.OrgOverrideStore
 import org.greenstand.android.TreeTracker.models.organization.OrgRepo
@@ -285,6 +286,8 @@ val appModule =
         single { FirebaseRemoteConfig.getInstance() }
 
         single { OrgConfigProvider(get()) }
+
+        single { OrgLinkApplier(get(), get()) }
 
         factory { CaptureSetupRestorer(get(), get()) }
 

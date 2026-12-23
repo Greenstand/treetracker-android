@@ -37,6 +37,7 @@ import org.greenstand.android.TreeTracker.models.location.LocationDataCapturer
 import org.greenstand.android.TreeTracker.models.messages.MessagesRepo
 import org.greenstand.android.TreeTracker.models.organization.InstallReferrerOrgProvider
 import org.greenstand.android.TreeTracker.models.organization.OrgConfigProvider
+import org.greenstand.android.TreeTracker.models.organization.OrgLinkApplier
 import org.greenstand.android.TreeTracker.models.organization.OrgRepo
 import org.greenstand.android.TreeTracker.navigation.SplashRoute
 import org.greenstand.android.TreeTracker.overlay.DebugOverlayManager
@@ -95,7 +96,7 @@ class RootUiTest : RootScreenUiTest() {
                 single { mockk<LocationDataCapturer>(relaxed = true) }
                 single { mockk<MessagesRepo>(relaxed = true) }
                 single { checkForInternetUseCase }
-                single { orgConfigProvider }
+                single { OrgLinkApplier(orgRepo, orgConfigProvider) }
                 single { installReferrerOrgProvider }
                 single { DebugOverlayManager() }
                 single { SyncProgressTracker() }
