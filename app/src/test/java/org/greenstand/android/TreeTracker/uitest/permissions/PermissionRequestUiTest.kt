@@ -20,7 +20,6 @@ import android.content.Intent
 import android.location.LocationManager
 import android.net.Uri
 import android.provider.Settings
-import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
@@ -76,8 +75,6 @@ class PermissionRequestUiTest : ComposeUiTest() {
 
     @Test
     fun `no dialog is shown when every permission is granted and gps is on`() {
-        shadowOf(application).grantPermissions(Manifest.permission.CAMERA)
-
         render()
 
         composeTestRule.onNodeWithText(string(R.string.open_settings_header)).assertDoesNotExist()
@@ -87,7 +84,6 @@ class PermissionRequestUiTest : ComposeUiTest() {
 
     @Test
     fun `location settings are opened when location is granted but gps is off`() {
-        shadowOf(application).grantPermissions(Manifest.permission.CAMERA)
         every { locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER) } returns false
 
         render()
@@ -97,19 +93,8 @@ class PermissionRequestUiTest : ComposeUiTest() {
     }
 
     @Test
-    fun `denied camera permission shows the open settings dialog once`() {
-        shadowOf(application).denyPermissions(Manifest.permission.CAMERA)
-
-        render()
-
-        composeTestRule.onAllNodesWithText(string(R.string.open_settings_header)).assertCountEquals(1)
-        composeTestRule.onNodeWithText(string(R.string.open_settings_header)).assertIsDisplayed()
-        composeTestRule.onNodeWithText(string(R.string.open_settings_message)).assertIsDisplayed()
-    }
-
-    @Test
     fun `declining the open settings dialog leaves the screen`() {
-        shadowOf(application).denyPermissions(Manifest.permission.CAMERA)
+        shadowOf(application).denyPermissions(Manifest.permission.ACCESS_COARSE_LOCATION)
         render()
 
         composeTestRule.onNode(hasTestTag(TestTags.DIALOG_NEGATIVE_BUTTON) and hasAnyAncestor(isDialog())).performClick()
@@ -120,7 +105,7 @@ class PermissionRequestUiTest : ComposeUiTest() {
 
     @Test
     fun `approving the open settings dialog opens the app settings`() {
-        shadowOf(application).denyPermissions(Manifest.permission.CAMERA)
+        shadowOf(application).denyPermissions(Manifest.permission.ACCESS_COARSE_LOCATION)
         render()
         drainStartedActivities()
 
@@ -134,7 +119,6 @@ class PermissionRequestUiTest : ComposeUiTest() {
 
     @Test
     fun `denied location permission shows the open settings dialog and skips the gps check`() {
-        shadowOf(application).grantPermissions(Manifest.permission.CAMERA)
         shadowOf(application).denyPermissions(*LOCATION_PERMISSIONS)
 
         render()
@@ -145,9 +129,7 @@ class PermissionRequestUiTest : ComposeUiTest() {
     }
 
     @Test
-    fun `granted permissions never show the camera rationale`() {
-        shadowOf(application).grantPermissions(Manifest.permission.CAMERA)
-
+    fun `granted permissions never show a rationale`() {
         render()
 
         composeTestRule.onNodeWithText(string(R.string.accept_camera_permission_header)).assertDoesNotExist()
