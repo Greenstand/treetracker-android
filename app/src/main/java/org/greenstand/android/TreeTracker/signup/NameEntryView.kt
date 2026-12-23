@@ -15,6 +15,7 @@
  */
 package org.greenstand.android.TreeTracker.signup
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -58,6 +59,8 @@ fun NameEntryView(
     isFormValid: () -> Boolean = { false },
 ) {
     val focusManager = LocalFocusManager.current
+
+    BackHandler { onHandleAction(SignupAction.GoToCredentialEntry) }
 
     Scaffold(
         topBar = {
