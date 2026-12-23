@@ -1,4 +1,4 @@
-# Task 126 - Double-tap guard drops a quick first tap after signup (#1450)
+# Task 130 - Double-tap guard drops a quick first tap after signup (#1450)
 
 ## Bug
 
