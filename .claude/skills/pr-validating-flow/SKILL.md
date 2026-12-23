@@ -62,9 +62,11 @@ What is specific to this repo, on top of that skill:
   is a new variant in `seed-org.sh`.
 - **State that is not the thing under test** (a signed-in user, extra users, saved trees): on an
   emulator of your own, the `agent-app-functions` skill (`.claude/skills/agent-app-functions/`)
-  sets it up in a second while you explore. A committed flow can't call it; it either signs up
-  through `subflows/signup.yaml` or is tagged `dev-tools`, which makes the runners seed one admin
-  and two trees with `e2e/setup-device.sh` first.
+  sets it up in a second while you explore. A committed flow can't call it; it either opens the
+  debug-only `treetracker-e2e://seed` link (users, orgs and trees from its parameters, see
+  "One link that seeds the app" in `e2e/README.md`), signs up through `subflows/signup.yaml`, or
+  is tagged `dev-tools`, which makes the runners seed one admin and two trees with
+  `e2e/setup-device.sh` first.
 - **Tags**: every flow has a `tags:` line (`settings`, `capture`, `signup`, `sad-path`,
   `org-config`, ...). Never tag a validating flow `known-bug`: that tag means "expected to fail",
   and CI then skips it.
