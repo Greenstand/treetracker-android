@@ -190,6 +190,27 @@ class CaptureSetupProcessDeathTest {
         assertSetupScopeRestored()
     }
 
+    @Test
+    fun `the org typed before session note survives process death`() {
+        reopenAfterProcessDeath(SessionNoteViewModel::class.java, "Session note", organizationName = "Typed Org")
+
+        assertEquals(
+            "The session would fall back to the org link's org and send its id",
+            "Typed Org",
+            CaptureSetupScopeManager.getData().organizationName,
+        )
+    }
+
+    @Test
+    fun `an org typed in an earlier setup is not restored into a setup without one`() {
+        reopenAfterProcessDeath(SessionNoteViewModel::class.java, "Session note", organizationName = "Typed Org")
+        CaptureSetupScopeManager.close()
+
+        reopenAfterProcessDeath(SessionNoteViewModel::class.java, "Session note")
+
+        assertNull(CaptureSetupScopeManager.getData().organizationName)
+    }
+
     /**
      * Opens setup for [user] the way user select does and shows the step once. Then the process
      * dies: the in-memory setup scope is gone, and Android restores the step, building a new view
@@ -198,10 +219,12 @@ class CaptureSetupProcessDeathTest {
     private fun <VM : ViewModel> reopenAfterProcessDeath(
         type: Class<VM>,
         step: String,
+        organizationName: String? = null,
     ): VM {
         val factory = koin.get<TreeTrackerViewModelFactory>()
         CaptureSetupScopeManager.open()
         CaptureSetupScopeManager.getData().user = user
+        CaptureSetupScopeManager.getData().organizationName = organizationName
         factory.create(type)
 
         CaptureSetupScopeManager.close()
