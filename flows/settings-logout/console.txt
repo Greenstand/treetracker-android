@@ -1,0 +1,67 @@
+▶ E6 Logout on sdk gphone64 x86 64
+  ✓ Launch app "org.greenstand.android.TreeTracker.debug"  1.5s
+  ✓ Take screenshot step-01-launchApp  189ms
+    ✓ Wait until id: LanguageOption_ENGLISH is visible  1.6s
+    ✓ Tap on id: LanguageOption_ENGLISH  246ms
+    ✓ Tap on id: ArrowForwardButton  359ms
+    ✓ Tap on id: PrivacyPolicyCloseButton  685ms
+    ○ Run flow when "${CREDENTIAL == 'Email'}" is true  189ms
+      ✓ Tap on id: PhoneCredentialButton  1.1s
+      ✓ Tap on id: PhoneField  209ms
+    ✓ Run flow when "${CREDENTIAL != 'Email'}" is true  1.3s
+    ✓ Input text 5551230001  1.2s
+    ✓ Hide keyboard  113ms
+    ✓ Tap on id: ArrowForwardButton  217ms
+    ✓ Tap on id: FirstNameField  470ms
+    ✓ Input text Ada  703ms
+    ✓ Assert that "Ada", id: FirstNameField is visible  29ms
+    ✓ Tap on id: LastNameField  154ms
+    ✓ Input text Admin  417ms
+    ✓ Assert that "Admin", id: LastNameField is visible  47ms
+    ✓ Hide keyboard  71ms
+    ✓ Tap on id: ArrowForwardButton  270ms
+    ✓ Tap on id: TutorialDoneButton  1.7s
+    ✓ Tap on id: CaptureButton  747ms
+    ✓ Wait until id: ApproveButton is visible  70ms
+    ✓ Tap on id: ApproveButton  358ms
+    ✓ Wait until id: TrackButton is visible  256ms
+  ✓ Run Sign up  11.2s
+  ✓ Take screenshot step-02-runFlow-signup  149ms
+  ✓ Tap on id: SettingsButton  159ms
+  ✓ Take screenshot step-03-tapOn-SettingsButton  269ms
+  ✓ Tap on id: SettingsLogout  510ms
+  ✓ Take screenshot step-04-tapOn-SettingsLogout  164ms
+  ✓ Assert that id: DialogUserButton is visible  81ms
+  ✓ Tap on id: DialogNegativeButton  280ms
+  ✓ Take screenshot step-06-tapOn-DialogNegativeButton  269ms
+  ✓ Assert that id: DialogTitle is not visible  7ms
+  ✓ Assert that id: SettingsLogout is visible  5ms
+  ✓ Tap on id: SettingsLogout  204ms
+  ✓ Take screenshot step-09-tapOn-SettingsLogout  204ms
+  ✓ Tap on id: DialogPositiveButton  260ms
+  ✓ Take screenshot step-10-tapOn-DialogPositiveButton  280ms
+  ✓ Tap on id: PrivacyPolicyCloseButton  98ms
+  ✓ Take screenshot step-11-tapOn-PrivacyPolicyCloseButton  232ms
+  ✓ Assert that id: PhoneField is visible  6ms
+  ✓ Assert that id: TrackButton is not visible  5ms
+  ✓ Assert that id: SettingsButton is not visible  5ms
+  ✓ Tap on id: PhoneField  84ms
+  ✓ Take screenshot step-15-tapOn-PhoneField  234ms
+  ✓ Input text 5551230001  361ms
+  ✓ Take screenshot step-16-inputText-5551230001  13ms
+  ✓ Hide keyboard  61ms
+  ✓ Take screenshot step-17-hideKeyboard  10ms
+  ✓ Tap on id: ArrowForwardButton  172ms
+  ✓ Take screenshot step-18-tapOn-ArrowForwardButton  273ms
+  ✓ Tap on id: ExistingUserButton  343ms
+  ✓ Take screenshot step-19-tapOn-ExistingUserButton  198ms
+  ✓ Wait until id: TrackButton is visible  7ms
+  ✓ Take screenshot step-20-extendedWaitUntil-TrackButton  12ms
+  ✓ Press back  71ms
+  ✓ Take screenshot step-21-back  237ms
+  ✓ Assert that id: TrackButton is not visible  7ms
+  ✓ Assert that id: ExistingUserButton is not visible  4ms
+  ✓ Take screenshot step-23-end-assertNotVisible-ExistingUserButton  81ms
+✓ E6 Logout passed in 18.3s
+
+1 passed in 19.4s
