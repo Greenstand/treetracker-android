@@ -20,6 +20,8 @@ import android.content.Intent
 import android.location.LocationManager
 import android.net.Uri
 import android.provider.Settings
+import androidx.activity.compose.LocalActivityResultRegistryOwner
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
@@ -43,6 +45,7 @@ import org.greenstand.android.TreeTracker.models.captureflowdata.CaptureFlowData
 import org.greenstand.android.TreeTracker.models.captureflowdata.CaptureFlowScope
 import org.greenstand.android.TreeTracker.models.captureflowdata.CaptureFlowScopeManager
 import org.greenstand.android.TreeTracker.models.location.LocationDataCapturer
+import org.greenstand.android.TreeTracker.models.requestCaptureCameraPermission
 import org.greenstand.android.TreeTracker.models.setupflow.CaptureSetupData
 import org.greenstand.android.TreeTracker.models.setupflow.CaptureSetupScope
 import org.greenstand.android.TreeTracker.models.setupflow.CaptureSetupScopeManager
@@ -54,6 +57,7 @@ import org.greenstand.android.TreeTracker.navigation.destinations
 import org.greenstand.android.TreeTracker.navigation.orgRepoWith
 import org.greenstand.android.TreeTracker.permissions.PermissionViewModel
 import org.greenstand.android.TreeTracker.uitest.ComposeUiTest
+import org.greenstand.android.TreeTracker.uitest.support.FakeActivityResultRegistry
 import org.greenstand.android.TreeTracker.view.TestTags
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -83,6 +87,7 @@ class PermissionRequestUiTest : ComposeUiTest() {
     private val deviceOrientation = mockk<DeviceOrientation>(relaxed = true)
     private val locationDataCapturer = mockk<LocationDataCapturer>(relaxed = true)
     private val sessionEnded = CountDownLatch(1)
+    private val registry = FakeActivityResultRegistry()
 
     @Before
     fun setUp() {
@@ -152,6 +157,23 @@ class PermissionRequestUiTest : ComposeUiTest() {
         setContent(inspectionMode = false) {
             PermissionRequest(viewModel = viewModel)
         }
+        composeTestRule.waitForIdle()
+    }
+
+    private fun renderCaptureCamera() {
+        setContent(inspectionMode = false) {
+            CompositionLocalProvider(LocalActivityResultRegistryOwner provides registry) {
+                requestCaptureCameraPermission()
+            }
+        }
+        composeTestRule.waitForIdle()
+    }
+
+    private fun denyCamera(canAskAgain: Boolean) {
+        shadowOf(application).denyPermissions(Manifest.permission.CAMERA)
+        shadowOf(application.packageManager)
+            .setShouldShowRequestPermissionRationale(Manifest.permission.CAMERA, canAskAgain)
+        composeTestRule.runOnUiThread { registry.answer(false) }
         composeTestRule.waitForIdle()
     }
 
@@ -272,6 +294,32 @@ class PermissionRequestUiTest : ComposeUiTest() {
 
         assertEquals(listOf(DashboardRoute), backStack.toList())
         assertTrue(CaptureSetupScopeManager.isOpen)
+    }
+
+    @Test
+    fun `cancelling the camera rationale on capture ends the capture session`() {
+        backStack.add(1, AddOrgRoute)
+        renderCaptureCamera()
+        denyCamera(canAskAgain = true)
+        composeTestRule.onNode(hasTestTag(TestTags.CAMERA_RATIONALE_DIALOG)).assertExists()
+
+        clickDialogButton(TestTags.DIALOG_NEGATIVE_BUTTON)
+
+        assertEquals(listOf(DashboardRoute, AddOrgRoute), backStack.toList())
+        assertCaptureSessionEnded("Cancel on the camera rationale")
+    }
+
+    @Test
+    fun `declining the camera settings dialog on capture ends the capture session`() {
+        backStack.add(1, AddOrgRoute)
+        renderCaptureCamera()
+        denyCamera(canAskAgain = false)
+        composeTestRule.onNode(hasTestTag(TestTags.PERMISSION_SETTINGS_DIALOG)).assertExists()
+
+        clickDialogButton(TestTags.DIALOG_NEGATIVE_BUTTON)
+
+        assertEquals(listOf(DashboardRoute, AddOrgRoute), backStack.toList())
+        assertCaptureSessionEnded("Cancel on the camera settings dialog")
     }
 
     private companion object {

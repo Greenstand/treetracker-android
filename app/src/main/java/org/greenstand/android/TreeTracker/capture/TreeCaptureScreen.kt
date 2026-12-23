@@ -59,8 +59,8 @@ import org.greenstand.android.TreeTracker.camera.CameraControl
 import org.greenstand.android.TreeTracker.models.FeatureFlags
 import org.greenstand.android.TreeTracker.models.PermissionRequest
 import org.greenstand.android.TreeTracker.models.captureflowdata.CaptureFlowScopeManager
+import org.greenstand.android.TreeTracker.models.requestCaptureCameraPermission
 import org.greenstand.android.TreeTracker.navigation.LocalNavigator
-import org.greenstand.android.TreeTracker.permissions.requestCameraPermissionIfNeeded
 import org.greenstand.android.TreeTracker.theme.CustomTheme
 import org.greenstand.android.TreeTracker.view.ActionBar
 import org.greenstand.android.TreeTracker.view.AppButtonColors
@@ -93,7 +93,7 @@ fun TreeCaptureScreen(
     cameraControl.isImageScalingEnabled = state.forceImageScaling
     cameraControl.imageScaleHeight = state.imageScalingHeight
 
-    val cameraAllowed = requestCameraPermissionIfNeeded(onCancel = { navigator.throttledPopBackStack() })
+    val cameraAllowed = requestCaptureCameraPermission()
     if (cameraAllowed) PermissionRequest()
 
     HandleUIEvents(viewModel)

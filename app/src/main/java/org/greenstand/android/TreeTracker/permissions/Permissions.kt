@@ -45,10 +45,17 @@ import org.greenstand.android.TreeTracker.R
 import org.greenstand.android.TreeTracker.models.captureflowdata.CaptureFlowScopeManager
 import org.greenstand.android.TreeTracker.permissions.PermissionAction
 import org.greenstand.android.TreeTracker.permissions.PermissionViewModel
+import org.greenstand.android.TreeTracker.permissions.requestCameraPermissionIfNeeded
 import org.greenstand.android.TreeTracker.navigation.LocalNavigator
 import org.greenstand.android.TreeTracker.root.LocalViewModelFactory
 import org.greenstand.android.TreeTracker.view.TestTags
 import org.greenstand.android.TreeTracker.view.dialogs.CustomDialog
+
+@Composable
+fun requestCaptureCameraPermission(): Boolean {
+    val navigator = LocalNavigator.current
+    return requestCameraPermissionIfNeeded(onCancel = { navigator.throttledPopBackStack() })
+}
 
 /**
  * Asks for the location (and activity recognition) the capture screen needs. The camera is asked
