@@ -1,0 +1,65 @@
+▶ B5c Profile exit then two more sessions on sdk gphone64 x86 64
+  ✓ Launch app "org.greenstand.android.TreeTracker.debug"  2.1s
+    ✓ Wait until id: LanguageOption_ENGLISH is visible  2.0s
+    ✓ Tap on id: LanguageOption_ENGLISH  322ms
+    ✓ Tap on id: ArrowForwardButton  258ms
+    ✓ Tap on id: PrivacyPolicyCloseButton  212ms
+    ○ Run flow when "${CREDENTIAL == 'Email'}" is true  9ms
+      ✓ Tap on id: PhoneCredentialButton  1.1s
+      ✓ Tap on id: PhoneField  176ms
+    ✓ Run flow when "${CREDENTIAL != 'Email'}" is true  2.1s
+    ✓ Input text 5551230001  592ms
+    ✓ Hide keyboard  144ms
+    ✓ Tap on id: ArrowForwardButton  118ms
+    ✓ Tap on id: FirstNameField  158ms
+    ✓ Input text Ada  268ms
+    ✓ Tap on id: LastNameField  222ms
+    ✓ Input text Admin  338ms
+    ✓ Hide keyboard  103ms
+    ✓ Tap on id: ArrowForwardButton  187ms
+    ✓ Tap on id: TutorialDoneButton  1.0s
+    ✓ Tap on id: CaptureButton  510ms
+    ✓ Wait until id: ApproveButton is visible  7ms
+    ✓ Tap on id: ApproveButton  135ms
+    ✓ Wait until id: TrackButton is visible  62ms
+  ✓ Run Sign up  21.2s
+    ✓ Tap on id: TrackButton  118ms
+    ✓ Wait until id: UserButton_${WALLET} is visible  8ms
+    ✓ Tap on id: UserButton_5551230001  122ms
+    ✓ Tap on id: ArrowForwardButton  154ms
+    ✓ Wait until id: OrgNameField is visible  8ms
+    ✓ Tap on id: ArrowForwardButton  166ms
+      ✓ Tap on id: TutorialDoneButton  316ms
+    ✓ Run flow when id: TutorialDoneButton is visible  1.3s
+    ✓ Wait until id: CaptureButton is visible  25ms
+  ✓ Run Start capture  5.7s
+  ✓ Tap on id: UserImageButton  181ms
+  ✓ Wait until id: UserButton_5551230001 is visible  9ms
+  ✓ Tap on id: UserButton_5551230001  130ms
+  ✓ Tap on id: ArrowForwardButton  156ms
+  ✓ Wait until id: OrgNameField is visible  8ms
+  ✓ Tap on id: ArrowForwardButton  110ms
+    ✓ Tap on id: TutorialDoneButton  164ms
+  ✓ Run flow when id: TutorialDoneButton is visible  1.2s
+  ✓ Wait until id: CaptureButton is visible  15ms
+  ✓ Tap on id: ArrowBackButton  195ms
+  ✓ Wait until id: TrackButton is visible  7ms
+    ✓ Tap on id: TrackButton  105ms
+    ✓ Wait until id: UserButton_${WALLET} is visible  7ms
+    ✓ Tap on id: UserButton_5551230001  120ms
+    ✓ Tap on id: ArrowForwardButton  187ms
+    ✓ Wait until id: OrgNameField is visible  7ms
+    ✓ Tap on id: ArrowForwardButton  144ms
+    ○ Run flow when id: TutorialDoneButton is visible  7.0s
+    ✓ Wait until id: CaptureButton is visible  27ms
+  ✓ Run Start capture  11.4s
+  ✓ Tap on id: ArrowBackButton  1.1s
+    log: the screen changed without the device reporting it (found by a re-read after 3s of silence); waits on this app may be slower
+  ✗ Wait until id: TrackButton is visible  15.0s
+      Assertion is false: id: TrackButton is visible
+✗ B5c Profile exit then two more sessions failed in 1m8s on sdk gphone64 x86 64
+  Assertion is false: id: TrackButton is visible
+  debug: build/flow-results/validate/before/flows/capture-exit-profile-then-back/tb/B5c_Profile_exit_then_two_more_sessions (log.txt: what tb did, step by step)
+  video: build/flow-results/validate/before/flows/capture-exit-profile-then-back/tb/B5c_Profile_exit_then_two_more_sessions/recording.mp4
+
+0 passed, 1 failed in 1m10s

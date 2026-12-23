@@ -1,0 +1,20 @@
+--------- beginning of crash
+12-23 04:55:54.335  4398  4398 E AndroidRuntime: FATAL EXCEPTION: main
+12-23 04:55:54.335  4398  4398 E AndroidRuntime: Process: org.greenstand.android.TreeTracker.debug, PID: 4398
+12-23 04:55:54.335  4398  4398 E AndroidRuntime: java.lang.IllegalStateException: CaptureFlowScope not open. Call open() before accessing nav.
+12-23 04:55:54.335  4398  4398 E AndroidRuntime: 	at org.greenstand.android.TreeTracker.models.captureflowdata.CaptureFlowScopeManager.getNav(CaptureFlowScope.kt:69)
+12-23 04:55:54.335  4398  4398 E AndroidRuntime: 	at org.greenstand.android.TreeTracker.capture.TreeCaptureScreenKt$TreeCaptureScreen$2$1$1.invokeSuspend(TreeCaptureScreen.kt:111)
+12-23 04:55:54.335  4398  4398 E AndroidRuntime: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+12-23 04:55:54.335  4398  4398 E AndroidRuntime: 	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+12-23 04:55:54.335  4398  4398 E AndroidRuntime: 	at androidx.compose.ui.platform.AndroidUiDispatcher.performTrampolineDispatch(AndroidUiDispatcher.android.kt:79)
+12-23 04:55:54.335  4398  4398 E AndroidRuntime: 	at androidx.compose.ui.platform.AndroidUiDispatcher.access$performTrampolineDispatch(AndroidUiDispatcher.android.kt:41)
+12-23 04:55:54.335  4398  4398 E AndroidRuntime: 	at androidx.compose.ui.platform.AndroidUiDispatcher$dispatchCallback$1.run(AndroidUiDispatcher.android.kt:57)
+12-23 04:55:54.335  4398  4398 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:959)
+12-23 04:55:54.335  4398  4398 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:100)
+12-23 04:55:54.335  4398  4398 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:232)
+12-23 04:55:54.335  4398  4398 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:317)
+12-23 04:55:54.335  4398  4398 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8705)
+12-23 04:55:54.335  4398  4398 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-23 04:55:54.335  4398  4398 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+12-23 04:55:54.335  4398  4398 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+12-23 04:55:54.335  4398  4398 E AndroidRuntime: 	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [androidx.compose.ui.platform.MotionDurationScaleImpl@ffbcff7, androidx.compose.runtime.BroadcastFrameClock@79efe64, StandaloneCoroutine{Cancelling}@58cf8cd, AndroidUiDispatcher@c629582]
