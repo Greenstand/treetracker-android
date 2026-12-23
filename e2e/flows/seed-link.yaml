@@ -1,0 +1,41 @@
+# One debug-only link seeds a fresh install and opens the Dashboard: an org with a session note
+# step, two planters and trees for both. Flows that only need that state open the link instead of
+# signing up through the UI. Parameters: "One link that seeds the app" in e2e/README.md.
+appId: org.greenstand.android.TreeTracker.debug
+name: Seed link
+tags: [seed]
+---
+# clearState wipes the app and launchApp grants its runtime permissions.
+- launchApp:
+    clearState: true
+- stopApp
+- openLink: treetracker-e2e://seed?org=e2e-seed,E2E%20Seed&orgSetup=user-select,session-note&user=Ada,Admin,5551230001&user=Bob,Planter,5551230002&trees=3&trees=5551230002:2
+- extendedWaitUntil:
+    visible: {id: TrackButton}
+    timeout: 30000
+- assertVisible: {id: TreesToSyncCount, text: "5"}
+# A language change recreates the activity that opened the link. It must not seed again.
+- tapOn: {id: TopBarLanguageButton}
+- tapOn: {id: LanguageOption_SWAHILI}
+- tapOn: {id: ArrowForwardButton}
+- extendedWaitUntil:
+    visible: {id: SettingsButton, text: "Mipangilio"}
+    timeout: 30000
+# Reopened, so the count is read again.
+- stopApp
+- openLink: treetracker-e2e://dashboard
+- extendedWaitUntil:
+    visible: {id: TrackButton}
+    timeout: 30000
+- assertVisible: {id: TreesToSyncCount, text: "5"}
+- tapOn: {id: TrackButton}
+- extendedWaitUntil:
+    visible: {id: "UserButton_5551230002"}
+    timeout: 15000
+- assertVisible: {id: "UserButton_5551230001"}
+- tapOn: {id: "UserButton_5551230002"}
+- tapOn: {id: ArrowForwardButton}
+# The seeded org's own setup step.
+- extendedWaitUntil:
+    visible: {id: SessionNoteField}
+    timeout: 15000

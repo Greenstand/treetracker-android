@@ -27,7 +27,8 @@ import kotlin.coroutines.cancellation.CancellationException
  *
  * Navigation 3 restores the back stack, but [CaptureSetupScopeManager] only keeps the setup scope
  * in memory, so the restored step finds it closed. Each step's view model calls [reopenIfClosed]
- * from init and then [loadUser], which also saves the user's id so a later restore can find it.
+ * from init and then [loadUser], which also saves the user's id and the org name typed in an
+ * earlier step, so a later restore can find them.
  * The setup step index needs nothing: `CaptureSetupNavigationController.navForward` re-derives
  * it from the restored back stack.
  */
@@ -61,7 +62,10 @@ class CaptureSetupRestorer(
                 if (runCatching { CaptureSetupScopeManager.getData() }.getOrNull() !== data) {
                     throw CancellationException("The setup scope changed while the setup user reloaded")
                 }
-                saved?.also { data.user = it }
+                saved?.also {
+                    data.user = it
+                    data.organizationName = preferences.getString(SETUP_ORG_NAME_KEY)
+                }
             } else {
                 data.user
             }
@@ -69,12 +73,22 @@ class CaptureSetupRestorer(
             CaptureSetupScopeManager.close()
             return null
         }
-        preferences.edit().putLong(SETUP_USER_ID_KEY, user.id).apply()
+        preferences
+            .edit()
+            .putLong(SETUP_USER_ID_KEY, user.id)
+            .putString(SETUP_ORG_NAME_KEY, data.organizationName)
+            .apply()
         return user
     }
 
     companion object {
         /** The capture setup user, kept on disk so a setup step can be restored after process death. */
         val SETUP_USER_ID_KEY = PrefKeys.SYSTEM_SETTINGS + PrefKey("capture-setup-user-id")
+
+        /**
+         * The org name typed in Add org, or null. Without it a restored setup would start its session
+         * for the current org and send that org link's id.
+         */
+        private val SETUP_ORG_NAME_KEY = PrefKeys.SYSTEM_SETTINGS + PrefKey("capture-setup-org-name")
     }
 }
