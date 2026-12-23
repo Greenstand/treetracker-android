@@ -1,63 +1,43 @@
-# Task 123 - The media check passes without anyone re-saving the PR description
+# Task 123 - Sign-up stuck on the selfie when the camera was denied (#1480)
 
-## Problem
+## Bug
 
-Task 116's skill told agents to save the PR description again after CI had written the
-before/after videos into it, because an edit by the workflow's token does not re-run "Check for
-screenshot & video". On the first PR with a validated flow (#1444) that turned out to destroy the
-videos: a PR description saved from a Claude Code cloud session comes back with its media links
-rewritten (`<img` as `&lt;img`, URLs wrapped in backticks), through the GitHub tools and through
-`gh api` alike. The check then can't go green, and the videos are gone until "Affected flows"
-runs again. It was missed on #1462 because CI rewrote the block after each save there.
+Camera denied at first launch: the selfie screen showed a black preview, the capture button did
+nothing, and the app neither asked again nor said why. Only restarting the app helped.
 
-## Change
+## Cause
 
-- `e2e-affected.yml`, `comment` job: after writing the block it looks up "Check for screenshot &
-  video" on the PR's head commit and, when that is not green, re-runs it (`actions: write`,
-  `checks: read` on that job only).
-- `require-pr-media.yml`:
-  - reads the PR as it is now, through the API, not the event's copy: a re-run gets the first
-    run's event again;
-  - ignores HTML comments, so the template's own hint ("Drag a ... (.mp4 / .mov / .webm) here") is
-    no longer taken for a video;
-  - a description with a line `No validating flow: <why>` passes without a video once a
-    maintainer adds the `no-validating-flow` label. Without the label the check says it is
-    waiting for that decision. (The label keeps the decision with a maintainer, as the skill
-    asks; dropping the label condition is a one-line change if maintainers prefer the statement
-    alone to pass.)
-- `SKILL.md`, the PR template, `docs/testing/ci-flows.md`: the re-save step is gone. The
-  description is written once, up front; nobody writes between the markers; a description that
-  holds CI's media is not saved again from a cloud session; a later edit is followed by a push or
-  a re-run of "Affected flows", which writes the block afresh.
-- Tests, run by "skill tests": `e2e/ci/test_require_pr_media.py` (the check's script under node:
-  empty block, CI's block, a re-run with a stale event, the `No validating flow` cases, the
-  template alone) and a new case in `test_description_block.py` (the re-run is asked for only
-  when the check is completed and not green; a refused re-run is a warning).
+The splash screen asks for every permission once and moves on whatever the answer. The selfie
+screen (`ImageCaptureActivity` → `SelfieScreen`) never checked or requested the camera: CameraX
+just failed to open it.
 
-## What was checked, and what could not be
+## Fix
 
-On a real PR, #1465 (closed; the fix of #1441 replayed onto the code before it, with this task's
-workflows on its base branch):
+`requestCameraPermissionIfNeeded(onCancel)` (`permissions/CameraPermission.kt`) does everything and
+returns whether the camera is allowed:
 
-- "Affected flows" gave the flow the verdict **validated** and wrote both videos into the
-  description. The description was never saved by the session after it was opened, and the
-  `<img src="https://raw.githubusercontent.com/...">` links in it are intact.
-- The `comment` job then **re-ran "Check for screenshot & video" with the workflow's own token**
-  (run 45107108927, attempt 2, started by `github-actions[bot]`).
-- That re-run still failed, and this is the part that can't be shown before merge: GitHub runs
-  `pull_request_target` workflows from the **default branch's** copy of the file, so #1465 ran
-  master's `require-pr-media.yml`, which reads the event's (old) description. The new script,
-  run locally under node against #1465's live description with the event's description as it was
-  at open, passes; against the description as opened it fails. So the two halves are each shown
-  on real data, and the first PR after this merges is the end-to-end check.
+- If the camera is not allowed, it requests it (Android shows its dialog again after one denial).
+- After a denial it shows the camera rationale (Allow asks again) while Android can still ask, or
+  the "open settings" dialog once the denial is final. Cancel calls `onCancel`.
+- Coming back from the app settings asks again, so "Ask every time" there leads to Android's dialog
+  instead of the same "open settings" dialog over and over.
 
-Also not checked: a PR that was opened before this merges keeps master's old check for its
-existing runs; it picks up the new one on its next push or description edit.
+It is the only code that asks for the camera:
 
-## Left for a maintainer
+- Selfie: cancel goes back to the signup form.
+- Splash: asks for the camera first, then for the other permissions together. A denial now shows the
+  dialog right there, on every start while the camera is denied; cancel carries on without it.
+- Tree capture: asks for the camera first, then `PermissionRequest` handles location. Cancel goes
+  back, as before. Allow in the rationale now stays on the capture screen.
 
-- Create the `no-validating-flow` label (or decide the statement alone should pass).
-- Delete `release-proof-117` and `claude/proof-117-replay-1441` (the proof PR's branches; the
-  session's push to delete them was refused), and the `skill-eval/*` branches from task 116.
-- "test and assemble" fails now and then on dependency downloads (429 from Maven Central):
-  `pull_request.yml` has no Gradle cache.
+The selfie and capture screens show the CameraX preview only when it returns true, so the camera
+binds when the permission arrives later.
+
+## Tests
+
+- `CameraPermissionUiTest`: the function with Android's answers faked.
+- `SelfieScreenUiTest`, `SplashUiTest`: cancel leaves the selfie / carries on with startup.
+- Validating flows `sad-selfie-camera-denied` (selfie) and `sad-camera-settings-ask-again` (splash,
+  through Android's settings).
+- `sad-camera-denied` and `sad-camera-rationale-next` (capture) now also cancel the splash's dialog;
+  the latter also allows the camera on the capture screen and takes a photo.
