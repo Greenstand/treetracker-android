@@ -1,0 +1,123 @@
+   0.000s tb 0.6.3: "C1 Session note setup step" (/home/runner/work/treetracker-android/treetracker-android/e2e/flows/.ci-org-session-note.yaml)
+   0.000s device: android sdk gphone64 x86 64 (emulator-5554)
+   0.203s recording the screen to recording.mp4
+   0.203s ▶ Launch app "org.greenstand.android.TreeTracker.debug"  (.ci-org-session-note.yaml:6)
+   2.022s ✓ Launch app "org.greenstand.android.TreeTracker.debug"  1818 ms
+   2.022s ▶ Run Org capture setup  (.ci-org-session-note.yaml:7)
+   2.022s   ▶ Wait until id: TrackButton is visible  (org-capture-setup.yaml:7)
+   2.434s     snapshot history: screen context changed; discarding 1 snapshots
+   4.063s     snapshot history: screen context changed; discarding 1 snapshots
+   4.063s     found id: TrackButton: View #TrackButton [20,473][300,606], after 2041 ms and 3 reads
+   4.063s   ✓ Wait until id: TrackButton is visible  2041 ms
+   4.063s   ▶ Tap on id: TrackButton  (org-capture-setup.yaml:10)
+   4.115s     found id: TrackButton: View #TrackButton [20,473][300,606]
+   4.208s     waited 92 ms for a still screen
+   4.265s     found id: TrackButton: View #TrackButton [20,473][300,606]
+   4.413s     tap at (160, 539): the screen changed (sent in 20 ms, waited 121 ms)
+   4.413s   ✓ Tap on id: TrackButton  350 ms
+   4.413s     --annotate: holding the screen 850ms for the recording
+   5.266s   ▶ Wait until id: UserButton_5551230001 is visible  (org-capture-setup.yaml:11)
+   5.282s     snapshot history: screen context changed; discarding 1 snapshots
+   5.282s     found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+   5.282s   ✓ Wait until id: UserButton_5551230001 is visible  15 ms
+   5.282s   ▶ Tap on id: UserButton_5551230001  (org-capture-setup.yaml:14)
+   5.283s     found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+   5.338s     found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+   5.391s     found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+   5.510s     tap at (84, 177): the screen changed (sent in 7 ms, waited 109 ms)
+   5.511s   ✓ Tap on id: UserButton_5551230001  228 ms
+   5.511s     --annotate: holding the screen 880ms for the recording
+   6.391s   ▶ Tap on id: ArrowForwardButton  (org-capture-setup.yaml:15)
+   6.405s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+   6.456s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+   6.506s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+   6.640s     tap at (264, 572): the screen changed (sent in 6 ms, waited 124 ms)
+   6.640s   ✓ Tap on id: ArrowForwardButton  248 ms
+   6.640s     --annotate: holding the screen 870ms for the recording
+   7.507s ✓ Run Org capture setup  5484 ms
+   7.507s ▶ Assert that id: SessionNoteField is visible  (.ci-org-session-note.yaml:9)
+   7.517s   snapshot history: screen context changed; discarding 2 snapshots
+   7.517s   found id: SessionNoteField: EditText #SessionNoteField [12,132][308,516]
+   7.517s ✓ Assert that id: SessionNoteField is visible  10 ms
+   7.517s ▶ Tap on id: SessionNoteField  (.ci-org-session-note.yaml:10)
+   7.517s   found id: SessionNoteField: EditText #SessionNoteField [12,132][308,516]
+   7.566s   found id: SessionNoteField: EditText #SessionNoteField [12,132][308,516]
+   7.615s   found id: SessionNoteField: EditText #SessionNoteField [12,132][308,516]
+   7.737s   tap at (160, 324): the screen changed (sent in 26 ms, waited 92 ms)
+   7.737s ✓ Tap on id: SessionNoteField  220 ms
+   7.737s   --annotate: holding the screen 880ms for the recording
+   8.618s ▶ Input text Planting day at the school  (.ci-org-session-note.yaml:11)
+   8.759s   waited 141 ms for the last action's change to settle
+   8.759s   typing 26 characters
+   9.476s   typed with device verification: the screen changed (sent in 593 ms, waited 114 ms)
+   9.476s ✓ Input text Planting day at the school  858 ms
+   9.476s   --annotate: holding the screen 140ms for the recording
+   9.618s ▶ Assert that "Planting day at the school", id: SessionNoteField is visible  (.ci-org-session-note.yaml:12)
+   9.700s   snapshot history: screen context changed; discarding 1 snapshots
+   9.700s   found "Planting day at the school", id: SessionNoteField: EditText "Planting day at the school" #SessionNoteField [12,132][308,516]
+   9.700s ✓ Assert that "Planting day at the school", id: SessionNoteField is visible  81 ms
+   9.700s ▶ Hide keyboard  (.ci-org-session-note.yaml:13)
+   9.764s   snapshot history: screen context changed; discarding 1 snapshots
+   9.764s ✓ Hide keyboard  63 ms
+   9.764s   --annotate: holding the screen 940ms for the recording
+  10.700s ▶ Tap on id: ArrowForwardButton  (.ci-org-session-note.yaml:14)
+  10.701s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  10.750s   found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  10.830s   tap at (264, 572): the screen changed (sent in 7 ms, waited 71 ms)
+  10.831s ✓ Tap on id: ArrowForwardButton  130 ms
+  10.831s   --annotate: holding the screen 920ms for the recording
+  11.750s ▶ Run flow when id: TutorialDoneButton is visible  (.ci-org-session-note.yaml:15)
+  12.141s   snapshot history: screen context changed; discarding 1 snapshots
+  13.641s   no change reported by the device for 1.5s while looking for id: TutorialDoneButton: reading the screen again
+  17.489s   no change reported by the device for 1.5s while looking for id: TutorialDoneButton: reading the screen again
+  18.751s   deadline reached 1.244s after the last read: reading the screen once more
+  18.795s   not found: id: TutorialDoneButton, after 7041 ms and 6 reads (screen: org.greenstand.android.TreeTracker.debug, 65 elements, allowed 6.996s)
+  18.795s   condition not met (id: TutorialDoneButton is visible): skipped
+  18.795s ○ Run flow when id: TutorialDoneButton is visible  7044 ms
+  18.795s ▶ Wait until id: CaptureButton is visible  (.ci-org-session-note.yaml:19)
+  18.813s   found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  18.813s ✓ Wait until id: CaptureButton is visible  17 ms
+  18.813s ▶ Tap on id: CaptureButton  (.ci-org-session-note.yaml:22)
+  18.813s   found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  18.878s   found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  18.919s   tap at (160, 572): the screen changed (sent in 8 ms, waited 26 ms)
+  18.919s ✓ Tap on id: CaptureButton  105 ms
+  18.919s   --annotate: holding the screen 960ms for the recording
+  19.879s ▶ Wait until id: ApproveButton is visible  (.ci-org-session-note.yaml:23)
+  19.895s   snapshot history: screen context changed; discarding 2 snapshots
+  21.396s   no change reported by the device for 1.5s while looking for id: ApproveButton: reading the screen again
+  24.421s   no change reported by the device for 3s while looking for id: ApproveButton: reading the screen again
+  26.263s   snapshot history: screen context changed; discarding 1 snapshots
+  26.263s   found id: ApproveButton: View #ApproveButton [130,544][190,604], after 6384 ms and 4 reads
+  26.263s ✓ Wait until id: ApproveButton is visible  6384 ms
+  26.263s ▶ Tap on id: ApproveButton  (.ci-org-session-note.yaml:26)
+  26.264s   found id: ApproveButton: View #ApproveButton [130,544][190,604]
+  26.313s   found id: ApproveButton: View #ApproveButton [130,544][190,604]
+  26.361s   found id: ApproveButton: View #ApproveButton [130,544][190,604]
+  26.418s   tap at (160, 574): the screen changed (sent in 5 ms, waited 49 ms)
+  26.419s ✓ Tap on id: ApproveButton  155 ms
+  26.419s   --annotate: holding the screen 940ms for the recording
+  27.362s ▶ Wait until id: CaptureButton is visible  (.ci-org-session-note.yaml:27)
+  27.392s   snapshot history: screen context changed; discarding 1 snapshots
+  27.392s   found id: CaptureButton: View #CaptureButton [125,537][195,607]
+  27.392s ✓ Wait until id: CaptureButton is visible  30 ms
+  27.392s ▶ Tap on id: ArrowBackButton  (.ci-org-session-note.yaml:30)
+  27.991s   waited 598 ms for the last action's change to settle
+  28.033s   found id: ArrowBackButton: View #ArrowBackButton [25,541][87,603]
+  28.096s   found id: ArrowBackButton: View #ArrowBackButton [25,541][87,603]
+  28.161s   found id: ArrowBackButton: View #ArrowBackButton [25,541][87,603]
+  28.198s   tap at (56, 572): the screen changed (sent in 11 ms, waited 23 ms)
+  28.198s ✓ Tap on id: ArrowBackButton  805 ms
+  28.198s   --annotate: holding the screen 960ms for the recording
+  29.161s ▶ Wait until id: TrackButton is visible  (.ci-org-session-note.yaml:31)
+  29.171s   snapshot history: screen context changed; discarding 1 snapshots
+  29.171s   found id: TrackButton: View #TrackButton [20,473][300,606]
+  29.171s ✓ Wait until id: TrackButton is visible  9 ms
+  29.171s ▶ Assert that "3", id: TreesToSyncCount is visible  (.ci-org-session-note.yaml:34)
+  29.183s   found "3", id: TreesToSyncCount: TextView "3" #TreesToSyncCount [82,233][91,300]
+  29.183s ✓ Assert that "3", id: TreesToSyncCount is visible  12 ms
+  29.183s ▶ Take screenshot step-17-end-assertVisible-TreesToSyncCount  (.ci-org-session-note.yaml:35)
+  29.314s ✓ Take screenshot step-17-end-assertVisible-TreesToSyncCount  130 ms
+  29.682s --annotate: recording.mp4 is in sync (its frame times say so, within -54 ms)
+  31.060s --annotate: drew 21 captions and 8 touches on recording.mp4 in 1378 ms
+  31.060s PASSED in 31.06s
