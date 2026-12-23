@@ -1,0 +1,74 @@
+   0.000s tb 0.6.3: "Org App Link keeps a stored org's config" (/home/runner/work/treetracker-android/treetracker-android/e2e/flows/.ci-org-app-link-stored.yaml)
+   0.000s device: android sdk gphone64 x86 64 (emulator-5554)
+   0.366s recording the screen to recording.mp4
+   0.366s ▶ Stop app "org.greenstand.android.TreeTracker.debug"  (.ci-org-app-link-stored.yaml:12)
+   0.516s ✓ Stop app "org.greenstand.android.TreeTracker.debug"  150 ms
+   0.516s   --annotate: holding the screen 850ms for the recording
+   1.367s ▶ Set permissions  (.ci-org-app-link-stored.yaml:13)
+   1.475s ✓ Set permissions  107 ms
+   1.475s ▶ Open https://app.treetracker.org/?org_name=Stored%20Trees&org_id=e2e-app-link-stored  (.ci-org-app-link-stored.yaml:14)
+   4.070s ✓ Open https://app.treetracker.org/?org_name=Stored%20Trees&org_id=e2e-app-link-stored  2595 ms
+   4.070s ▶ Wait until id: TrackButton is visible  (.ci-org-app-link-stored.yaml:17)
+   6.567s   snapshot history: screen context changed; discarding 1 snapshots
+   6.567s   found id: TrackButton: View #TrackButton [20,473][300,606], after 2496 ms and 3 reads
+   6.567s ✓ Wait until id: TrackButton is visible  2496 ms
+   6.567s ▶ Long press on id: TopBarLogo  (.ci-org-app-link-stored.yaml:20)
+   6.614s   found id: TopBarLogo: ImageView "Treetracker icon" #TopBarLogo [125,43][195,93]
+   6.694s   waited 80 ms for a still screen
+   6.717s   found id: TopBarLogo: ImageView "Treetracker icon" #TopBarLogo [125,43][195,93]
+   9.747s   long press at (160, 68): the screen changed (sent in 3024 ms, waited 0 ms)
+   9.747s ✓ Long press on id: TopBarLogo  3179 ms
+   9.747s ▶ Assert that "e2e-app-link-stored", id: CurrentOrgId is visible  (.ci-org-app-link-stored.yaml:21)
+   9.764s   snapshot history: screen context changed; discarding 1 snapshots
+   9.765s   found "e2e-app-link-stored", id: CurrentOrgId: TextView "e2e-app-link-stored" #CurrentOrgId [150,76][304,100]
+   9.765s ✓ Assert that "e2e-app-link-stored", id: CurrentOrgId is visible  17 ms
+   9.765s ▶ Assert that "Stored Trees", id: CurrentOrgName is visible  (.ci-org-app-link-stored.yaml:22)
+   9.780s   found "Stored Trees", id: CurrentOrgName: TextView "Stored Trees" #CurrentOrgName [204,116][304,140]
+   9.780s ✓ Assert that "Stored Trees", id: CurrentOrgName is visible  15 ms
+   9.780s ▶ Press back  (.ci-org-app-link-stored.yaml:23)
+   9.870s   the screen changed (sent in 12 ms, waited 73 ms)
+   9.870s ✓ Press back  89 ms
+   9.870s   --annotate: holding the screen 910ms for the recording
+  10.781s ▶ Run Org capture setup  (.ci-org-app-link-stored.yaml:24)
+  10.782s   ▶ Wait until id: TrackButton is visible  (org-capture-setup.yaml:7)
+  10.797s     found id: TrackButton: View #TrackButton [20,473][300,606]
+  10.797s   ✓ Wait until id: TrackButton is visible  14 ms
+  10.797s   ▶ Tap on id: TrackButton  (org-capture-setup.yaml:10)
+  10.797s     found id: TrackButton: View #TrackButton [20,473][300,606]
+  10.852s     found id: TrackButton: View #TrackButton [20,473][300,606]
+  11.007s     tap at (160, 539): the screen changed (sent in 11 ms, waited 137 ms)
+  11.007s   ✓ Tap on id: TrackButton  209 ms
+  11.007s     --annotate: holding the screen 850ms for the recording
+  11.853s   ▶ Wait until id: UserButton_5551230001 is visible  (org-capture-setup.yaml:11)
+  11.866s     snapshot history: screen context changed; discarding 1 snapshots
+  11.866s     found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  11.866s   ✓ Wait until id: UserButton_5551230001 is visible  12 ms
+  11.866s   ▶ Tap on id: UserButton_5551230001  (org-capture-setup.yaml:14)
+  11.868s     found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  11.920s     found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  11.974s     found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  12.108s     tap at (84, 177): the screen changed (sent in 6 ms, waited 121 ms)
+  12.108s   ✓ Tap on id: UserButton_5551230001  242 ms
+  12.108s     --annotate: holding the screen 870ms for the recording
+  12.975s   ▶ Tap on id: ArrowForwardButton  (org-capture-setup.yaml:15)
+  12.992s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  13.044s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  13.098s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  13.214s     tap at (264, 572): the screen changed (sent in 7 ms, waited 99 ms)
+  13.214s   ✓ Tap on id: ArrowForwardButton  238 ms
+  13.214s     --annotate: holding the screen 880ms for the recording
+  14.098s ✓ Run Org capture setup  3317 ms
+  14.098s ▶ Wait until id: SessionNoteField is visible  (.ci-org-app-link-stored.yaml:26)
+  15.544s   snapshot history: screen context changed; discarding 2 snapshots
+  17.044s   no change reported by the device for 1.5s while looking for id: SessionNoteField: reading the screen again
+  20.049s   no change reported by the device for 1.5s while looking for id: SessionNoteField: reading the screen again
+  23.088s   no change reported by the device for 3s while looking for id: SessionNoteField: reading the screen again
+  26.121s   no change reported by the device for 3s while looking for id: SessionNoteField: reading the screen again
+  28.437s   no change reported by the device for 1.5s while looking for id: SessionNoteField: reading the screen again
+  29.099s   deadline reached 626ms after the last read: reading the screen once more
+  29.143s   not found: id: SessionNoteField, after 15044 ms and 10 reads (screen: org.greenstand.android.TreeTracker.debug, 65 elements, allowed 15s)
+  29.143s ✗ Wait until id: SessionNoteField is visible  15044 ms: Assertion is false: id: SessionNoteField is visible
+  29.459s --annotate: recording.mp4 is in sync (its frame times say so, within -73 ms)
+  31.356s --annotate: drew 14 captions and 4 touches on recording.mp4 in 1896 ms
+  31.622s FAILED in 31.356s: Assertion is false: id: SessionNoteField is visible
+  31.622s the screen at the failure: screen*.txt, screenshot*.png, hierarchy*.json in this folder

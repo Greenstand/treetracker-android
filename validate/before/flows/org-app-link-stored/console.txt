@@ -1,0 +1,23 @@
+▶ Org App Link keeps a stored org's config on sdk gphone64 x86 64
+  ✓ Stop app "org.greenstand.android.TreeTracker.debug"  150ms
+  ✓ Set permissions  107ms
+  ✓ Open https://app.treetracker.org/?org_name=Stored%20Trees&org_id=e2e-app-link-stored  2.6s
+  ✓ Wait until id: TrackButton is visible  2.5s
+  ✓ Long press on id: TopBarLogo  3.2s
+  ✓ Assert that "e2e-app-link-stored", id: CurrentOrgId is visible  17ms
+  ✓ Assert that "Stored Trees", id: CurrentOrgName is visible  15ms
+  ✓ Press back  89ms
+    ✓ Wait until id: TrackButton is visible  14ms
+    ✓ Tap on id: TrackButton  209ms
+    ✓ Wait until id: UserButton_5551230001 is visible  12ms
+    ✓ Tap on id: UserButton_5551230001  242ms
+    ✓ Tap on id: ArrowForwardButton  238ms
+  ✓ Run Org capture setup  3.3s
+  ✗ Wait until id: SessionNoteField is visible  15.0s
+      Assertion is false: id: SessionNoteField is visible
+✗ Org App Link keeps a stored org's config failed in 31.4s on sdk gphone64 x86 64
+  Assertion is false: id: SessionNoteField is visible
+  debug: build/flow-results/validate/before/flows/org-app-link-stored/tb/Org_App_Link_keeps_a_stored_org_s_config (log.txt: what tb did, step by step)
+  video: build/flow-results/validate/before/flows/org-app-link-stored/tb/Org_App_Link_keeps_a_stored_org_s_config/recording.mp4
+
+0 passed, 1 failed in 33.8s

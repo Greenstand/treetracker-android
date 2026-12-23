@@ -1,0 +1,70 @@
+   0.000s tb 0.6.3: "Org App Link keeps a stored org's config" (/home/runner/work/treetracker-android/treetracker-android/e2e/flows/.ci-org-app-link-stored.yaml)
+   0.000s device: android sdk gphone64 x86 64 (emulator-5554)
+   0.193s recording the screen to recording.mp4
+   0.194s ▶ Stop app "org.greenstand.android.TreeTracker.debug"  (.ci-org-app-link-stored.yaml:12)
+   0.316s ✓ Stop app "org.greenstand.android.TreeTracker.debug"  122 ms
+   0.316s   --annotate: holding the screen 880ms for the recording
+   1.194s ▶ Set permissions  (.ci-org-app-link-stored.yaml:13)
+   1.233s ✓ Set permissions  38 ms
+   1.233s ▶ Open https://app.treetracker.org/?org_name=Stored%20Trees&org_id=e2e-app-link-stored  (.ci-org-app-link-stored.yaml:14)
+   3.673s ✓ Open https://app.treetracker.org/?org_name=Stored%20Trees&org_id=e2e-app-link-stored  2440 ms
+   3.673s ▶ Wait until id: TrackButton is visible  (.ci-org-app-link-stored.yaml:17)
+   5.953s   snapshot history: screen context changed; discarding 1 snapshots
+   5.954s   found id: TrackButton: View #TrackButton [20,473][300,606], after 2280 ms and 3 reads
+   5.954s ✓ Wait until id: TrackButton is visible  2280 ms
+   5.954s ▶ Long press on id: TopBarLogo  (.ci-org-app-link-stored.yaml:20)
+   6.005s   found id: TopBarLogo: ImageView "Treetracker icon" #TopBarLogo [125,43][195,93]
+   6.075s   waited 70 ms for a still screen
+   6.157s   found id: TopBarLogo: ImageView "Treetracker icon" #TopBarLogo [125,43][195,93]
+   6.157s   it was moving: at rest after 81 ms at [125,43][195,93]
+   9.201s   long press at (160, 68): the screen changed (sent in 3039 ms, waited 0 ms)
+   9.201s ✓ Long press on id: TopBarLogo  3247 ms
+   9.201s ▶ Assert that "e2e-app-link-stored", id: CurrentOrgId is visible  (.ci-org-app-link-stored.yaml:21)
+   9.225s   snapshot history: screen context changed; discarding 1 snapshots
+   9.225s   found "e2e-app-link-stored", id: CurrentOrgId: TextView "e2e-app-link-stored" #CurrentOrgId [150,76][304,100]
+   9.225s ✓ Assert that "e2e-app-link-stored", id: CurrentOrgId is visible  24 ms
+   9.225s ▶ Assert that "Stored Trees", id: CurrentOrgName is visible  (.ci-org-app-link-stored.yaml:22)
+   9.247s   found "Stored Trees", id: CurrentOrgName: TextView "Stored Trees" #CurrentOrgName [204,116][304,140]
+   9.247s ✓ Assert that "Stored Trees", id: CurrentOrgName is visible  21 ms
+   9.247s ▶ Press back  (.ci-org-app-link-stored.yaml:23)
+   9.335s   the screen changed (sent in 3 ms, waited 76 ms)
+   9.335s ✓ Press back  87 ms
+   9.335s   --annotate: holding the screen 910ms for the recording
+  10.248s ▶ Run Org capture setup  (.ci-org-app-link-stored.yaml:24)
+  10.249s   ▶ Wait until id: TrackButton is visible  (org-capture-setup.yaml:7)
+  10.263s     found id: TrackButton: View #TrackButton [20,473][300,606]
+  10.263s   ✓ Wait until id: TrackButton is visible  14 ms
+  10.263s   ▶ Tap on id: TrackButton  (org-capture-setup.yaml:10)
+  10.263s     found id: TrackButton: View #TrackButton [20,473][300,606]
+  10.323s     found id: TrackButton: View #TrackButton [20,473][300,606]
+  10.468s     tap at (160, 539): the screen changed (sent in 11 ms, waited 129 ms)
+  10.468s   ✓ Tap on id: TrackButton  205 ms
+  10.468s     --annotate: holding the screen 850ms for the recording
+  11.323s   ▶ Wait until id: UserButton_5551230001 is visible  (org-capture-setup.yaml:11)
+  11.338s     snapshot history: screen context changed; discarding 1 snapshots
+  11.338s     found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  11.338s   ✓ Wait until id: UserButton_5551230001 is visible  15 ms
+  11.338s   ▶ Tap on id: UserButton_5551230001  (org-capture-setup.yaml:14)
+  11.340s     found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  11.396s     found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  11.451s     found id: UserButton_5551230001: View #UserButton_5551230001 [16,42][152,312]
+  11.493s     tap at (84, 177): the screen changed (sent in 11 ms, waited 23 ms)
+  11.493s   ✓ Tap on id: UserButton_5551230001  154 ms
+  11.493s     --annotate: holding the screen 960ms for the recording
+  12.451s   ▶ Tap on id: ArrowForwardButton  (org-capture-setup.yaml:15)
+  12.470s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  12.526s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  12.579s     found id: ArrowForwardButton: View #ArrowForwardButton [233,541][295,603]
+  12.648s     tap at (264, 572): the screen changed (sent in 7 ms, waited 58 ms)
+  12.648s   ✓ Tap on id: ArrowForwardButton  196 ms
+  12.648s     --annotate: holding the screen 930ms for the recording
+  13.579s ✓ Run Org capture setup  3331 ms
+  13.579s ▶ Wait until id: SessionNoteField is visible  (.ci-org-app-link-stored.yaml:26)
+  13.594s   snapshot history: screen context changed; discarding 2 snapshots
+  13.594s   found id: SessionNoteField: EditText #SessionNoteField [12,132][308,516]
+  13.594s ✓ Wait until id: SessionNoteField is visible  14 ms
+  13.594s ▶ Take screenshot step-10-end-extendedWaitUntil-SessionNoteField  (.ci-org-app-link-stored.yaml:29)
+  13.769s ✓ Take screenshot step-10-end-extendedWaitUntil-SessionNoteField  175 ms
+  14.226s --annotate: recording.mp4 is in sync (its frame times say so, within -51 ms)
+  14.722s --annotate: drew 15 captions and 4 touches on recording.mp4 in 496 ms
+  14.722s PASSED in 14.722s

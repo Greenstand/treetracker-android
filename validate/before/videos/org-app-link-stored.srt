@@ -1,0 +1,56 @@
+1
+00:00:00,000 --> 00:00:01,001
+Stop app "org.greenstand.android.TreeTracker.debug"
+
+2
+00:00:01,001 --> 00:00:01,108
+Set permissions
+
+3
+00:00:01,108 --> 00:00:03,704
+Open https://app.treetracker.org/?org_name=Stored%20Trees&org_id=e2e-app-link-stored
+
+4
+00:00:03,704 --> 00:00:06,201
+Wait until id: TrackButton is visible
+
+5
+00:00:06,201 --> 00:00:09,380
+Long press on id: TopBarLogo
+
+6
+00:00:09,380 --> 00:00:09,398
+Assert that "e2e-app-link-stored", id: CurrentOrgId is visible
+
+7
+00:00:09,398 --> 00:00:09,414
+Assert that "Stored Trees", id: CurrentOrgName is visible
+
+8
+00:00:09,414 --> 00:00:10,416
+Press back
+
+9
+00:00:10,416 --> 00:00:10,430
+Wait until id: TrackButton is visible
+
+10
+00:00:10,430 --> 00:00:11,487
+Tap on id: TrackButton
+
+11
+00:00:11,487 --> 00:00:11,499
+Wait until id: UserButton_5551230001 is visible
+
+12
+00:00:11,499 --> 00:00:12,608
+Tap on id: UserButton_5551230001
+
+13
+00:00:12,608 --> 00:00:13,732
+Tap on id: ArrowForwardButton
+
+14
+00:00:13,732 --> 00:00:28,776
+Failed: Wait until id: SessionNoteField is visible — Assertion is false: id: SessionNoteField is visible
+
