@@ -282,6 +282,24 @@ The 4 are again the files this branch changes on purpose. `ktlintFormat` and `kt
 and Maven Central refused the detekt jars on every attempt. They were left to CI. The removed
 comments' text is in `removed-in-merge-of-1484.tsv`.
 
+## Second merge of master on 23 Dec
+
+While the merge above was being made, master gained #1487 (the typed org kept when setup is
+restored) and #1486 (a debug-only seed link for e2e). They conflicted in `E2eActivity.kt`,
+`CaptureSetupRestorer.kt` and `CaptureSetupProcessDeathTest.kt`. Master's version of each was
+taken whole, then `strip --keep-headers` and `ktlintFormat` (37 comments went, in 7 files).
+
+```
+$ docs/tasks/task_122/tools/kotlin-comments.sh verify origin/master
+verified 523 files, 414061 significant tokens, 4 failures
+$ docs/tasks/task_122/tools/kotlin-comments.sh check --keep-headers
+0 comments in 523 files
+```
+
+The 4 are again the files this branch changes on purpose. `ktlintCheck` passes. `detekt` and the
+unit tests were again not run locally, for the same reason, and left to CI. The removed
+comments' text is in `removed-in-merge-of-1487-1486.tsv`.
+
 ## Compiled code: master against this branch (3 Dec)
 
 The end-to-end job failed on its first attempt three times on this PR (E10 once, an H2 camera

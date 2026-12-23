@@ -17,6 +17,7 @@ package org.greenstand.android.TreeTracker.e2e
 
 import android.net.Uri
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -54,12 +55,15 @@ import timber.log.Timber
 import java.io.File
 
 class E2eActivity : AppCompatActivity() {
+    private var dataAdded = false
+
     @OptIn(ExperimentalComposeApi::class)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        dataAdded = savedInstanceState?.getBoolean(DATA_ADDED_KEY) ?: false
         enableEdgeToEdge()
         val uri = intent.data
-        if (uri?.scheme != "treetracker-e2e" || uri.host !in setOf("setup", "dashboard", "dev-options", "capture")) {
+        if (uri?.scheme != "treetracker-e2e" || uri.host !in setOf("setup", "seed", "dashboard", "dev-options", "capture")) {
             finish()
             return
         }
@@ -77,12 +81,28 @@ class E2eActivity : AppCompatActivity() {
                     return@launch
                 }
 
+                val seed =
+                    if (uri.host == "seed") {
+                        if (BuildConfig.BUILD_TYPE != "debug") {
+                            Timber.w("Ignoring treetracker-e2e://seed outside debug builds")
+                            finish()
+                            return@launch
+                        }
+                        E2eSeed.parse(uri::getQueryParameters)
+                    } else {
+                        null
+                    }
                 withContext(Dispatchers.IO) {
+                    if (seed != null && !dataAdded) {
+                        E2eSeeder(get(), get(), AgentAccountCreator(get(), get()), treeCapturer()).seed(seed)
+                        File(filesDir, SETUP_RESULT).writeText("ready")
+                    }
                     get<OrgRepo>().ensureInitialized()
                     get<DeviceConfigUpdater>().saveLatestConfig()
                     checkNotNull(get<UserRepo>().getPowerUser()) { "Run e2e/setup-device.sh first" }
-                    testParameter(uri, "trees")?.let { seedTrees(it.toInt()) }
+                    if (seed == null && !dataAdded) testParameter(uri, "trees")?.let { seedTrees(it.toInt()) }
                 }
+                dataAdded = true
                 testParameter(uri, "storage")?.let {
                     FakeObjectStorage.install(ObjectStorageClient.instance(), it, uri.getQueryParameter("delayMs")?.toLong())
                 }
@@ -91,7 +111,7 @@ class E2eActivity : AppCompatActivity() {
                     FeatureFlags.releaseSyncChecks = true
                 }
                 val routes =
-                    when (uri.host) {
+                    when (seed?.screen ?: uri.host) {
                         "dev-options" -> listOf(DashboardRoute, DevOptionsRoute)
                         "capture" -> captureBackStack()
                         else -> listOf(DashboardRoute)
@@ -105,7 +125,8 @@ class E2eActivity : AppCompatActivity() {
                 throw e
             } catch (e: Exception) {
                 Timber.e(e, "E2E link failed")
-                if (uri.host == "setup") {
+                Toast.makeText(this@E2eActivity, "E2E link failed: ${e.message}", Toast.LENGTH_LONG).show()
+                if (uri.host == "setup" || uri.host == "seed") {
                     withContext(Dispatchers.IO) {
                         File(filesDir, SETUP_RESULT).writeText("error: ${e.message}")
                     }
@@ -113,6 +134,11 @@ class E2eActivity : AppCompatActivity() {
                 finish()
             }
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(DATA_ADDED_KEY, dataAdded)
     }
 
     private fun testParameter(
@@ -159,5 +185,6 @@ class E2eActivity : AppCompatActivity() {
 
     companion object {
         const val SETUP_RESULT = "e2e-setup-result.txt"
+        private const val DATA_ADDED_KEY = "data-added"
     }
 }

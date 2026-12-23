@@ -52,6 +52,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import java.io.File
+import java.util.Collections
 import java.util.UUID
 
 @RunWith(RobolectricTestRunner::class)
@@ -69,7 +70,8 @@ class TreeCaptureUploadIntegrationTest : InMemoryDatabaseTest() {
     private val capturedAt = Instant.parse("2024-05-06T07:08:09Z")
 
     private val uploadedBundles = mutableListOf<Pair<String, String>>()
-    private val uploadedImages = mutableListOf<String>()
+
+    private val uploadedImages: MutableList<String> = Collections.synchronizedList(mutableListOf())
     private val failingImages = mutableSetOf<String>()
     private val storageClient: ObjectStorageClient = mockk()
 
