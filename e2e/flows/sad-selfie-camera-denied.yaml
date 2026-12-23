@@ -1,0 +1,56 @@
+# H1b (#1480): camera denied at first launch. A fresh install asks for its permissions on the
+# splash screen; the user allows everything but the camera. Signup must still be possible: the
+# selfie screen asks for the camera again, and once it is allowed the selfie works. It used to show
+# a black preview and a capture button that did nothing, with no dialog and no message.
+appId: org.greenstand.android.TreeTracker.debug
+name: H1b Camera denied at first launch, selfie asks again
+tags: [sad-path, signup]
+---
+- launchApp:
+    clearState: true
+    permissions: {location: allow, notifications: allow, camera: deny}
+# The camera is left unanswered, so Android asks for it: deny it in the system dialog.
+- extendedWaitUntil:
+    visible: {id: permission_deny_button}
+    timeout: 15000
+- tapOn: {id: permission_deny_button}
+# The splash explains why the camera is needed; carry on without it.
+- runFlow:
+    when: {visible: {id: CameraRationaleDialog}}
+    commands:
+      - tapOn: {id: DialogNegativeButton}
+# Physical activity may be asked for next; allow it.
+- runFlow:
+    when: {visible: {id: permission_allow_button}}
+    commands:
+      - tapOn: {id: permission_allow_button}
+- extendedWaitUntil:
+    visible: {id: LanguageOption_ENGLISH}
+    timeout: 30000
+- tapOn: {id: LanguageOption_ENGLISH}
+- tapOn: {id: ArrowForwardButton}
+- tapOn: {id: PrivacyPolicyCloseButton}
+- tapOn: {id: PhoneField}
+- inputText: "5551230001"
+- hideKeyboard
+- tapOn: {id: ArrowForwardButton}
+- tapOn: {id: FirstNameField}
+- inputText: Ada
+- tapOn: {id: LastNameField}
+- inputText: Admin
+- hideKeyboard
+- tapOn: {id: ArrowForwardButton}
+# The selfie screen asks for the camera again: allow it this time.
+- extendedWaitUntil:
+    visible: {id: "permission_allow_foreground_only_button|permission_allow_button"}
+    timeout: 15000
+- tapOn: {id: "permission_allow_foreground_only_button|permission_allow_button"}
+- tapOn: {id: TutorialDoneButton}
+- tapOn: {id: CaptureButton}
+- extendedWaitUntil:
+    visible: {id: ApproveButton}
+    timeout: 15000
+- tapOn: {id: ApproveButton}
+- extendedWaitUntil:
+    visible: {id: TrackButton}
+    timeout: 15000

@@ -17,6 +17,9 @@ tags: [sad-path]
     visible: {id: permission_deny_button}
     timeout: 15000
 - tapOn: {id: permission_deny_button}
+# The splash explains why the camera is needed; carry on without it.
+- assertVisible: {id: CameraRationaleDialog}
+- tapOn: {id: DialogNegativeButton}
 - extendedWaitUntil:
     visible: {id: TrackButton}
     timeout: 15000
@@ -28,10 +31,18 @@ tags: [sad-path]
     visible: {id: permission_deny_and_dont_ask_again_button}
     timeout: 15000
 - back
-- tapOn: {id: TutorialDoneButton}
 - tapOn: {id: DialogNegativeButton}
 - assertVisible: {id: OrgNameField}
 - tapOn: {id: ArrowForwardButton}
 - extendedWaitUntil:
     visible: {id: permission_deny_and_dont_ask_again_button}
     timeout: 15000
+# Allowed here, the camera opens on the screen that is already showing: a photo can be taken.
+- tapOn: {id: "permission_allow_foreground_only_button|permission_allow_button"}
+- tapOn: {id: TutorialDoneButton}
+- tapOn: {id: CaptureButton}
+- extendedWaitUntil:
+    visible: {id: TutorialDoneButton}
+    timeout: 30000
+- tapOn: {id: TutorialDoneButton}
+- assertVisible: {id: ApproveButton}
