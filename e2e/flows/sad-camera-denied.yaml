@@ -21,10 +21,13 @@ tags: [sad-path]
     visible: {id: permission_deny_button}
     timeout: 15000
 - tapOn: {id: permission_deny_button}
+# The splash explains why the camera is needed; carry on without it.
+- assertVisible: {id: CameraRationaleDialog}
+- tapOn: {id: DialogNegativeButton}
 - extendedWaitUntil:
     visible: {id: TrackButton}
     timeout: 15000
-# Rationale: dismiss Android's dialog, close the capture tutorial, cancel the rationale.
+# Rationale: dismiss Android's dialog, cancel the rationale (it is above the capture tutorial).
 - tapOn: {id: TrackButton}
 - tapOn: {id: "UserButton_5551230001"}
 - tapOn: {id: ArrowForwardButton}
@@ -33,7 +36,6 @@ tags: [sad-path]
     visible: {id: permission_deny_and_dont_ask_again_button}
     timeout: 15000
 - back
-- tapOn: {id: TutorialDoneButton}
 - assertVisible: {id: CameraRationaleDialog}
 - tapOn: {id: DialogNegativeButton}
 - assertVisible: {id: OrgNameField}
@@ -51,7 +53,6 @@ tags: [sad-path]
     visible: {id: permission_deny_and_dont_ask_again_button}
     timeout: 15000
 - tapOn: {id: permission_deny_and_dont_ask_again_button}
-# The capture tutorial was closed above and does not show again.
 - assertVisible: {id: PermissionSettingsDialog}
 - tapOn: {id: DialogNegativeButton}
 - assertVisible: {id: OrgNameField}
