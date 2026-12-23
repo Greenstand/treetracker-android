@@ -30,6 +30,8 @@ leaks.
   session` and `declining the camera settings dialog on capture ends the capture session`.
 - Fix: `leaveCapture(navigator)` is a top-level function used by both
   `requestCaptureCameraPermission` and `PermissionRequest`. Splash and selfie keep their own cancel.
+- CI: on 15fcec4 exactly these two tests failed (`2809 tests completed, 2 failed`), both at the
+  "left capture without ending the capture session" assertion; on the fix (102b775) they pass.
 
 The sections below describe the PR before #1484; the camera tests they name were replaced by the
 ones above.
