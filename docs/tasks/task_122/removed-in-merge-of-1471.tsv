@@ -1,0 +1,9 @@
+app/src/debug/java/org/greenstand/android/TreeTracker/e2e/E2eActivity.kt	84	line	plain	// ?trees=N adds N trees. Done before the screen renders, so a flow waits for the screen.
+app/src/debug/java/org/greenstand/android/TreeTracker/e2e/E2eActivity.kt	87	line	plain	// ?storage=ok|slow replaces S3 with FakeObjectStorage (?delayMs= sets the slow delay).
+app/src/debug/java/org/greenstand/android/TreeTracker/e2e/E2eActivity.kt	91	line	plain	// ?syncChecks=release runs the release-only checks, such as "Nothing to Sync".
+app/src/debug/java/org/greenstand/android/TreeTracker/e2e/E2eActivity.kt	121	line	plain	// dev builds compile this activity too and are shipped to testers, where a link that turns
+app/src/debug/java/org/greenstand/android/TreeTracker/e2e/E2eActivity.kt	122	line	plain	// uploads into no-ops would lose their trees. Only debug builds accept these parameters.
+app/src/debug/java/org/greenstand/android/TreeTracker/e2e/FakeObjectStorage.kt	24	kdoc	kdoc	/**\n * Debug-only stand-in for S3, so e2e flows can sync successfully without a network or real keys.\n * Every upload succeeds, after an optional delay that keeps a sync running long enough to stop it.\n * Installed by the `storage` parameter of a `treetracker-e2e://` link; it lasts until the app\n * process dies.\n */
+app/src/debug/java/org/greenstand/android/TreeTracker/e2e/FakeObjectStorage.kt	51	line	plain	// Uploads only ever call putObject, so that is all the fake answers; anything else fails loudly.
+app/src/main/java/org/greenstand/android/TreeTracker/api/ObjectStorageClient.kt	42	line	plain	// Not private so debug builds can swap in FakeObjectStorage for e2e tests.
+app/src/main/java/org/greenstand/android/TreeTracker/models/FeatureFlags.kt	33	line	plain	// Lets e2e flows on a debug build run the sync checks that only release builds do.

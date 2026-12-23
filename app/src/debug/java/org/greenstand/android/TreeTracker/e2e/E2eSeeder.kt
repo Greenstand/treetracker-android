@@ -26,14 +26,6 @@ import org.greenstand.android.TreeTracker.models.UserRepo
 import org.greenstand.android.TreeTracker.models.organization.OrgJsonKeys
 import org.greenstand.android.TreeTracker.models.organization.OrgRepo
 
-/**
- * Applies an [E2eSeed] through the app's own code paths: orgs arrive as an org link with Remote
- * Config would bring them, accounts as sign-up makes them, trees as AgentTreeCapturer saves them.
- *
- * Orgs come first, so accounts are created under the current org as a planter who followed the
- * link would be. An account whose wallet already exists is kept, so opening the same link twice
- * doesn't fail; trees are added each time.
- */
 class E2eSeeder(
     private val orgRepo: OrgRepo,
     private val userRepo: UserRepo,

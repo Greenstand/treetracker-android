@@ -56,8 +56,6 @@ class E2eActivityTest {
     fun setUp() {
         coEvery { orgRepo.addOrgFromRemoteConfig(any(), any(), any()) } returns true
         coEvery { userRepo.doesUserExists(any()) } returns true
-        // The link's own work runs off the main thread. Root's call never returns, so it stays on
-        // the splash image and the test needs no screens.
         coEvery { orgRepo.ensureInitialized() } coAnswers {
             if (Looper.myLooper() == Looper.getMainLooper()) awaitCancellation()
         }

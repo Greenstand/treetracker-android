@@ -41,7 +41,6 @@ import org.koin.dsl.module
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 
-/** The selfie screen while the camera is not allowed (#1480), with Android's answers faked. */
 class SelfieScreenUiTest : RootScreenUiTest() {
     private val application = RuntimeEnvironment.getApplication()
     private val registry = FakeActivityResultRegistry()

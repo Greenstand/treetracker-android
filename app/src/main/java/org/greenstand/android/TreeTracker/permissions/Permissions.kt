@@ -49,10 +49,6 @@ import org.greenstand.android.TreeTracker.root.LocalViewModelFactory
 import org.greenstand.android.TreeTracker.view.TestTags
 import org.greenstand.android.TreeTracker.view.dialogs.CustomDialog
 
-/**
- * Asks for the location (and activity recognition) the capture screen needs. The camera is asked
- * for separately, by `requestCameraPermissionIfNeeded`.
- */
 @ExperimentalPermissionsApi
 @Composable
 fun PermissionRequest(

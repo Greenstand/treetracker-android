@@ -39,7 +39,6 @@ import org.junit.Test
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 
-/** [requestCameraPermissionIfNeeded] with Android's answers faked. */
 class CameraPermissionUiTest : ComposeUiTest() {
     private val application = RuntimeEnvironment.getApplication()
     private val registry = FakeActivityResultRegistry()

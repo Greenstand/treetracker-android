@@ -39,18 +39,11 @@ import org.greenstand.android.TreeTracker.R
 import org.greenstand.android.TreeTracker.view.TestTags
 import org.greenstand.android.TreeTracker.view.dialogs.CustomDialog
 
-/**
- * Asks for the camera if it is not allowed and returns whether it is. After a denial it shows a
- * dialog that asks again, or opens the app settings once Android no longer asks. [onCancel] is
- * called when the user cancels that dialog.
- */
 @OptIn(ExperimentalPermissionsApi::class)
 @Composable
 fun requestCameraPermissionIfNeeded(onCancel: () -> Unit): Boolean {
     var answered by rememberSaveable { mutableStateOf(false) }
     val permission = rememberPermissionState(Manifest.permission.CAMERA) { answered = true }
-    // Ask again on the way back from the settings: with "Ask every time" picked there, only
-    // Android's dialog can allow the camera.
     val settingsLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
             permission.launchPermissionRequest()

@@ -20,12 +20,6 @@ import org.greenstand.android.TreeTracker.models.organization.Destination
 import org.greenstand.android.TreeTracker.models.organization.OrgFeature
 import org.greenstand.android.TreeTracker.navigation.RouteRegistry
 
-/**
- * What a `treetracker-e2e://seed` link asks for: orgs, accounts and trees to create, then the
- * screen to open. See "One link that seeds the app" in e2e/README.md for the parameters.
- *
- * Bad input throws [IllegalArgumentException] with a message for whoever wrote the link.
- */
 data class E2eSeed(
     val orgs: List<Org>,
     val users: List<AgentInput.AccountDetails>,
@@ -35,7 +29,6 @@ data class E2eSeed(
     val note: String?,
     val screen: String,
 ) {
-    /** An org as Remote Config would deliver it. The last org in the link becomes current. */
     data class Org(
         val id: String,
         val name: String,
@@ -43,7 +36,6 @@ data class E2eSeed(
         val captureFlow: List<Destination>,
     )
 
-    /** [count] trees for [wallet], or for the admin when [wallet] is null. */
     data class Trees(
         val wallet: String?,
         val count: Int,
@@ -55,7 +47,6 @@ data class E2eSeed(
         const val DEFAULT_SCREEN = "dashboard"
         val SCREENS = setOf("dashboard", "dev-options", "capture")
 
-        /** Ada Admin, the admin every other e2e fixture uses. */
         val DEFAULT_USER = AgentInput.AccountDetails("Ada", "Admin", "5551230001", null)
 
         private val SETUP_STEPS =
@@ -72,12 +63,10 @@ data class E2eSeed(
                 "tree-height" to RouteRegistry.ROUTE_TREE_HEIGHT,
             )
 
-        // The flows a link-created org gets when the link doesn't name any (OrgRepo.addMinimalOrg).
         private val MINIMAL_SETUP = listOf(Destination(RouteRegistry.ROUTE_USER_SELECT))
         private val MINIMAL_CAPTURE =
             listOf(Destination(RouteRegistry.ROUTE_TREE_CAPTURE), Destination(RouteRegistry.ROUTE_TREE_IMAGE_REVIEW))
 
-        /** Reads a link's query. [params] returns every value of a parameter, as Uri.getQueryParameters does. */
         fun parse(params: (String) -> List<String>): E2eSeed {
             val single = { name: String ->
                 val values = params(name)
@@ -131,10 +120,6 @@ data class E2eSeed(
             return orgs.dropLast(1) + configured
         }
 
-        /**
-         * "user-select,session-note" or "capture,review:forceNote,tree-height". The app always opens
-         * the first of [steps] itself, so a flow that starts elsewhere would silently skip a step.
-         */
         private fun parseSteps(
             name: String,
             value: String,
@@ -162,7 +147,6 @@ data class E2eSeed(
                     require(flow.firstOrNull()?.route == firstRoute) { "$name must start with $firstStep." }
                 }
 
-        /** "First,Last" or "First,Last,<phone or email>". */
         private fun parseUser(value: String): AgentInput.AccountDetails {
             val parts = value.split(",").map(String::trim)
             require(parts.size in 2..3) { "user '$value' must be First,Last or First,Last,<phone or email>." }
@@ -176,7 +160,6 @@ data class E2eSeed(
             )
         }
 
-        /** "N" for the admin, or "<wallet>:N". */
         private fun parseTrees(value: String): Trees {
             val wallet = value.substringBeforeLast(":", "").trim().takeIf(String::isNotEmpty)
             val countText = value.substringAfterLast(":").trim()

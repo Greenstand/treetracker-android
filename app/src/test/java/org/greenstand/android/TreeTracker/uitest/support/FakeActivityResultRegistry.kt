@@ -20,7 +20,6 @@ import androidx.activity.result.ActivityResultRegistryOwner
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.core.app.ActivityOptionsCompat
 
-/** Records what a screen launches (permission requests, activities) and lets a test [answer] the last one. */
 class FakeActivityResultRegistry :
     ActivityResultRegistry(),
     ActivityResultRegistryOwner {
