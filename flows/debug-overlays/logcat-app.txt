@@ -1,0 +1,190 @@
+--------- beginning of main
+12-23 04:11:27.767  3318  3447 I FA      : App measurement initialized, version: 95014
+12-23 04:11:27.767  3318  3447 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+12-23 04:11:27.783  3318  3447 I FA      : To enable faster debug mode event logging run:
+12-23 04:11:27.783  3318  3447 I FA      :   adb shell setprop debug.firebase.analytics.app org.greenstand.android.TreeTracker.debug
+12-23 04:11:27.816  3318  3501 D SessionLifecycleService: Activity foregrounding at 51834.
+12-23 04:11:27.816  3318  3501 D SessionLifecycleService: Cold start detected.
+12-23 04:11:27.819  3318  3501 D SessionLifecycleService: Generated new session 7f918bc9c5fe49529a066ff3d1ac8cc9
+12-23 04:11:27.823  3318  3501 D SessionLifecycleService: Broadcasting new session: SessionDetails(sessionId=7f918bc9c5fe49529a066ff3d1ac8cc9, firstSessionId=7f918bc9c5fe49529a066ff3d1ac8cc9, sessionIndex=0, sessionStartTimestampUs=1797999087819000)
+12-23 04:11:27.871  3318  3419 D SessionFirelogPublisher: Data Collection is enabled for at least one Subscriber
+12-23 04:11:27.961  3318  3318 W eeTracker.debug: Accessing hidden method Landroid/os/SystemProperties;->addChangeCallback(Ljava/lang/Runnable;)V (unsupported, reflection, allowed)
+12-23 04:11:28.190  3318  3318 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+12-23 04:11:28.574  3318  3419 W InstallationId: Error getting authentication token.
+12-23 04:11:28.574  3318  3419 W InstallationId: com.google.firebase.installations.FirebaseInstallationsException: Firebase Installations Service is unavailable. Please try again later.
+12-23 04:11:28.574  3318  3419 W InstallationId: 	at com.google.firebase.installations.remote.FirebaseInstallationServiceClient.createFirebaseInstallation(FirebaseInstallationServiceClient.java:208)
+12-23 04:11:28.574  3318  3419 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.registerFidWithServer(FirebaseInstallations.java:533)
+12-23 04:11:28.574  3318  3419 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.doNetworkCallIfNecessary(FirebaseInstallations.java:387)
+12-23 04:11:28.574  3318  3419 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.lambda$doRegistrationOrRefresh$3$com-google-firebase-installations-FirebaseInstallations(FirebaseInstallations.java:372)
+12-23 04:11:28.574  3318  3419 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+12-23 04:11:28.574  3318  3419 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$1.run(SequentialExecutor.java:117)
+12-23 04:11:28.574  3318  3419 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.workOnQueue(SequentialExecutor.java:229)
+12-23 04:11:28.574  3318  3419 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.run(SequentialExecutor.java:174)
+12-23 04:11:28.574  3318  3419 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-23 04:11:28.574  3318  3419 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-23 04:11:28.574  3318  3419 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com-google-firebase-concurrent-CustomThreadFactory(CustomThreadFactory.java:47)
+12-23 04:11:28.574  3318  3419 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-23 04:11:28.574  3318  3419 W InstallationId: 	at java.lang.Thread.run(Thread.java:1012)
+12-23 04:11:28.606  3318  3447 I FA      : Tag Manager is not found and thus will not be used
+12-23 04:11:28.615  3318  3429 D SessionConfigFetcher: Fetching settings from server.
+12-23 04:11:28.681  3318  3414 E SessionConfigFetcher: Error failing to fetch the remote configs: Unable to resolve host "firebase-settings.crashlytics.com": No address associated with hostname
+12-23 04:11:28.825  3318  3426 W InstallationId: Error getting authentication token.
+12-23 04:11:28.825  3318  3426 W InstallationId: com.google.firebase.installations.FirebaseInstallationsException: Firebase Installations Service is unavailable. Please try again later.
+12-23 04:11:28.825  3318  3426 W InstallationId: 	at com.google.firebase.installations.remote.FirebaseInstallationServiceClient.createFirebaseInstallation(FirebaseInstallationServiceClient.java:208)
+12-23 04:11:28.825  3318  3426 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.registerFidWithServer(FirebaseInstallations.java:533)
+12-23 04:11:28.825  3318  3426 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.doNetworkCallIfNecessary(FirebaseInstallations.java:387)
+12-23 04:11:28.825  3318  3426 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.lambda$doRegistrationOrRefresh$3$com-google-firebase-installations-FirebaseInstallations(FirebaseInstallations.java:372)
+12-23 04:11:28.825  3318  3426 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+12-23 04:11:28.825  3318  3426 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.workOnQueue(SequentialExecutor.java:229)
+12-23 04:11:28.825  3318  3426 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.run(SequentialExecutor.java:174)
+12-23 04:11:28.825  3318  3426 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-23 04:11:28.825  3318  3426 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-23 04:11:28.825  3318  3426 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com-google-firebase-concurrent-CustomThreadFactory(CustomThreadFactory.java:47)
+12-23 04:11:28.825  3318  3426 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-23 04:11:28.825  3318  3426 W InstallationId: 	at java.lang.Thread.run(Thread.java:1012)
+12-23 04:11:28.924  3318  3429 D EventGDTLogger: Session Event: {"eventType":1,"sessionData":{"sessionId":"7f918bc9c5fe49529a066ff3d1ac8cc9","firstSessionId":"7f918bc9c5fe49529a066ff3d1ac8cc9","sessionIndex":0,"eventTimestampUs":1797999087819000,"dataCollectionStatus":{"performance":1,"crashlytics":2,"sessionSamplingRate":1.0},"firebaseInstallationId":"d4cONnWJQDuaXCEj7pLW1t","firebaseAuthenticationToken":""},"applicationInfo":{"appId":"1:422699885542:android:11ddac217a11a7f4a0ec27","deviceModel":"sdk_gphone64_x86_64","sessionSdkVersion":"1.2.3","osVersion":"15","logEnvironment":3,"androidAppInfo":{"packageName":"org.greenstand.android.TreeTracker.debug","versionName":"2.2.0","appBuildVersion":"197","deviceManufacturer":"Google","currentProcessDetails":{"processName":"org.greenstand.android.TreeTracker.debug","pid":3318,"importance":100,"defaultProcess":true},"appProcessDetails":[{"processName":"org.greenstand.android.TreeTracker.debug","pid":3318,"importance":100,"defaultProcess":true}]}}}
+12-23 04:11:28.942  3318  3429 D SessionFirelogPublisher: Successfully logged Session Start event: 7f918bc9c5fe49529a066ff3d1ac8cc9
+12-23 04:11:29.025  3318  3318 D SessionLifecycleClient: Session update received: 7f918bc9c5fe49529a066ff3d1ac8cc9
+12-23 04:11:29.038  3318  3479 W eeTracker.debug: Accessing hidden method Landroid/database/sqlite/SQLiteDatabase;->getThreadSession()Landroid/database/sqlite/SQLiteSession; (unsupported, reflection, allowed)
+12-23 04:11:29.038  3318  3479 W eeTracker.debug: Accessing hidden method Landroid/database/sqlite/SQLiteSession;->beginTransaction(ILandroid/database/sqlite/SQLiteTransactionListener;ILandroid/os/CancellationSignal;)V (unsupported, reflection, allowed)
+12-23 04:11:29.046  3318  3318 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+12-23 04:11:29.066  3318  3419 D SessionLifecycleClient: Notified CRASHLYTICS of new session 7f918bc9c5fe49529a066ff3d1ac8cc9
+12-23 04:11:29.704  3318  3500 I HWUI    : Davey! duration=2050ms; Flags=0, FrameTimelineVsyncId=5434, IntendedVsync=51699679205, Vsync=52249679183, InputEventId=0, HandleInputStart=52256366105, AnimationStart=52256370043, PerformTraversalsStart=52505412961, DrawStart=53030870782, FrameDeadline=51716345871, FrameInterval=52256147288, FrameStartTime=16666666, SyncQueued=53078167726, SyncStart=53083669056, IssueDrawCommandsStart=53083720549, SwapBuffers=53707906474, FrameCompleted=53755369183, DequeueBufferDuration=3878, QueueBufferDuration=634563, GpuCompleted=53755317090, SwapBuffersCompleted=53755369183, DisplayPresentTime=144115222452437076, CommandSubmissionCompleted=53707906474, 
+12-23 04:11:29.708  3318  3318 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+12-23 04:11:29.793  3318  3325 I eeTracker.debug: Compiler allocated 5174KB to compile void android.view.ViewRootImpl.performTraversals()
+12-23 04:11:32.803  4006  4006 I eeTracker.debug: Late-enabling -Xcheck:jni
+12-23 04:11:32.877  4006  4006 I eeTracker.debug: Using CollectorTypeCMC GC.
+12-23 04:11:32.878  4006  4006 W eeTracker.debug: Unexpected CPU variant for x86: x86_64.
+12-23 04:11:32.878  4006  4006 W eeTracker.debug: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-23 04:11:32.896  4006  4006 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-23 04:11:32.936  4006  4006 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-23 04:11:32.936  4006  4006 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-23 04:11:32.936  4006  4006 W ziparchive: Unable to open '/data/app/~~-tHNP2GFNV4_h6oZT1G2uA==/org.greenstand.android.TreeTracker.debug-UPIs3X_7mZ3PF5saWsvvZQ==/base.dm': No such file or directory
+12-23 04:11:32.936  4006  4006 W ziparchive: Unable to open '/data/app/~~-tHNP2GFNV4_h6oZT1G2uA==/org.greenstand.android.TreeTracker.debug-UPIs3X_7mZ3PF5saWsvvZQ==/base.dm': No such file or directory
+12-23 04:11:33.518  4006  4006 D nativeloader: Configuring clns-7 for other apk /data/app/~~-tHNP2GFNV4_h6oZT1G2uA==/org.greenstand.android.TreeTracker.debug-UPIs3X_7mZ3PF5saWsvvZQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~-tHNP2GFNV4_h6oZT1G2uA==/org.greenstand.android.TreeTracker.debug-UPIs3X_7mZ3PF5saWsvvZQ==/lib/x86_64:/data/app/~~-tHNP2GFNV4_h6oZT1G2uA==/org.greenstand.android.TreeTracker.debug-UPIs3X_7mZ3PF5saWsvvZQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/org.greenstand.android.TreeTracker.debug
+12-23 04:11:33.523  4006  4006 V GraphicsEnvironment: Currently set values for:
+12-23 04:11:33.523  4006  4006 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-23 04:11:33.523  4006  4006 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-23 04:11:33.524  4006  4006 V GraphicsEnvironment: Global.Settings values are invalid: number of packages: 0, number of values: 0
+12-23 04:11:33.524  4006  4006 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-23 04:11:33.527  4006  4006 I MultiDex: VM with version 2.1.0 has multidex support
+12-23 04:11:33.527  4006  4006 I MultiDex: Installing application
+12-23 04:11:33.527  4006  4006 I MultiDex: VM has multidex support, MultiDex support library is disabled.
+12-23 04:11:33.543  4006  4006 D SessionsDependencies: Dependency to CRASHLYTICS added.
+12-23 04:11:33.548  4006  4006 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+12-23 04:11:33.554  4006  4006 I FirebaseCrashlytics: Initializing Firebase Crashlytics 18.6.3 for org.greenstand.android.TreeTracker.debug
+12-23 04:11:33.576  4006  4006 D SessionsDependencies: Subscriber CRASHLYTICS registered.
+12-23 04:11:33.603  4006  4040 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.uncompressed.dm': No such file or directory
+12-23 04:11:33.603  4006  4040 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.uncompressed.dm': No such file or directory
+12-23 04:11:33.615  4006  4040 I DynamiteModule: Considering local module com.google.android.gms.measurement.dynamite:105 and remote module com.google.android.gms.measurement.dynamite:115
+12-23 04:11:33.618  4006  4040 I DynamiteModule: Selected remote version of com.google.android.gms.measurement.dynamite, version >= 115
+12-23 04:11:33.618  4006  4040 V DynamiteModule: Dynamite loader version >= 2, using loadModule2NoCrashUtils
+12-23 04:11:33.654  4006  4006 D FirebaseSessions: Initializing Firebase Sessions SDK.
+12-23 04:11:33.654  4006  4006 I FirebaseInitProvider: FirebaseApp initialization successful
+12-23 04:11:33.670  4006  4006 D WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+12-23 04:11:33.677  4006  4042 E FirebaseCrashlytics: Settings request failed.
+12-23 04:11:33.687  4006  4051 W InstallationId: Error getting authentication token.
+12-23 04:11:33.687  4006  4051 W InstallationId: com.google.firebase.installations.FirebaseInstallationsException: Firebase Installations Service is unavailable. Please try again later.
+12-23 04:11:33.687  4006  4051 W InstallationId: 	at com.google.firebase.installations.remote.FirebaseInstallationServiceClient.createFirebaseInstallation(FirebaseInstallationServiceClient.java:208)
+12-23 04:11:33.687  4006  4051 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.registerFidWithServer(FirebaseInstallations.java:533)
+12-23 04:11:33.687  4006  4051 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.doNetworkCallIfNecessary(FirebaseInstallations.java:387)
+12-23 04:11:33.687  4006  4051 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.lambda$doRegistrationOrRefresh$3$com-google-firebase-installations-FirebaseInstallations(FirebaseInstallations.java:372)
+12-23 04:11:33.687  4006  4051 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+12-23 04:11:33.687  4006  4051 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$1.run(SequentialExecutor.java:117)
+12-23 04:11:33.687  4006  4051 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.workOnQueue(SequentialExecutor.java:229)
+12-23 04:11:33.687  4006  4051 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.run(SequentialExecutor.java:174)
+12-23 04:11:33.687  4006  4051 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-23 04:11:33.687  4006  4051 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-23 04:11:33.687  4006  4051 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com-google-firebase-concurrent-CustomThreadFactory(CustomThreadFactory.java:47)
+12-23 04:11:33.687  4006  4051 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-23 04:11:33.687  4006  4051 W InstallationId: 	at java.lang.Thread.run(Thread.java:1012)
+12-23 04:11:33.690  4006  4006 D WM-PackageManagerHelper: Skipping component enablement for androidx.work.impl.background.systemjob.SystemJobService
+12-23 04:11:33.690  4006  4006 D WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+12-23 04:11:33.696  4006  4006 W LogFactory: Truncating log tag length as it exceed 23, the limit imposed by Android on certain API Levels
+12-23 04:11:33.697  4006  4006 W LogFactory: Truncating log tag length as it exceed 23, the limit imposed by Android on certain API Levels
+12-23 04:11:33.705  4006  4040 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000007/MeasurementDynamite.dm': No such file or directory
+12-23 04:11:33.705  4006  4040 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000007/MeasurementDynamite.dm': No such file or directory
+12-23 04:11:33.712  4006  4043 D SessionConfigFetcher: Fetching settings from server.
+12-23 04:11:33.742  4006  4038 E SessionConfigFetcher: Error failing to fetch the remote configs: Unable to resolve host "firebase-settings.crashlytics.com": No address associated with hostname
+12-23 04:11:33.760  4006  4052 D LifecycleServiceBinder: Binding service to application.
+12-23 04:11:33.823  4006  4006 I AWSKeyValueStore: Detected Android API Level = 35
+12-23 04:11:33.823  4006  4006 I AWSKeyValueStore: Creating the AWSKeyValueStore with key for sharedPreferencesForData = com.amazonaws.android.auth
+12-23 04:11:33.825  4006  4041 I FirebaseCrashlytics: No version control information found
+12-23 04:11:33.826  4006  4006 E AWSKeyValueStore: com.amazonaws.internal.keyvaluestore.KeyNotFoundException: Error occurred while accessing AndroidKeyStore to retrieve the key for keyAlias: com.amazonaws.android.auth.aesKeyStoreAlias
+12-23 04:11:33.826  4006  4006 I AWSKeyValueStore: Deleting the encryption key identified by the keyAlias: com.amazonaws.android.auth.aesKeyStoreAlias
+12-23 04:11:33.826  4006  4006 E AWSKeyValueStore: Error in retrieving the decryption key used to decrypt the data from the persistent store. Returning null for the requested dataKey = dummy-pool-id-test.identityId
+12-23 04:11:33.826  4006  4006 D CognitoCachingCredentia: Loading credentials from SharedPreferences
+12-23 04:11:33.826  4006  4006 E AWSKeyValueStore: com.amazonaws.internal.keyvaluestore.KeyNotFoundException: Error occurred while accessing AndroidKeyStore to retrieve the key for keyAlias: com.amazonaws.android.auth.aesKeyStoreAlias
+12-23 04:11:33.827  4006  4006 I AWSKeyValueStore: Deleting the encryption key identified by the keyAlias: com.amazonaws.android.auth.aesKeyStoreAlias
+12-23 04:11:33.827  4006  4006 E AWSKeyValueStore: Error in retrieving the decryption key used to decrypt the data from the persistent store. Returning null for the requested dataKey = dummy-pool-id-test.expirationDate
+12-23 04:11:33.833  4006  4057 I FA      : App measurement initialized, version: 95014
+12-23 04:11:33.833  4006  4057 I FA      : To enable debug logging run: adb shell setprop log.tag.FA VERBOSE
+12-23 04:11:33.833  4006  4057 I FA      : To enable faster debug mode event logging run:
+12-23 04:11:33.833  4006  4057 I FA      :   adb shell setprop debug.firebase.analytics.app org.greenstand.android.TreeTracker.debug
+12-23 04:11:33.842  4006  4006 W LogFactory: Truncating log tag length as it exceed 23, the limit imposed by Android on certain API Levels
+12-23 04:11:33.844  4006  4006 D AmazonS3Client: initialized with endpoint = https://s3.eu-central-1.amazonaws.com
+12-23 04:11:33.949  4006  4006 D AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+12-23 04:11:34.034  4006  4006 W eeTracker.debug: Accessing hidden method Landroid/view/ViewGroup;->makeOptionalFitsSystemWindows()V (unsupported, reflection, allowed)
+12-23 04:11:34.045  4006  4006 W HWUI    : Unknown dataspace 0
+12-23 04:11:34.048  4006  4051 D SessionLifecycleClient: Queued message 1. Queue size 1
+12-23 04:11:34.064  4006  4006 D SessionLifecycleService: Service bound to new client on process 4006
+12-23 04:11:34.077  4006  4072 D SessionLifecycleService: App has not yet foregrounded. Using previously stored session: null
+12-23 04:11:34.078  4006  4072 D SessionLifecycleService: Client android.os.Messenger@fb3709c bound at 58130. Clients: 1
+12-23 04:11:34.108  4006  4066 I EGL_emulation: Opening libGLESv1_CM_emulation.so
+12-23 04:11:34.109  4006  4066 I EGL_emulation: Opening libGLESv2_emulation.so
+12-23 04:11:34.133  4006  4050 D OrgRepo : Org set to: Greenstand
+12-23 04:11:34.140  4006  4050 D OrgRepo : Org settings: Org(id=-1, name=Greenstand, walletId=, logoPath=, captureSetupFlow=[Destination(route=user-select, features=null), Destination(route=add-org, features=null)], captureFlow=[Destination(route=capture/{profilePicUrl}, features=null), Destination(route=tree-image-review/{photoPath}, features=null)])
+12-23 04:11:34.179  4006  4057 I FA      : Tag Manager is not found and thus will not be used
+12-23 04:11:34.184  4006  4066 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-23 04:11:34.219  4006  4066 I Gralloc4: mapper 4.x is not supported
+12-23 04:11:34.360  4006  4006 D SessionLifecycleClient: Connected to SessionLifecycleService. Queue size 1
+12-23 04:11:34.368  4006  4046 D SessionLifecycleClient: Sending lifecycle 1 to service
+12-23 04:11:34.369  4006  4072 D SessionLifecycleService: Activity foregrounding at 58433.
+12-23 04:11:34.369  4006  4072 D SessionLifecycleService: Cold start detected.
+12-23 04:11:34.407  4006  4072 D SessionLifecycleService: Generated new session 509ee2619f2e4b0ebf7df01946153244
+12-23 04:11:34.407  4006  4072 D SessionLifecycleService: Broadcasting new session: SessionDetails(sessionId=509ee2619f2e4b0ebf7df01946153244, firstSessionId=509ee2619f2e4b0ebf7df01946153244, sessionIndex=0, sessionStartTimestampUs=1797999094400000)
+12-23 04:11:34.414  4006  4006 D SessionLifecycleClient: Session update received: 509ee2619f2e4b0ebf7df01946153244
+12-23 04:11:34.502  4006  4046 D SessionFirelogPublisher: Data Collection is enabled for at least one Subscriber
+12-23 04:11:34.562  4006  4052 D SessionLifecycleClient: Notified CRASHLYTICS of new session 509ee2619f2e4b0ebf7df01946153244
+12-23 04:11:34.651  4006  4006 W eeTracker.debug: Accessing hidden method Landroid/os/SystemProperties;->addChangeCallback(Ljava/lang/Runnable;)V (unsupported, reflection, allowed)
+12-23 04:11:34.691  4006  4043 W InstallationId: Error getting authentication token.
+12-23 04:11:34.691  4006  4043 W InstallationId: com.google.firebase.installations.FirebaseInstallationsException: Firebase Installations Service is unavailable. Please try again later.
+12-23 04:11:34.691  4006  4043 W InstallationId: 	at com.google.firebase.installations.remote.FirebaseInstallationServiceClient.createFirebaseInstallation(FirebaseInstallationServiceClient.java:208)
+12-23 04:11:34.691  4006  4043 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.registerFidWithServer(FirebaseInstallations.java:533)
+12-23 04:11:34.691  4006  4043 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.doNetworkCallIfNecessary(FirebaseInstallations.java:387)
+12-23 04:11:34.691  4006  4043 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.lambda$doRegistrationOrRefresh$3$com-google-firebase-installations-FirebaseInstallations(FirebaseInstallations.java:372)
+12-23 04:11:34.691  4006  4043 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+12-23 04:11:34.691  4006  4043 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.workOnQueue(SequentialExecutor.java:229)
+12-23 04:11:34.691  4006  4043 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.run(SequentialExecutor.java:174)
+12-23 04:11:34.691  4006  4043 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-23 04:11:34.691  4006  4043 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-23 04:11:34.691  4006  4043 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com-google-firebase-concurrent-CustomThreadFactory(CustomThreadFactory.java:47)
+12-23 04:11:34.691  4006  4043 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-23 04:11:34.691  4006  4043 W InstallationId: 	at java.lang.Thread.run(Thread.java:1012)
+12-23 04:11:34.698  4006  4043 D SessionConfigFetcher: Fetching settings from server.
+12-23 04:11:34.763  4006  4038 E SessionConfigFetcher: Error failing to fetch the remote configs: Unable to resolve host "firebase-settings.crashlytics.com": No address associated with hostname
+12-23 04:11:34.987  4006  4043 W InstallationId: Error getting authentication token.
+12-23 04:11:34.987  4006  4043 W InstallationId: com.google.firebase.installations.FirebaseInstallationsException: Firebase Installations Service is unavailable. Please try again later.
+12-23 04:11:34.987  4006  4043 W InstallationId: 	at com.google.firebase.installations.remote.FirebaseInstallationServiceClient.createFirebaseInstallation(FirebaseInstallationServiceClient.java:208)
+12-23 04:11:34.987  4006  4043 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.registerFidWithServer(FirebaseInstallations.java:533)
+12-23 04:11:34.987  4006  4043 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.doNetworkCallIfNecessary(FirebaseInstallations.java:387)
+12-23 04:11:34.987  4006  4043 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations.lambda$doRegistrationOrRefresh$3$com-google-firebase-installations-FirebaseInstallations(FirebaseInstallations.java:372)
+12-23 04:11:34.987  4006  4043 W InstallationId: 	at com.google.firebase.installations.FirebaseInstallations$$ExternalSyntheticLambda1.run(D8$$SyntheticClass:0)
+12-23 04:11:34.987  4006  4043 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.workOnQueue(SequentialExecutor.java:229)
+12-23 04:11:34.987  4006  4043 W InstallationId: 	at com.google.firebase.concurrent.SequentialExecutor$QueueWorker.run(SequentialExecutor.java:174)
+12-23 04:11:34.987  4006  4043 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-23 04:11:34.987  4006  4043 W InstallationId: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-23 04:11:34.987  4006  4043 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory.lambda$newThread$0$com-google-firebase-concurrent-CustomThreadFactory(CustomThreadFactory.java:47)
+12-23 04:11:34.987  4006  4043 W InstallationId: 	at com.google.firebase.concurrent.CustomThreadFactory$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+12-23 04:11:34.987  4006  4043 W InstallationId: 	at java.lang.Thread.run(Thread.java:1012)
+12-23 04:11:35.176  4006  4052 D EventGDTLogger: Session Event: {"eventType":1,"sessionData":{"sessionId":"509ee2619f2e4b0ebf7df01946153244","firstSessionId":"509ee2619f2e4b0ebf7df01946153244","sessionIndex":0,"eventTimestampUs":1797999094400000,"dataCollectionStatus":{"performance":1,"crashlytics":2,"sessionSamplingRate":1.0},"firebaseInstallationId":"d4cONnWJQDuaXCEj7pLW1t","firebaseAuthenticationToken":""},"applicationInfo":{"appId":"1:422699885542:android:11ddac217a11a7f4a0ec27","deviceModel":"sdk_gphone64_x86_64","sessionSdkVersion":"1.2.3","osVersion":"15","logEnvironment":3,"androidAppInfo":{"packageName":"org.greenstand.android.TreeTracker.debug","versionName":"2.2.0","appBuildVersion":"197","deviceManufacturer":"Google","currentProcessDetails":{"processName":"org.greenstand.android.TreeTracker.debug","pid":4006,"importance":100,"defaultProcess":true},"appProcessDetails":[{"processName":"org.greenstand.android.TreeTracker.debug","pid":4006,"importance":100,"defaultProcess":true}]}}}
+12-23 04:11:35.176  4006  4052 D SessionFirelogPublisher: Successfully logged Session Start event: 509ee2619f2e4b0ebf7df01946153244
+12-23 04:11:35.467  4006  4006 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+12-23 04:11:35.817  4006  4024 I HWUI    : Davey! duration=1332ms; Flags=0, FrameTimelineVsyncId=6069, IntendedVsync=58533012265, Vsync=58766345589, InputEventId=0, HandleInputStart=58767680590, AnimationStart=58767684348, PerformTraversalsStart=58894147614, DrawStart=59288628166, FrameDeadline=58549678931, FrameInterval=58767541169, FrameStartTime=16666666, SyncQueued=59317485560, SyncStart=59317518810, IssueDrawCommandsStart=59317583650, SwapBuffers=59826198176, FrameCompleted=59865249329, DequeueBufferDuration=5296, QueueBufferDuration=585741, GpuCompleted=59865249329, SwapBuffersCompleted=59859617367, DisplayPresentTime=0, CommandSubmissionCompleted=59826198176, 
+12-23 04:11:36.330  4006  4016 I eeTracker.debug: Compiler allocated 5174KB to compile void android.view.ViewRootImpl.performTraversals()
+12-23 04:11:37.314  4006  4066 D EGL_emulation: app_time_stats: avg=415.74ms min=5.02ms max=1436.72ms count=7
+12-23 04:11:38.457  4006  4006 W WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@62cd929
+12-23 04:11:38.573  4006  4066 D EGL_emulation: app_time_stats: avg=313.79ms min=10.06ms max=1181.33ms count=4
+12-23 04:11:38.603  4006  4075 W eeTracker.debug: Accessing hidden method Landroid/database/sqlite/SQLiteDatabase;->getThreadSession()Landroid/database/sqlite/SQLiteSession; (unsupported, reflection, allowed)
+12-23 04:11:38.603  4006  4075 W eeTracker.debug: Accessing hidden method Landroid/database/sqlite/SQLiteSession;->beginTransaction(ILandroid/database/sqlite/SQLiteTransactionListener;ILandroid/os/CancellationSignal;)V (unsupported, reflection, allowed)
+12-23 04:11:39.755  4006  4216 D ProfileInstaller: Installing profile for org.greenstand.android.TreeTracker.debug

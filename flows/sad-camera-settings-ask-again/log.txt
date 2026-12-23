@@ -1,0 +1,48 @@
+   0.000s tb 0.6.3: "H2 Camera set to ask every time in the settings" (/home/runner/work/treetracker-android/treetracker-android/e2e/flows/.ci-sad-camera-settings-ask-again.yaml)
+   0.000s device: android sdk gphone64 x86 64 (emulator-5554)
+   0.147s recording the screen to recording.mp4
+   0.147s ▶ Launch app "org.greenstand.android.TreeTracker.debug"  (.ci-sad-camera-settings-ask-again.yaml:8)
+   2.100s ✓ Launch app "org.greenstand.android.TreeTracker.debug"  1952 ms
+   2.100s ▶ Wait until id: permission_deny_button is visible  (.ci-sad-camera-settings-ask-again.yaml:11)
+   2.469s   snapshot history: screen context changed; discarding 1 snapshots
+   2.891s   snapshot history: screen context changed; discarding 1 snapshots
+   3.366s   snapshot history: screen context changed; discarding 1 snapshots
+   3.366s   found id: permission_deny_button: Button "Don’t allow" #com.android.permissioncontroller:id/permission_deny_button [48,437][272,493], after 1266 ms and 5 reads
+   3.366s ✓ Wait until id: permission_deny_button is visible  1266 ms
+   3.366s ▶ Tap on id: permission_deny_button  (.ci-sad-camera-settings-ask-again.yaml:14)
+   3.366s   found id: permission_deny_button: Button "Don’t allow" #com.android.permissioncontroller:id/permission_deny_button [48,437][272,493]
+   3.413s   found id: permission_deny_button: Button "Don’t allow" #com.android.permissioncontroller:id/permission_deny_button [48,437][272,493]
+   3.682s   tap at (160, 465): the screen changed (sent in 4 ms, waited 37 ms, held 220 ms for its new window to take input)
+   3.682s ✓ Tap on id: permission_deny_button  316 ms
+   3.682s   --annotate: holding the screen 730ms for the recording
+   4.414s ▶ Assert that id: CameraRationaleDialog is visible  (.ci-sad-camera-settings-ask-again.yaml:16)
+   4.425s   snapshot history: screen context changed; discarding 1 snapshots
+   4.425s   found id: CameraRationaleDialog: View #CameraRationaleDialog [0,208][320,431]
+   4.425s ✓ Assert that id: CameraRationaleDialog is visible  10 ms
+   4.425s ▶ Tap on id: DialogPositiveButton  (.ci-sad-camera-settings-ask-again.yaml:17)
+   4.426s   found id: DialogPositiveButton: View #DialogPositiveButton [168,373][216,421]
+   4.476s   found id: DialogPositiveButton: View #DialogPositiveButton [168,373][216,421]
+   4.525s   found id: DialogPositiveButton: View #DialogPositiveButton [168,373][216,421]
+   4.691s   tap at (192, 397): the screen changed (sent in 20 ms, waited 77 ms, held 25 ms for its new window to take input)
+   4.691s ✓ Tap on id: DialogPositiveButton  265 ms
+   4.691s   --annotate: holding the screen 830ms for the recording
+   5.526s ▶ Wait until id: permission_deny_and_dont_ask_again_button is visible  (.ci-sad-camera-settings-ask-again.yaml:18)
+   5.532s   snapshot history: screen context changed; discarding 1 snapshots
+   5.532s   found id: permission_deny_and_dont_ask_again_button: Button "Don’t allow" #com.android.permissioncontroller:id/permission_deny_and_dont_ask_again_button [48,437][272,493]
+   5.532s ✓ Wait until id: permission_deny_and_dont_ask_again_button is visible  6 ms
+   5.532s ▶ Tap on id: permission_deny_and_dont_ask_again_button  (.ci-sad-camera-settings-ask-again.yaml:21)
+   5.533s   found id: permission_deny_and_dont_ask_again_button: Button "Don’t allow" #com.android.permissioncontroller:id/permission_deny_and_dont_ask_again_button [48,437][272,493]
+   5.579s   found id: permission_deny_and_dont_ask_again_button: Button "Don’t allow" #com.android.permissioncontroller:id/permission_deny_and_dont_ask_again_button [48,437][272,493]
+   5.626s   found id: permission_deny_and_dont_ask_again_button: Button "Don’t allow" #com.android.permissioncontroller:id/permission_deny_and_dont_ask_again_button [48,437][272,493]
+   5.655s   tap at (160, 465): the screen changed (sent in 2 ms, waited 24 ms)
+   5.655s ✓ Tap on id: permission_deny_and_dont_ask_again_button  122 ms
+   5.655s   --annotate: holding the screen 970ms for the recording
+   6.627s ▶ Assert that id: PermissionSettingsDialog is visible  (.ci-sad-camera-settings-ask-again.yaml:22)
+   6.635s   snapshot history: screen context changed; discarding 1 snapshots
+   6.636s   found id: PermissionSettingsDialog: View #PermissionSettingsDialog [0,199][320,440]
+   6.636s ✓ Assert that id: PermissionSettingsDialog is visible  8 ms
+   6.636s ▶ Take screenshot step-08-end-assertVisible-PermissionSettingsDialog  (.ci-sad-camera-settings-ask-again.yaml:23)
+   6.797s ✓ Take screenshot step-08-end-assertVisible-PermissionSettingsDialog  161 ms
+   7.055s --annotate: recording.mp4 is in sync (its frame times say so, within -44 ms)
+   7.287s --annotate: drew 9 captions and 3 touches on recording.mp4 in 232 ms
+   7.288s PASSED in 7.287s
