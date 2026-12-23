@@ -126,6 +126,7 @@ Run against a test backend or fake; assertions on dashboard counters and snackba
 | G3 | Malformed link | Missing id, wrong host → app starts normally | Defensive parsing | Unit only |
 | G4 | Link while app running | App in background → open link | See finding 4 | No |
 | G5 | Verified App Link, cold start | Tap `https://app.treetracker.org/?org_name=…&org_id=…` → app opens with no browser → the link's org is current (Dev options org line) | App Links (#1468) skip the browser hop | Yes (`org-app-link.yaml`; the domain is approved by `seed-org.sh app-link`, as a debug build can't verify) |
+| G6 | Link of an org already on the device, offline | Org stored with a session note step → open its link offline → its session note step still shows | The minimal org must not replace a stored config | Yes (`org-app-link-stored.yaml`) |
 
 ### H. Sad paths and resilience (P0 for H1–H3, rest P1)
 

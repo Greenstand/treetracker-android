@@ -307,7 +307,7 @@ class OrgRepoTest {
             val defaultOrg = createOrgEntity(id = "-1", name = "Greenstand")
             every { prefs.getString(any(), any()) } returns "-1"
             coEvery { dao.getOrg("-1") } returns defaultOrg
-            coEvery { dao.getOrg("minimal-id") } returns createOrgEntity(id = "minimal-id", name = "MinimalOrg")
+            coEvery { dao.getOrg("minimal-id") } returns null andThen createOrgEntity(id = "minimal-id", name = "MinimalOrg")
 
             orgRepo = createOrgRepo()
             orgRepo.init()

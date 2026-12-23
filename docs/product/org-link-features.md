@@ -27,7 +27,7 @@ This is the only link the app opens. The old custom-scheme link
 (`app://mobile.treetracker.org/org?id=..&name=..`) was removed: `app.html` may still redirect to
 it, and on a phone where the App Link isn't verified (or approved) that redirect now does nothing.
 
-- `org_id` -- Organization identifier. Used to look up config in Firebase Remote Config under the key `org_config_{id}`.
+- `org_id` -- Organization identifier. Used to look up config in Firebase Remote Config under the key `org_{id}`.
 - `org_name` -- Organization display name. Used as fallback label if Remote Config is unavailable.
 
 It is parsed in `navigation/OrgDeepLink.kt`, at cold start only. The App Link's host and paths
@@ -38,7 +38,7 @@ When the app opens the link it checks Firebase Remote Config for a matching key.
 
 ## Remote Config JSON Format
 
-Stored in Firebase Remote Config under key `org_config_{id}`:
+Stored in Firebase Remote Config under key `org_{id}`:
 
 ```json
 {
@@ -112,9 +112,13 @@ Features are optional flags attached to a specific route in the `features` array
 
 When Firebase Remote Config does not return a config (offline, unknown org, timeout after 10 seconds), the app creates a minimal org with these defaults:
 
-**Setup flow:** user-select, add-org
+**Setup flow:** user-select
 **Capture flow:** capture, image-review
 **Wallet:** empty (uses user's own wallet)
+
+An org already on the device keeps its stored wallet and flows instead, so opening its link again
+offline doesn't reset it. A link is applied once: reopening the app from Recents doesn't apply it
+again, and an org link opened before the install referrer is read replaces the referrer's org.
 
 The org name from the deeplink is preserved so the user still sees the correct organization label.
 
@@ -134,7 +138,7 @@ adb shell pm set-app-links-user-selection --user 0 --package org.greenstand.andr
 
 ### Full-featured org (setup note + height selection + forceNote)
 
-Firebase Remote Config key: `org_config_109288091`
+Firebase Remote Config key: `org_109288091`
 
 ```json
 {"version":"1","walletId":"klasdlk1-a0a23lmnzcln9o3","captureSetupFlow":[{"route":"user-select"},{"route":"session-note"}],"captureFlow":[{"route":"capture/{profilePicUrl}"},{"route":"tree-image-review/{photoPath}","features":["forceNote"]},{"route":"tree-height-selection"}]}
@@ -146,7 +150,7 @@ adb shell am start -a android.intent.action.VIEW -d "https://app.treetracker.org
 
 ### Minimal custom org (default setup + capture with no extras)
 
-Firebase Remote Config key: `org_config_200100300`
+Firebase Remote Config key: `org_200100300`
 
 ```json
 {"version":"1","walletId":"test-wallet-abc123","captureSetupFlow":[{"route":"user-select"}],"captureFlow":[{"route":"capture/{profilePicUrl}"},{"route":"tree-image-review/{photoPath}"}]}
@@ -158,7 +162,7 @@ adb shell am start -a android.intent.action.VIEW -d "https://app.treetracker.org
 
 ### Org with wallet select and all capture screens
 
-Firebase Remote Config key: `org_config_300200100`
+Firebase Remote Config key: `org_300200100`
 
 ```json
 {"version":"1","walletId":"full-wallet-xyz","captureSetupFlow":[{"route":"user-select"},{"route":"wallet-select"},{"route":"add-org"},{"route":"session-note"}],"captureFlow":[{"route":"tree-capture"},{"route":"image-review"},{"route":"tree-height-selection"}]}
@@ -176,4 +180,4 @@ No Firebase setup needed. This tests the offline/unknown org fallback path.
 adb shell am start -a android.intent.action.VIEW -d "https://app.treetracker.org/?org_id=999999999\&org_name=Unknown%20Org"
 ```
 
-Expected: App creates a minimal org named "Unknown Org" with default flows (user-select, add-org, capture, image-review) and no destination wallet.
+Expected: App creates a minimal org named "Unknown Org" with default flows (user-select, capture, image-review) and no destination wallet.

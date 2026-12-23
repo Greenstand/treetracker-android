@@ -33,7 +33,10 @@ internal object OrgAppLink {
  * cold start only, matching the pre-migration behavior.
  */
 fun parseStartRoute(intent: Intent?): SplashRoute {
-    val uri = intent?.data ?: return SplashRoute()
+    // Reopening from Recents replays the link that started the task: it was applied then, and doing
+    // it again would undo an org picked since.
+    if (intent == null || intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0) return SplashRoute()
+    val uri = intent.data ?: return SplashRoute()
     if (!uri.isOrgAppLink()) return SplashRoute()
     return SplashRoute(
         orgId = uri.getQueryParameter(OrgAppLink.ORG_ID_PARAM),

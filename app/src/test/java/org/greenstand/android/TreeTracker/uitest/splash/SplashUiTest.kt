@@ -24,6 +24,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.onRoot
 import androidx.core.app.ActivityOptionsCompat
 import io.mockk.coEvery
+import io.mockk.coJustRun
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
@@ -93,6 +94,7 @@ class SplashUiTest : ComposeUiTest() {
         backStack.add(SplashRoute())
         coEvery { checkForInternetUseCase.execute(Unit) } returns false
         coEvery { installReferrerOrgProvider.consume() } returns null
+        coJustRun { installReferrerOrgProvider.discard() }
         every { sessionTracker.wasSessionInterrupted() } returns false
         every { treesToSyncHelper.getTreeCountToSync() } returns 0
     }

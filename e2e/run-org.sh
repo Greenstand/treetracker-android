@@ -19,6 +19,7 @@ while read -r VARIANT FLOW; do
   "$TB" test "$ROOT/e2e/flows/$FLOW" -p android --device "$SERIAL" --format junit \
     --output "$OUT/${FLOW%.yaml}.xml" --debug-output "$OUT/${FLOW%.yaml}" </dev/null || FAILED=1
 done <<'EOF'
+app-link-stored org-app-link-stored.yaml
 session-note org-session-note.yaml
 session-note org-double-tap-session-note.yaml
 tree-height org-tree-height.yaml

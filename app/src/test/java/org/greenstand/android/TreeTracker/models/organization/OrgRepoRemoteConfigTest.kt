@@ -364,6 +364,45 @@ class OrgRepoRemoteConfigTest {
         }
 
     @Test
+    fun `addMinimalOrg keeps the wallet and flows of an org already on the device`() =
+        runTest {
+            val config =
+                """{"version":3,"walletId":"w","captureSetupFlow":[{"route":"session-note"}],""" +
+                    """"captureFlow":[{"route":"tree-height-selection"}]}"""
+            repo.addOrgFromRemoteConfig("42", "Acme", config)
+            val stored = store.orgs.getValue("42")
+            repo.setOrg(OrgRepo.DEFAULT_ORG_ID)
+
+            val added = repo.addMinimalOrg("42", "Acme Trees")
+
+            assertTrue(added)
+            assertEquals(stored.copy(name = "Acme Trees"), store.orgs.getValue("42"))
+            assertEquals("42", repo.currentOrg().id)
+            assertEquals("w", repo.currentOrg().walletId)
+        }
+
+    @Test
+    fun `addMinimalOrg without a name keeps the stored name`() =
+        runTest {
+            store.put(orgEntity(id = "42", name = "Acme"))
+
+            repo.addMinimalOrg("42", "")
+
+            assertEquals("Acme", repo.currentOrg().name)
+        }
+
+    @Test
+    fun `a malformed config keeps the config already on the device`() =
+        runTest {
+            val stored = orgEntity(id = "42", name = "Acme")
+            store.put(stored)
+
+            repo.addOrgFromRemoteConfig("42", "Acme", "{not json")
+
+            assertEquals(stored, store.orgs.getValue("42"))
+        }
+
+    @Test
     fun `addMinimalOrg accepts an empty org name`() =
         runTest {
             val added = repo.addMinimalOrg("7", "")
